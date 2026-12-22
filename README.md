@@ -28,3 +28,7 @@ Unity 6000.3.16f1 프로젝트입니다. 공통 패키지 네 저장소는 같�
 `dotnet run --project tests/CycleSmoke`
 
 실제 ProgressionContentLoader, ProgressionDriver, SceneRunner, PlaybackUnit을 사용한다. 화면, 선택 입력과 Unity 로그는 대역이다. 일정 조합 시험은 저장 대역을 쓰며, 복원 시험은 임시 폴더에 실제 회차와 슬롯을 기록한다. 세 날의 장소와 답변 조합 64개를 실행해 중복을 제거하고 `expected.json`에 옮긴 원본 엑셀 경로 37개와 비교한다. 경로마다 장소, 이벤트 순서, 변화량, 최종 호감도와 엔딩을 확인한다. 추가로 저장 실패, 선택 도중 취소, 재시도, 중복 소비를 검사한다.
+
+## GE03 · Cycle 0.7.1
+
+고정 작품의 Studio v2 대사에서 최종 무대·카메라·음원과 진행 상태를 보냅니다. 일정 진행 중에는 현재 이벤트, 보호 미리보기에서는 미리보기 상태를 사용합니다. 일정 홈과 기존 선택 파일은 유지됩니다. 대화창 편집은 세대 0이며 `design`을 보내지 않습니다. 공통 패키지의 `scripts/TEMPLATE-BUILD.md`에 따라 Classic과 같은 방식으로 Windows x64 설치 ZIP과 별도 지문을 생성합니다.

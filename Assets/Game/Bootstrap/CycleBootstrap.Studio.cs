@@ -12,14 +12,21 @@ public partial class CycleBootstrap
         UnityEngine.Debug.LogError("[KED] 지원하지 않는 실행 요청입니다. Studio에서 게임을 다시 열어 주세요.");
     }
     private double _nextReading;
+    private StageRigRegistry _observedStages;
+    private readonly StudioSceneCapture _observedScene = new();
+
+    private void LateUpdate()
+    {
+        if (_studio != null && !_studio.Closed) UpdateStudioDisplay();
+    }
 
     private void UpdateStudioDisplay()
     {
         double now = UnityEngine.Time.realtimeSinceStartupAsDouble;
         if (now < _nextReading) return;
-        _nextReading = now + 0.08;
+        _nextReading = now + (_studio.Display.IsPackage ? 0.18 : 0.08);
 
-        var ctx = _linePresentationFlow.DisplayedLine;
+        var ctx = _studio.Display.IsPackage ? _linePresentationFlow.StudioLine : _linePresentationFlow.DisplayedLine;
         string story = null;
         if (!IsRunning || IsTransitioning || IsStandPreview ||
             PreviewTimeUs.HasValue || CurrentChapterId == null ||
@@ -37,6 +44,15 @@ public partial class CycleBootstrap
         else if (_launch?.Intent == "seek" && _seekDisplay != null && PreviewTimeUs.HasValue)
             _studio.Display.Observe(_seekDisplay, _launch.Story, _seekDisplay, true, false);
         else _studio.Display.Observe(ctx, story, ctx?.Line.Id, IsLinePreview, editable);
+        if (_studio.Display.IsPackage)
+        {
+            var scene = _studio.Display.HasLine
+                ? _observedScene.Capture(_presentation.Stage, _observedStages, audioSystem.Bgm,
+                    _scenarioDef.TryGetChapter(CurrentChapterId, out var chapter) ? chapter : null,
+                    InPreview ? _preview.CurrentState : _session?.CurrentState, _scripts)
+                : null;
+            _studio.Display.Report(scene);
+        }
         _studio.Tick(body =>
         {
             if (!editable || !ReferenceEquals(ctx, _linePresentationFlow.DisplayedLine) || !ctx.Run.IsValid)

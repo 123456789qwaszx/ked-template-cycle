@@ -298,7 +298,6 @@ public partial class CycleBootstrap : MonoBehaviour, IPlaybackHost
             if (_launch?.Distribution != true) WatchAuthorAssets();
             PumpLivePreview();
         }
-        if (_studio != null) UpdateStudioDisplay();
     }
 
     public Task RequestReplayAsync() => InPreview ? _preview.RequestReplayAsync() : _session.RequestReplayAsync();

@@ -61,6 +61,7 @@ public partial class CycleBootstrap
 
         if (screenFocusGridOverlay != null)
             bindings.StageReady = screenFocusGridOverlay.Initialize;
+        bindings.StageReady += stages => _observedStages = stages;
 
         if (enableEquivalenceHarness)
         {
