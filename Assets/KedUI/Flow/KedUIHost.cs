@@ -6,7 +6,7 @@ using TMPro;
 namespace Ked.Samples.UI
 {
     /// <summary>
-    /// Cycle의 Resources/KedUI/KedUICanvas 프리팹에서 화면을 등록한다.
+    /// Cycle의 씬에 배치된 KedUICanvas에서 화면을 등록한다.
     /// Prepare()가 UIPF(층 · 문맥 · UIManager · 화면 등록 · UI 글자 표)와 흐름(KedUIFlow)을 세우고,
     /// 재생 조립에 건넬 것(대사창 · 선택지 상자 어댑터, 선택지 항목 프리팹, 대사창 레이아웃 DB)을 내준다.
     /// 흐름에는 Unity 수명(Update · OnDestroy)만 이어 준다.
@@ -14,8 +14,6 @@ namespace Ked.Samples.UI
     [DisallowMultipleComponent]
     public sealed class KedUIHost : MonoBehaviour
     {
-        public const string ResourcePath = "KedUI/KedUICanvas";
-
         [SerializeField] private Font headingFont;
         [SerializeField] private TMP_FontAsset fallbackFont;
         private TMP_FontAsset _heading;
@@ -101,7 +99,7 @@ namespace Ked.Samples.UI
 
             PlayScreen play = _ui.GetUI<PlayScreen>();
             if (play == null)
-                throw new InvalidOperationException("[Cycle] KedUICanvas 프리팹의 PlayScreen 등록을 확인하세요.");
+                throw new InvalidOperationException("[Cycle] KedUICanvas의 PlayScreen 등록을 확인하세요.");
 
             Adapters = new PlayScreenAdapters(play, optionItemPrefab);
 
@@ -185,6 +183,10 @@ namespace Ked.Samples.UI
         {
             foreach (var view in views)
             {
+                // 씬에서 작업용으로 옮긴 최상위 화면만 원점에 맞춘다.
+                if (view.transform.parent == rootLayer || view.transform.parent == panelLayer ||
+                    view.transform.parent == overlayLayer)
+                    ((RectTransform)view.transform).anchoredPosition = Vector2.zero;
                 _ui.Register(view);
 
                 if (view.gameObject.activeSelf)

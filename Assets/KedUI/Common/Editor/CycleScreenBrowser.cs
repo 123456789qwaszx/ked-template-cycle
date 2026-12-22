@@ -2,10 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Ked.Samples.UI;
+using Ked.Samples.UI.Editor;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using Ked.Samples.UI.Editor;
+using UnityEngine.SceneManagement;
 
 public sealed class CycleScreenBrowser : EditorWindow
 {
@@ -20,7 +21,7 @@ public sealed class CycleScreenBrowser : EditorWindow
     private static void Open()
     {
         var window = GetWindow<CycleScreenBrowser>("Cycle UI");
-        window.minSize = new Vector2(390, 220);
+        window.minSize = new Vector2(490, 220);
     }
 
     private void OnEnable()
@@ -48,11 +49,23 @@ public sealed class CycleScreenBrowser : EditorWindow
             return;
         }
 
+        var scene = SceneManager.GetSceneByPath(CyclePrefabCheck.ScenePath);
+        if (!scene.isLoaded)
+        {
+            if (GUILayout.Button("Cycle 씬 추가로 열기"))
+            {
+                EditorSceneManager.OpenScene(CyclePrefabCheck.ScenePath, OpenSceneMode.Additive);
+                Invalidate();
+                GUIUtility.ExitGUI();
+            }
+            return;
+        }
         if (_dirty && Event.current.type == EventType.Layout)
         {
             _dirty = false;
             _errors.Clear();
-            _host = Resources.Load<KedUIHost>(KedUIHost.ResourcePath);
+            var hosts = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<KedUIHost>(true)).ToArray();
+            _host = hosts.Length == 1 ? hosts[0] : null;
             _views = _host != null ? _host.CheckScreens(_errors) : null;
         }
 
@@ -73,8 +86,8 @@ public sealed class CycleScreenBrowser : EditorWindow
         }
 
         if (GUILayout.Button($"Cycle   ·   화면 {_views.Count}개   ·   캔버스 열기"))
-            AssetDatabase.OpenAsset(_host.gameObject);
-        EditorGUILayout.LabelField("원본 프리팹을 엽니다. 전체 검사는 저장된 캔버스와 프리팹 기준입니다.", EditorStyles.wordWrappedMiniLabel);
+            FocusScreen(_host.gameObject);
+        EditorGUILayout.LabelField("씬에서 위치를 확인하고 디자인은 프리팹 원본에서 수정하세요.", EditorStyles.wordWrappedMiniLabel);
         using var scroll = new EditorGUILayout.ScrollViewScope(_scroll);
         _scroll = scroll.scrollPosition;
         foreach (string error in _errors) EditorGUILayout.HelpBox(error, MessageType.Error);
@@ -94,10 +107,14 @@ public sealed class CycleScreenBrowser : EditorWindow
                 EditorGUILayout.LabelField(key, EditorStyles.boldLabel);
                 EditorGUILayout.LabelField($"{role}  ·  {view.name}", EditorStyles.miniLabel);
             }
+            if (GUILayout.Button("씬 선택", GUILayout.Width(64))) FocusScreen(view.gameObject);
             var source = PrefabUtility.GetCorrespondingObjectFromOriginalSource(view.gameObject);
             using (new EditorGUI.DisabledScope(source == null))
-                if (GUILayout.Button(source != null ? "프리팹" : "원본 없음", GUILayout.Width(68)))
+                if (GUILayout.Button(source == null ? "씬 원본" : "프리팹", GUILayout.Width(66)))
+                {
                     AssetDatabase.OpenAsset(source);
+                    GUIUtility.ExitGUI();
+                }
             using (new EditorGUI.DisabledScope(spec == null))
                 if (GUILayout.Button(spec != null ? "Presentation" : "연결 누락", GUILayout.Width(94)))
                 {
@@ -107,5 +124,19 @@ public sealed class CycleScreenBrowser : EditorWindow
             if (GUILayout.Button("C#", GUILayout.Width(36))) AssetDatabase.OpenAsset(MonoScript.FromMonoBehaviour(view));
         }
         if (shown == 0) EditorGUILayout.LabelField("검색 결과가 없습니다.");
+    }
+
+    private static void FocusScreen(GameObject target)
+    {
+        Selection.activeGameObject = target;
+        EditorGUIUtility.PingObject(target);
+        var sceneView = SceneView.lastActiveSceneView;
+        if (sceneView == null || target.transform is not RectTransform rect) return;
+        // 비활성 화면은 렌더러가 없어도 편집 위치를 찾을 수 있어야 한다.
+        var corners = new Vector3[4];
+        rect.GetWorldCorners(corners);
+        var bounds = new Bounds(corners[0], Vector3.zero);
+        foreach (var point in corners) bounds.Encapsulate(point);
+        if (bounds.size.sqrMagnitude > 0) sceneView.Frame(bounds, false);
     }
 }

@@ -37,7 +37,19 @@ Unity 6000.3.16f1 프로젝트입니다. 공통 패키지 네 저장소는 같�
 
 ## Cycle 화면 편집
 
-Unity에서 **Tools → KED → UI Screens**를 열고 화면 키, 오브젝트 이름, 클래스명 또는 역할로 검색합니다. **프리팹**으로 개별 화면 원본을 열고, 캔버스 열기는 화면 간 연결과 인스턴스 오버라이드를 확인할 때 사용합니다. 저장·불러오기 페이지도 RecordPanel을 거치지 않고 열 수 있습니다. 검사 전 프리팹을 저장하세요.
+### 타이틀 편집 규칙
+
+**Tools → KED → UI Screens**에서 Title을 검색합니다. **씬 선택**은 RootLayer의 인스턴스로 이동합니다. **프리팹**을 누르면 [CycleTitle.prefab](Assets/KedUI/Title/Prefabs/CycleTitle.prefab)이 열립니다. 화면 스크립트와 Presentation은 같은 Title 폴더의 Scripts와 Presentation에 있습니다.
+
+- 씬에는 작업용 루트 위치와 활성 상태만 남깁니다. 실행 시 루트 위치가 초기화됩니다. 자식 배치, 글꼴, 색상, 버튼은 원본 프리팹에서 수정합니다.
+- 프리팹 모드에서 보이는 견본 이미지는 sample-project에서 임시로 읽습니다. 게임에서 사용되는 이미지는 작품 데이터가 결정합니다.
+- 디자인 변경은 프리팹 하나에만 기록되어야 합니다. 프리팹을 저장한 뒤 전체 검사로 화면 연결과 씬 오버라이드를 확인합니다.
+- CycleTitle의 버튼은 Inspector 참조로 연결됩니다. 버튼 교체 시 CycleTitle과 CycleButtonLook 참조를 확인합니다. CycleBootstrap은 씬의 KedUIHost를 직접 사용합니다.
+- 제목 크기는 Title의 TMP Auto Size Max를 조절합니다. Start, Resume, Load의 위치는 TitleCard 아래에서 각 RectTransform으로 조정합니다.
+
+### 화면별 원본
+
+Unity에서 **Tools → KED → UI Screens**를 열고 화면 키, 오브젝트 이름, 클래스명 또는 역할로 검색합니다. **씬 선택**으로 캔버스 내 위치를 확인하고 **프리팹**으로 개별 화면 원본을 엽니다. 저장·불러오기 페이지도 RecordPanel을 거치지 않고 열 수 있습니다. 검사 전 프리팹을 저장하세요.
 **Presentation**은 캔버스에 연결된 에셋을 선택하고 **C#**은 화면 스크립트를 엽니다. **전체 검사**에서 누락이나 중복이 보고되면 화면의 UIViewKey와 KedUIHost의 presentations를 대조하세요. 잘못된 연결은 시작 단계에서 오류로 처리합니다.
 
 `Assets/KedUI`에서 다음 프리팹을 열어 수정합니다. 화면마다 같은 폴더의 Scripts와 Presentation에 동작과 화면 설정이 있습니다.
@@ -50,7 +62,7 @@ Unity에서 **Tools → KED → UI Screens**를 열고 화면 키, 오브젝트 
 | 환경설정 | Settings/Prefabs/CycleSettings.prefab | Speed, Delay, Music, Effects, Display |
 | 오류 안내 | Problem/Prefabs/CycleProblem.prefab | Reason, Retry, Close |
 
-`Assets/Game/Resources/KedUI/KedUICanvas.prefab`이 화면과 Presentation을 등록합니다. 배치와 이미지 수정은 개별 프리팹에서 합니다. 프리팹 모드에서는 sample-project의 항구 배경과 인물을 임시로 표시합니다. 이미지가 프리팹에 저장되지는 않습니다. 게임에서는 현재 작품 폴더의 이미지를 불러옵니다. 핀은 배경과 함께 확대되고 하단 카드는 고정됩니다. 날짜, 이어하기 가능 여부, 설정값, 오류 문구는 게임 상태를 따릅니다.
+`Assets/Cycle/Scenes/Cycle.unity`의 KedUICanvas가 화면과 Presentation을 등록합니다. 배치와 이미지 수정은 개별 프리팹에서 합니다. 프리팹 모드에서는 sample-project의 항구 배경과 인물을 임시로 표시합니다. 이미지가 프리팹에 저장되지는 않습니다. 게임에서는 현재 작품 폴더의 이미지를 불러옵니다. 핀은 배경과 함께 확대되고 하단 카드는 고정됩니다. 날짜, 이어하기 가능 여부, 설정값, 오류 문구는 게임 상태를 따릅니다.
 
 CycleButtonLook의 기본 이미지는 같은 오브젝트의 Image에, 포커스와 상태별 스프라이트는 컴포넌트에 지정합니다. 수정 후 `Tools/Ked UI/Validate Cycle UI`로 연결을 검사합니다.
 

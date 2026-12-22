@@ -46,7 +46,7 @@ public partial class CycleBootstrap : MonoBehaviour, IPlaybackHost
     private ScheduleRow[] _schedule;
     private LocalFileSaveStore _store;
     private PresentationRuntime _runtime;
-    private KedUIHost _kedUI;
+    [SerializeField] private KedUIHost _kedUI;
     private CycleSession _session;
     private bool _transition, _playing, _ready;
     private string _retryPlace;
@@ -72,7 +72,8 @@ public partial class CycleBootstrap : MonoBehaviour, IPlaybackHost
         _notices.ShowOnScreen = showProblemsOnScreen;
         try
         {
-            _kedUI = Instantiate(Resources.Load<KedUIHost>(KedUIHost.ResourcePath));
+            if (_kedUI == null || !_kedUI.isActiveAndEnabled || _kedUI.gameObject.scene != gameObject.scene)
+                throw new InvalidOperationException("[Cycle] 같은 씬의 활성 KedUICanvas를 연결하세요.");
             _kedUI.Prepare();
             _kedUI.Flow.Connect(this);
             if (!TryResolveProjectFolder()) throw new IOException("작품 경로와 실행 중인 창을 확인하세요.");
