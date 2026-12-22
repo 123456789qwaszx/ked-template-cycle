@@ -53,7 +53,6 @@ namespace Ked.Samples.UI
         private UIManager _ui;
         private Localizer _localizer;
         private ViewTexts _viewTexts;
-        private readonly Dictionary<string, UIPresentationSpec> _presentationById = new(StringComparer.Ordinal);
         private readonly Dictionary<Type, UIPresentationSpec> _presentationByType = new();
 
         public KedUIFlow Flow { get; private set; }
@@ -75,11 +74,10 @@ namespace Ked.Samples.UI
             if (Flow != null)
                 return;
 
-            foreach (UIPresentationSpec spec in presentations)
-            {
-                if (spec != null && !string.IsNullOrWhiteSpace(spec.presentationId))
-                    _presentationById[spec.presentationId.Trim()] = spec;
-            }
+            var problems = new List<string>();
+            var views = CheckScreens(problems, _presentationByType);
+            if (problems.Count > 0)
+                throw new InvalidOperationException("[Cycle] KedUICanvas\n" + string.Join("\n", problems));
 
             UIContext context = new(themeId, localeId);
             UIResolver resolver = new(context, new UIThemeAssets(fontSet, null, null));
@@ -93,7 +91,7 @@ namespace Ked.Samples.UI
                 coveredPanelAlpha: 1f,
                 overlayLayer: overlayLayer);
 
-            List<UIBase> views = RegisterViews();
+            RegisterViews(views);
             _heading = TMP_FontAsset.CreateFontAsset(headingFont);
             if (_heading != null) _heading.fallbackFontAssetTable = new List<TMP_FontAsset> { fallbackFont };
             foreach (var heading in GetComponentsInChildren<CycleHeading>(true))
@@ -119,7 +117,7 @@ namespace Ked.Samples.UI
         // Unity 입력은 여기서 읽고 흐름에는 이벤트로 넘긴다. 무엇을 닫을지는 흐름이 정한다.
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (Input.GetKeyDown(KeyCode.Escape) || Input.GetMouseButtonDown(1))
                 Flow?.OnCancelPressed();
 
             // 재생 상태에는 바뀜을 알리는 이벤트가 없어 매 프레임 맞춘다.
@@ -135,38 +133,69 @@ namespace Ked.Samples.UI
             if (_heading != null) Destroy(_heading);
         }
 
-        // 층 아래의 화면(Root · Panel · Page · Overlay)을 모두 등록하고 감춘다. 위젯(카드·줄)은 화면의 일부라 등록하지 않는다.
-        private List<UIBase> RegisterViews()
+        public IReadOnlyList<UIPresentationSpec> Presentations => presentations;
+
+        // 에디터 검사와 실제 등록에서 동일한 화면 및 연결을 사용한다.
+        public List<UIBase> CheckScreens(List<string> problems) => CheckScreens(problems, null);
+
+        private List<UIBase> CheckScreens(List<string> problems, Dictionary<Type, UIPresentationSpec> bindings)
         {
-            var views = new List<UIBase>();
-
-            foreach (UIBase view in GetComponentsInChildren<UIBase>(includeInactive: true))
+            bindings?.Clear();
+            var layers = new HashSet<RectTransform>();
+            void CheckLayer(RectTransform layer, string field)
             {
-                if (view is not (IUIRoot or IUIPanel or IUIPage or IUIOverlay))
-                    continue;
+                if (layer == null || layer == transform || !layer.IsChildOf(transform) || !layers.Add(layer))
+                    problems.Add($"{field}에 서로 다른 캔버스 하위 레이어를 연결하세요.");
+            }
+            CheckLayer(rootLayer, nameof(rootLayer));
+            CheckLayer(panelLayer, nameof(panelLayer));
+            CheckLayer(overlayLayer, nameof(overlayLayer));
+            if (optionItemPrefab == null) problems.Add("선택지 프리팹을 연결하세요.");
+            if (headingFont == null || fallbackFont == null) problems.Add("제목과 대체 글꼴을 연결하세요.");
 
-                _ui.Register(view);
+            var specs = new Dictionary<string, UIPresentationSpec>(StringComparer.Ordinal);
+            for (int i = 0; i < presentations.Length; i++)
+            {
+                var spec = presentations[i];
+                if (spec == null || string.IsNullOrWhiteSpace(spec.presentationId))
+                    problems.Add($"presentations[{i}]에 ID가 있는 Presentation을 연결하세요.");
+                else if (!specs.TryAdd(spec.presentationId, spec))
+                    problems.Add($"중복된 Presentation {spec.presentationId}");
+            }
+
+            var views = new List<UIBase>();
+            var keys = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var view in GetComponentsInChildren<UIBase>(true))
+            {
+                if (view is not (IUIRoot or IUIPanel or IUIPage or IUIOverlay)) continue;
                 views.Add(view);
+                string key = UIViewKey.Of(view);
+                if (!keys.Add(key)) problems.Add($"중복된 화면 {key}");
+                if (!specs.TryGetValue(key, out var spec)) problems.Add($"Presentation 연결 누락 {key}");
+                else if (bindings != null) bindings[view.GetType()] = spec;
+            }
+            foreach (string key in specs.Keys)
+                if (!keys.Contains(key)) problems.Add($"연결된 화면 없음 {key}");
+            foreach (var required in new[] { typeof(CycleTitle), typeof(PlayScreen) })
+                if (!views.Exists(v => v.GetType() == required)) problems.Add($"필수 화면 누락 {required.Name}");
+            return views;
+        }
+
+        private void RegisterViews(List<UIBase> views)
+        {
+            foreach (var view in views)
+            {
+                _ui.Register(view);
 
                 if (view.gameObject.activeSelf)
                     view.gameObject.SetActive(false);
             }
-
-            return views;
         }
 
         private UIPresentationSpec PresentationOf(Type viewType)
         {
-            if (_presentationByType.TryGetValue(viewType, out UIPresentationSpec spec))
-                return spec;
-
-            string key = UIViewKey.Of(viewType);
-
-            if (!_presentationById.TryGetValue(key, out spec) || spec == null)
-                throw new InvalidOperationException($"[Cycle] KedUICanvas에 {key} Presentation을 연결하세요.");
-
-            _presentationByType[viewType] = spec;
-            return spec;
+            if (_presentationByType.TryGetValue(viewType, out var spec) && spec != null) return spec;
+            throw new InvalidOperationException($"[Cycle] 등록되지 않은 화면 {UIViewKey.Of(viewType)}");
         }
     }
 }

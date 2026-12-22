@@ -51,6 +51,7 @@ namespace Ked.Samples.UI
             IScriptLineLookup scriptLines,
             PresentationUIRoot stage)
         {
+            if (_disposed) throw new ObjectDisposedException(nameof(KedUIFlow));
             if (_configured)
                 throw new InvalidOperationException("[Ked UI] 흐름은 한 번만 잇는다.");
 
@@ -112,11 +113,13 @@ namespace Ked.Samples.UI
 
         public void GoToPresentationView() => OpenPlay();
 
-        private int _lastBlockedFrame;
+        private int _lastBlockedFrame = -2;
+        private int _cancelFrame = -2;
+        private bool CancelBlocked => Time.frameCount <= _cancelFrame + 1;
         public void SyncPlaybackState()
         {
             RefreshPlaybackState();
-            if (!_configured || !Application.isFocused || _game.IsTransitioning) return;
+            if (!_configured || CancelBlocked || !Application.isFocused || _game.IsTransitioning) return;
             if (_controls.UiOwnsInput) _lastBlockedFrame = Time.frameCount;
             var system = UnityEngine.EventSystems.EventSystem.current;
             var selected = system?.currentSelectedGameObject;
@@ -124,6 +127,7 @@ namespace Ked.Samples.UI
             if (selected != null && selected.activeInHierarchy)
             {
                 if (Input.GetKeyDown(KeyCode.Space) && !Input.GetKeyDown(KeyCode.Return) &&
+                    !Input.GetKeyDown(KeyCode.KeypadEnter) &&
                     selected.TryGetComponent<UnityEngine.UI.Selectable>(out var button) && button.IsInteractable())
                     UnityEngine.EventSystems.ExecuteEvents.Execute(selected, new UnityEngine.EventSystems.BaseEventData(system),
                         UnityEngine.EventSystems.ExecuteEvents.submitHandler);
@@ -135,7 +139,9 @@ namespace Ked.Samples.UI
         }
         public void OnCancelPressed()
         {
-            if (_game != null && !_game.IsTransitioning) HandleCancel();
+            if (!_configured || _game == null || _game.IsTransitioning || !Application.isFocused || CancelBlocked) return;
+            _lastBlockedFrame = _cancelFrame = Time.frameCount;
+            HandleCancel();
         }
 
         private void OpenSettings()
@@ -268,8 +274,13 @@ namespace Ked.Samples.UI
                 cleanups[i]?.Invoke();
         }
 
+        private bool _disposed;
+
         public void Dispose()
         {
+            if (_disposed) return;
+            _disposed = true;
+            _configured = false;
             _design?.Dispose();
             _slotControls?.Dispose();
             _modals.Dispose();

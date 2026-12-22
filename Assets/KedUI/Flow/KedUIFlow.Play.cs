@@ -20,6 +20,7 @@ namespace Ked.Samples.UI
             _controls = new PlayScreenControls(_ui, _runtime, _playbackState, inputPoller, new float[] { 2f, 4f, 8f })
             {
                 ChapterLabel = ChapterLabel,
+                BlockLocalInput = () => CancelBlocked,
                 IsTransitioning = () => _game.IsTransitioning || !UnityEngine.Application.isFocused ||
                     _playScreen.Options.IsShowing || _game.Letter || ButtonOwnsSubmit(),
             };

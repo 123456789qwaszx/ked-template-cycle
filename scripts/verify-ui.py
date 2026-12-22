@@ -19,6 +19,13 @@ views = [p.parent.parent / 'Scripts' / (p.stem + '.cs')
 cycle = {'Title', 'Harbor', 'Ending', 'Problem', 'Settings'}
 for folder in sorted(cycle):
     views.append(assets / 'KedUI' / folder / 'Scripts' / f'Cycle{folder}.cs')
+# Only the host array counts. Other serialized references cannot supply a missing binding.
+blocks = re.findall(r'^  presentations:\n((?:  - [^\n]*\n)+)', canvas, re.M)
+if len(blocks) != 1:
+    raise ValueError('Expected one KedUIHost presentations array')
+registered = re.findall(r'^  - \{fileID: 11400000, guid: ([a-f0-9]{32}), type: 2\}$', blocks[0], re.M)
+if len(registered) != len(blocks[0].splitlines()) or len(set(registered)) != len(registered):
+    raise ValueError('Missing or duplicate Presentation reference')
 keys = set()
 for script in views:
     match = re.search(r'UIViewKey\("([^"]+)"\)', script.read_text(encoding='utf-8-sig'))
@@ -27,16 +34,16 @@ for script in views:
     prefab = script.parent.parent / 'Prefabs' / (script.stem + '.prefab')
     body = prefab.read_text(encoding='utf-8')
     owner = (prefab.parent / 'RecordPanel.prefab').read_text(encoding='utf-8') if prefab.stem.endswith('Page') else canvas
-    if 'm_SourcePrefab: {fileID: 100100000, guid: ' + guid(prefab) not in owner:
-        raise ValueError(f'Unregistered prefab: {prefab}')
+    if owner.count('m_SourcePrefab: {fileID: 100100000, guid: ' + guid(prefab)) != 1:
+        raise ValueError(f'Missing or duplicate prefab: {prefab}')
     key = match[1]
     if key in keys:
         raise ValueError(f'Duplicate view key: {key}')
     keys.add(key)
-    if 'm_Script: {fileID: 11500000, guid: ' + guid(script) not in body:
-        raise ValueError(f'Missing script link: {script}')
+    if body.count('m_Script: {fileID: 11500000, guid: ' + guid(script)) != 1:
+        raise ValueError(f'Missing or duplicate script link: {script}')
     spec = script.parent.parent / 'Presentation' / (key + 'Presentation.asset')
-    if canvas.count('{fileID: 11400000, guid: ' + guid(spec) + ', type: 2}') != 1:
+    if guid(spec) not in registered:
         raise ValueError(f'Unregistered Presentation: {spec}')
     if not any(line.strip() == 'presentationId: ' + key
                for line in spec.read_text(encoding='utf-8').splitlines()):
@@ -45,6 +52,8 @@ for script in views:
 for name in cycle:
     if 'Cycle.' + name not in keys:
         raise ValueError(f'Missing Cycle screen: {name}')
+if len(registered) != len(keys):
+    raise ValueError('Presentation without a matching screen')
 if 'Ked.PlayScreen' not in keys:
     raise ValueError('PlayScreen is missing')
 print(f'Checked {len(keys)} local screen bindings')

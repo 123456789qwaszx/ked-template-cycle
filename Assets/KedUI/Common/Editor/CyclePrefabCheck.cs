@@ -15,22 +15,28 @@ namespace Ked.Samples.UI.Editor
                 return;
             }
 
-            var data = new SerializedObject(host);
-            var specs = data.FindProperty("presentations");
-            var ids = new HashSet<string>();
-            for (int i = 0; i < specs.arraySize; ++i)
+            var screens = host.CheckScreens(problems);
+            foreach (var spec in host.Presentations)
+                if (spec != null)
+                    UIScreenValidation.CheckPresentation(spec, AssetDatabase.GetAssetPath(spec), problems, true);
+
+            foreach (var type in TypeCache.GetTypesDerivedFrom<UIBase>())
             {
-                var spec = specs.GetArrayElementAtIndex(i).objectReferenceValue as UIPresentationSpec;
-                if (spec == null || !ids.Add(spec.presentationId))
-                    problems.Add($"KedUICanvas Presentation 연결 오류 [{i}]");
+                if (type.Assembly != typeof(PlayScreen).Assembly || type.IsAbstract || type.ContainsGenericParameters)
+                    continue;
+                if ((typeof(IUIRoot).IsAssignableFrom(type) || typeof(IUIPanel).IsAssignableFrom(type) ||
+                     typeof(IUIPage).IsAssignableFrom(type) || typeof(IUIOverlay).IsAssignableFrom(type)) &&
+                    !screens.Exists(view => view.GetType() == type))
+                    problems.Add($"캔버스에서 화면 누락 {type.Name}");
             }
 
+            UIScreenValidation.CheckRefs(host.gameObject, problems, true);
             void Screen<T>() where T : UIBase
             {
                 var views = host.GetComponentsInChildren<T>(true);
                 string key = UIViewKey.Of(typeof(T));
-                if (views.Length != 1 || !ids.Contains(key))
-                    problems.Add($"{key} 화면과 Presentation을 하나씩 연결하세요.");
+                if (views.Length != 1)
+                    problems.Add($"{key} 화면을 하나씩 연결하세요.");
                 foreach (var view in views)
                 {
                     using var serialized = new SerializedObject(view);
@@ -51,9 +57,6 @@ namespace Ked.Samples.UI.Editor
 
             foreach (var look in host.GetComponentsInChildren<CycleButtonLook>(true))
                 if (!look.HasReferences) problems.Add($"버튼 연결 누락 {look.name}");
-            foreach (var field in new[] { "headingFont", "fallbackFont" })
-                if (data.FindProperty(field).objectReferenceValue == null)
-                    problems.Add($"KedUICanvas 글꼴 연결 누락 {field}");
         }
     }
 }
