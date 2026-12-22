@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Ked.Samples.UI
 {
     /// <summary>
-    /// 새 예제 UI의 캔버스 루트. 빌더(Tools/Ked UI/Build Sample UI)가 만든 KedUICanvas 프리팹에 붙어 있다.
+    /// Cycle의 Resources/KedUI/KedUICanvas 프리팹에서 화면을 등록한다.
     /// Prepare()가 UIPF(층 · 문맥 · UIManager · 화면 등록 · UI 글자 표)와 흐름(KedUIFlow)을 세우고,
     /// 재생 조립에 건넬 것(대사창 · 선택지 상자 어댑터, 선택지 항목 프리팹, 대사창 레이아웃 DB)을 내준다.
     /// 흐름에는 Unity 수명(Update · OnDestroy)만 이어 준다.
@@ -88,7 +88,7 @@ namespace Ked.Samples.UI
 
             PlayScreen play = _ui.GetUI<PlayScreen>();
             if (play == null)
-                throw new InvalidOperationException("[Ked UI] 재생 화면(PlayScreen)이 등록되지 않았다. 빌더(Tools/Ked UI/Build Sample UI)를 다시 실행한다.");
+                throw new InvalidOperationException("[Cycle] KedUICanvas 프리팹의 PlayScreen 등록을 확인하세요.");
 
             Adapters = new PlayScreenAdapters(play, optionItemPrefab);
 

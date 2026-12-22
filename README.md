@@ -3,7 +3,7 @@
 Unity 6000.3.16f1 프로젝트입니다. 공통 패키지 네 저장소는 같은 부모 폴더에 둡니다. 로컬 작업판은 함께 제공한 스냅샷 또는 Git 번들의 커밋을 사용하세요. 기존 체크아웃은 자동 전환하지 않습니다.
 
 - 끝까지 진행하려면 `Assets/Cycle/Scenes/Cycle.unity`를 열고 처음부터를 선택합니다. 사흘 동안 도서관과 카페를 방문합니다. 도서관에서 두 번 긍정적으로 답하면 저녁 편지를 받고 동행 엔딩으로 갑니다. 첫 만남에서 거절하고 도서관만 방문하면 혼자 엔딩입니다.
-- 타이틀·지도·편지·엔딩은 `Assets/Game/CycleScreen*.cs`와 `Resources/KedUI/CycleScreen.prefab`, 설정은 `Assets/Game/CycleSettings.cs`, 재생과 모달은 `Assets/KedUI`의 화면을 사용합니다. 원화와 음향은 `sample-project/assets`, GUI 리소스는 `Assets/Cycle/UI/Art`에서 교체합니다.
+- 타이틀·지도·편지·엔딩은 `Assets/KedUI/Harbor/Scripts/CycleScreen*.cs`와 `Resources/KedUI/CycleScreen.prefab`, 설정은 `Assets/KedUI/Settings/Scripts/CycleSettings.cs`, 재생과 모달은 `Assets/KedUI`의 화면을 사용합니다. 원화와 음향은 `sample-project/assets`, GUI 리소스는 `Assets/Cycle/UI/Art`에서 교체합니다.
 - `sample-project/stories/cycle/cycle.vnproject.json`을 Director에서 편집합니다. Tools로 같은 이야기의 `staging`을 합성합니다. 8개 진행 그래프, 11개 대화 입구와 6개 조건부 분기 대본을 사용합니다.
 - `bash scripts/setup-local-packages.sh`로 형제 패키지를 확인하고 `python scripts/build-windows.py --check`로 소스와 견본을 점검합니다. Windows 빌드는 `--check` 대신 `--unity "Unity.exe의 절대 경로"`를 줍니다. 전체 검수는 인계본 루트의 Build-Windows.cmd를 사용하세요.
 
@@ -32,3 +32,5 @@ Unity 6000.3.16f1 프로젝트입니다. 공통 패키지 네 저장소는 같�
 ## GE03 · Cycle 0.7.1
 
 고정 작품의 Studio v2 대사에서 최종 무대·카메라·음원과 진행 상태를 보냅니다. 일정 진행 중에는 현재 이벤트, 보호 미리보기에서는 미리보기 상태를 사용합니다. 일정 홈과 기존 선택 파일은 유지됩니다. 대화창 편집은 세대 0이며 `design`을 보내지 않습니다. 공통 패키지의 `scripts/TEMPLATE-BUILD.md`에 따라 Classic과 같은 방식으로 Windows x64 설치 ZIP과 별도 지문을 생성합니다.
+
+화면별 Scripts, Prefabs, Presentation, Playback은 `Assets/KedUI/Screens`에 있습니다. `Ked.Samples.UI`는 프리팹 참조를 보존한 프로젝트 내 어셈블리입니다. 화면 검사는 `Tools/Ked UI/Validate Cycle UI`에서 실행합니다.

@@ -1,7 +1,6 @@
 {
   "dependencies": {
     "com.ked.command-executor": "file:../../ked-command-executor/Assets/Ked.CommandExecutor",
-    "com.ked.novel-ui": "file:../../ked-presentation-runtime/Assets/Ked.NovelUI",
     "com.ked.presentation": "file:../../ked-presentation-runtime/Assets/Ked.Presentation",
     "com.ked.progression": "file:../../ked-progression-runtime/Assets/Ked.Progression",
     "com.ked.ui-presentation-flow": "file:../../UIPresentationFlow/Assets/UIPresentationFlow",

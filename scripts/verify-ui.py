@@ -1,0 +1,44 @@
+"""Validate local screen and presentation links before a Unity import."""
+from pathlib import Path
+import re
+
+
+def guid(asset):
+    meta = Path(str(asset) + '.meta')
+    match = re.search(r'^guid: ([a-f0-9]{32})$', meta.read_text(encoding='utf-8'), re.M)
+    if not match or not asset.is_file():
+        raise ValueError(f'Missing asset or GUID: {asset}')
+    return match[1]
+
+
+assets = Path(__file__).resolve().parents[1] / 'Assets'
+screens = assets / 'KedUI/Screens'
+canvas = (assets / 'Game/Resources/KedUI/KedUICanvas.prefab').read_text(encoding='utf-8')
+views = [p.parent.parent / 'Scripts' / (p.stem + '.cs')
+         for p in screens.glob('*/Prefabs/*.prefab') if p.stem != 'KedOptionItem']
+keys = set()
+for script in views:
+    match = re.search(r'UIViewKey\("([^"]+)"\)', script.read_text(encoding='utf-8-sig'))
+    if not match:
+        raise ValueError(f'Missing view key: {script}')
+    prefab = script.parent.parent / 'Prefabs' / (script.stem + '.prefab')
+    body = prefab.read_text(encoding='utf-8')
+    owner = (prefab.parent / 'RecordPanel.prefab').read_text(encoding='utf-8') if prefab.stem.endswith('Page') else canvas
+    if guid(prefab) not in owner:
+        raise ValueError(f'Unregistered prefab: {prefab}')
+    key = match[1]
+    if key in keys:
+        raise ValueError(f'Duplicate view key: {key}')
+    keys.add(key)
+    if 'm_Script: {fileID: 11500000, guid: ' + guid(script) not in body:
+        raise ValueError(f'Missing script link: {script}')
+    spec = script.parent.parent / 'Presentation' / (key + 'Presentation.asset')
+    if guid(spec) not in canvas:
+        raise ValueError(f'Unregistered Presentation: {spec}')
+    if not any(line.strip() == 'presentationId: ' + key
+               for line in spec.read_text(encoding='utf-8').splitlines()):
+        raise ValueError(f'Presentation key mismatch: {spec}')
+
+if 'Ked.PlayScreen' not in keys:
+    raise ValueError('PlayScreen is missing')
+print(f'Checked {len(keys)} local screen bindings')
