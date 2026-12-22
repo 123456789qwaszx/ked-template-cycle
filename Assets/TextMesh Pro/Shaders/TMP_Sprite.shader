@@ -92,10 +92,10 @@ Shader "TextMeshPro/Sprite"
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(OUT);
 				float4 vPosition = UnityObjectToClipPos(v.vertex);
-            	OUT.worldPosition = v.vertex;
+                OUT.worldPosition = v.vertex;
 				OUT.vertex = vPosition;
 
-            	float2 pixelSize = vPosition.w;
+                float2 pixelSize = vPosition.w;
                 pixelSize /= abs(mul((float2x2)UNITY_MATRIX_P, _ScreenParams.xy));
 
 				float4 clampedRect = clamp(_ClipRect, -2e10, 2e10);
