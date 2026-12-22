@@ -1,6 +1,18 @@
 # KED Cycle
 
-Unity 6000.3.16f1 프로젝트의 진행 계층이다. Unity 씬, 연출 대본과 UI는 후속 구현 대상이다. 압축본의 형제 패키지를 그대로 두거나, 이 저장소만 클론했다면 Git Bash에서 `bash scripts/setup-local-packages.sh`로 준비한다.
+Unity 6000.3.16f1 · .NET 8. Git Bash에서 아래 명령으로 개발용 작업 폴더를 준비합니다.
+
+```bash
+git clone --branch dev https://github.com/123456789qwaszx/ked-template-cycle.git
+cd ked-template-cycle
+bash scripts/setup-local-packages.sh
+```
+
+세 패키지는 같은 부모 폴더 아래에 둡니다. 스크립트는 새로 복제한 패키지를 지정된 커밋으로 맞춥니다. 기존 체크아웃은 수정하지 않으므로 버전 차이 경고가 뜨면 현재 작업부터 확인하세요. T02-02 ZIP의 패키지 폴더는 당시 버전의 스냅샷입니다. 새로 시작할 때는 별도 빈 폴더를 권장합니다.
+
+로컬 패키지 경로와 잠금 파일은 `python3 ../ked-presentation-runtime/scripts/verify-template.py`로 검사할 수 있습니다.
+
+이 프로젝트는 일정과 Chapter 실행을 검증하는 단계입니다. 아직 플레이 가능한 Unity 씬이나 연출 대본, 전용 UI는 없습니다.
 
 ## 구조
 

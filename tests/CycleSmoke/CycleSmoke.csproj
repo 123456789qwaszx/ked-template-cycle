@@ -20,7 +20,7 @@
     <Compile Include="$(Ked)/Assets/Ked.Presentation/Playback/Memory/RollbackHistory.cs" />
     <Compile Include="$(Ked)/Assets/Ked.Presentation/Playback/Memory/BacklogRecorder.cs" />
     <Compile Include="$(Ked)/Assets/Ked.Presentation/Playback/DialoguePresenter/Line/LineTarget.cs" />
-    <Compile Include="$(Ked)/tests/ProgressionHost/Stubs.cs" />
+    <Compile Include="Stubs.cs" />
     <Compile Include="../../Assets/Cycle/*.cs" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <None Include="expected.json" CopyToOutputDirectory="PreserveNewest" />
