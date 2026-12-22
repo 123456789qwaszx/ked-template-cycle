@@ -157,9 +157,23 @@ namespace Ked.Samples.UI
             PushPanel<CycleSettings>(p => p.Edit(ClosePanel));
         }
 
+        private Ked.ProjectUI.ProjectDialogueView _design;
+        public int InitialRapport => _design?.InitialRapport ?? 0;
+        public void WatchDialogue(string project, bool live)
+        {
+            _design ??= new Ked.ProjectUI.ProjectDialogueView(() => _playScreen.Dialogue,
+                () => IsPlayRoot && !_ui.HasPanel && !_playScreen.IsHudHidden && !_game.IsTransitioning && !_game.Letter,
+                schedule: true);
+            _design.WatchDialogue(project, live);
+        }
+
+        public void DialogueRendered(object context, TMPro.TMP_Text line) => _design?.DialogueRendered(context, line);
+        public Newtonsoft.Json.Linq.JObject DialogueReport(object context) => _design?.DialogueReport(context);
+
         public void RefreshSkin()
         {
             if (!_configured) return;
+            _design?.PollDialogue();
             if (_styledPanel != _ui.TopPanel)
             {
                 _styledPanel = _ui.TopPanel;
@@ -168,6 +182,11 @@ namespace Ked.Samples.UI
             if (IsPlayRoot)
             {
                 _screen.StylePlay(_playScreen, _game.Letter, _game.DayLabel, _runtime, _game.InPreview);
+                if (_playScreen.TryGetRect("ChapterTag", out var tag) && tag != null)
+                {
+                    float top = _design?.DateTop ?? 40;
+                    if (tag.anchoredPosition.y != -top) tag.anchoredPosition = new Vector2(tag.anchoredPosition.x, -top);
+                }
                 if (_playScreen.Options.IsShowing || _ui.HasPanel || !Application.isFocused)
                     StopFastForward();
             }
@@ -278,6 +297,7 @@ namespace Ked.Samples.UI
 
         public void Dispose()
         {
+            _design?.Dispose();
             _slotControls?.Dispose();
             _modals.Dispose();
             UnbindAll();

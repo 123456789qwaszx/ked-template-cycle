@@ -96,6 +96,7 @@ public partial class CycleBootstrap : MonoBehaviour, IPlaybackHost
             ellipsisBreathTypewriter.SuppressJitter = () => IsLinePreview;
             _kedUI.Flow.Configure(_runtime, _presentation.State, vnAdvanceInputPoller,
                 ellipsisBreathTypewriter, audioSystem, _episodeScriptRunner, stage);
+            _kedUI.Flow.WatchDialogue(project, _launch?.Distribution != true);
             ResetSession();
             _ready = true;
         }
@@ -134,6 +135,7 @@ public partial class CycleBootstrap : MonoBehaviour, IPlaybackHost
         if (_launch == null) StartLivePreview();
         if (ReadsProjectFolder && _projectLock != null)
             _studio = StudioConnection.Open(Path.GetDirectoryName(_gameFolder), _launch);
+        if (_studio?.Display.IsPackage == true) StartCoroutine(ObserveRenderedDialogue());
         if (_launch != null)
         {
             if (!_launch.AcceptStart(Environment.GetCommandLineArgs()) || (!_launch.Distribution && _studio == null))
@@ -150,13 +152,13 @@ public partial class CycleBootstrap : MonoBehaviour, IPlaybackHost
 #endif
     }
 
-    private void ResetSession()
+    private void ResetSession(int initialRapport = 0)
     {
         Unsubscribe();
         _runtime.Memory.Forget();
         _episodeScriptRunner.OpenConditions(null);
         _session = new CycleSession(_scenarioDef, _schedule, 3, _runtime.Unit, _kedUI.Adapters.Options,
-            _runtime.Memory, _store, saveContentVersion, () => Time.realtimeSinceStartupAsDouble);
+            _runtime.Memory, _store, saveContentVersion, () => Time.realtimeSinceStartupAsDouble, initialRapport: initialRapport);
         _session.Slots.AllowManualSave = () => !InPreview && !IsTransitioning && _session.HasPendingEvent;
         _runtime.LineFlow.LineDisplayed += _session.AutoResume.Update;
         _kedUI.Flow.BindSlots(_session.Slots);
@@ -192,7 +194,9 @@ public partial class CycleBootstrap : MonoBehaviour, IPlaybackHost
     public void NewGame() => Transition(async () =>
     {
         await StopPlayback();
-        ResetSession();
+        // 새 게임을 확정한 시점에만 읽는다. 이어하기와 슬롯 복원은 저장된 스냅샷을 쓴다.
+        if (_launch?.Distribution != true) _kedUI.Flow.WatchDialogue(Path.GetDirectoryName(_gameFolder), true);
+        ResetSession(_kedUI.Flow.InitialRapport);
         _playing = true;
         PresentDay();
     });

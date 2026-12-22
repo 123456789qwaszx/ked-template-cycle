@@ -23,8 +23,10 @@ namespace Ked.Template.Cycle
         public string Ending { get; private set; }
         public bool Done => Ending != null;
 
-        internal CycleFlow(IEnumerable<ScheduleRow> rows, ScenarioDefinition scenario, int lastDay)
+        internal CycleFlow(IEnumerable<ScheduleRow> rows, ScenarioDefinition scenario, int lastDay, int initialRapport = 0)
         {
+            if (initialRapport < 0 || initialRapport > 2) throw new ArgumentOutOfRangeException(nameof(initialRapport));
+            Rapport = initialRapport;
             _rows = rows.ToArray();
             _lastDay = lastDay > 0 ? lastDay : throw new ArgumentOutOfRangeException(nameof(lastDay));
             var ids = new HashSet<string>();

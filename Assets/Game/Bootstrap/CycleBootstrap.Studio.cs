@@ -15,6 +15,20 @@ public partial class CycleBootstrap
     private StageRigRegistry _observedStages;
     private readonly StudioSceneCapture _observedScene = new();
 
+    private System.Collections.IEnumerator ObserveRenderedDialogue()
+    {
+        var end = new UnityEngine.WaitForEndOfFrame();
+        while (_studio != null && !_studio.Closed)
+        {
+            yield return end;
+            var line = _linePresentationFlow.StudioLine;
+            if (_launch?.Intent == "seek" && PreviewTimeUs.HasValue)
+                _kedUI.Flow.DialogueRendered(_seekDisplay, null);
+            else
+                _kedUI.Flow.DialogueRendered(line, line?.LineText);
+        }
+    }
+
     private void LateUpdate()
     {
         if (_studio != null && !_studio.Closed) UpdateStudioDisplay();
@@ -51,7 +65,8 @@ public partial class CycleBootstrap
                     _scenarioDef.TryGetChapter(CurrentChapterId, out var chapter) ? chapter : null,
                     InPreview ? _preview.CurrentState : _session?.CurrentState, _scripts)
                 : null;
-            _studio.Display.Report(scene);
+            _studio.Display.Report(scene, _kedUI.Flow.DialogueReport(!_studio.Display.HasLine ? null :
+                PreviewTimeUs.HasValue ? (object)_seekDisplay : ctx));
         }
         _studio.Tick(body =>
         {

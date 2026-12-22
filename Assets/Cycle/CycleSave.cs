@@ -101,10 +101,10 @@ namespace Ked.Template.Cycle
         // 게임 진행용 세션에만 연결한다. 미리보기는 이 세션을 사용하지 않는다.
         public CycleSession(ScenarioDefinition scenario, IEnumerable<ScheduleRow> schedule, int lastDay,
             PlaybackUnit unit, IChapterOptionsView options, PlaybackMemory memory, ILocalSaveStore store,
-            string contentVersion, Func<double> clock, IProgressionLog log = null)
+            string contentVersion, Func<double> clock, IProgressionLog log = null, int initialRapport = 0)
         {
             _scenario = scenario;
-            Flow = new CycleFlow(schedule, scenario, lastDay);
+            Flow = new CycleFlow(schedule, scenario, lastDay, initialRapport);
             var coordinator = new SaveCoordinator(store, contentVersion, clock, log);
             _saves = new ProgressionSaveBridge(coordinator, memory, () => false, this);
             _driver = new ProgressionDriver(new SceneRunner(unit, options, _saves, OnCommitted), log);

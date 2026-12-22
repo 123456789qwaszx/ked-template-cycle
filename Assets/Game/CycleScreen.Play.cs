@@ -31,7 +31,10 @@ namespace Ked.Samples.UI
                 switch (image.name)
                 {
                     case "ChapterTag": Skin(image,"sheet_jade"); break;
-                    case "DialogueBox": Skin(image,"sheet_paper"); break;
+                    case "DialogueBox":
+                        Skin(image,"sheet_paper");
+                        if (image.overrideSprite != image.sprite) image.type = Image.Type.Simple;
+                        break;
                     case "SpeakerPlate": Skin(image,"plate_speaker"); break;
                     case "DialogueScrollThumb": Skin(image,"scroll_thumb"); break;
                     case "Quick_menuBase": Skin(image, "round_idle"); break;

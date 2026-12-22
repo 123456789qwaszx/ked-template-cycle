@@ -152,13 +152,13 @@ internal static class Program
     private static async Task CheckSaves(ScenarioDefinition scenario, ScheduleRow[] rows)
     {
         string root = Path.Combine(Path.GetTempPath(), "ked-cycle-" + Guid.NewGuid().ToString("N"));
-        CycleSession Open(Stage stage, Action<string, string> write = null)
+        CycleSession Open(Stage stage, Action<string, string> write = null, int initial = 0)
         {
             var unit = new PlaybackUnit(stage, stage.Backlog, stage.History);
             stage.Unit = unit;
             return new CycleSession(scenario, rows, 3, unit, stage,
                 new PlaybackMemory(unit, stage.Backlog, stage.History),
-                new LocalFileSaveStore(root, write), "cycle-v1", () => 0);
+                new LocalFileSaveStore(root, write), "cycle-v1", () => 0, initialRapport: initial);
         }
 
         try
@@ -208,7 +208,22 @@ internal static class Program
                 resumed.Flow.Rapport == 1, "result");
 
             var c = new Stage { Wait = true };
-            var loaded = Open(c);
+            // 회차 도중 규칙을 수정한 뒤 새 세션, 이어하기, 이전 슬롯의 호감도와 보상을 비교한다.
+            var ui = Directory.CreateDirectory(Path.Combine(root, "game", "ui")).FullName;
+            var config = Path.Combine(ui, "overrides.json");
+            void Edit(int date, int start) => File.WriteAllText(config, JsonConvert.SerializeObject(new
+                { formatVersion = 1, dialogue = new { bottom = 70, size = 31 }, dateTop = date, initialRapport = start }));
+            Edit(40, 3);
+            Check(Ked.ProjectUI.DialogueDesign.Read(root, schedule: true).Property == "initialRapport", "rule limits");
+            Edit(-1, 1);
+            Check(Ked.ProjectUI.DialogueDesign.Read(root, schedule: true).Property == "dateTop", "date limits");
+            Edit(88, 2);
+            Check(!Ked.ProjectUI.DialogueDesign.Read(root).Valid, "undeclared properties on Classic");
+            var design = Ked.ProjectUI.DialogueDesign.Read(root, schedule: true);
+            Check(design.Valid && design.DateTop == 88 && design.InitialRapport == 2 &&
+                design.Size == 31 && design.Bottom == 70, "combined design");
+            var loaded = Open(c, initial: design.InitialRapport.Value);
+            Check(loaded.Flow.Rapport == 2, "new playthrough initial rapport");
             Check(loaded.Resume() && loaded.Flow.Day == 2 && loaded.Flow.Rapport == 1 &&
                 loaded.Poll() == ChapterStatus.Idle && !loaded.HasPendingEvent, "no double reward");
             Check(!loaded.Slots.CanSave && new LocalFileSaveStore(root).LoadSaveSlot(slot) != null, "map save rule");
