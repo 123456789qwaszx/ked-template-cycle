@@ -12,7 +12,7 @@ namespace Ked.Template.Cycle
     }
 
     // 한 회차에서 공유하는 데이터. ChapterState는 매번 별도로 시작한다.
-    public sealed class CycleFlow
+    public sealed partial class CycleFlow
     {
         private readonly ScheduleRow[] _rows;
         private readonly HashSet<string> _completed = new();

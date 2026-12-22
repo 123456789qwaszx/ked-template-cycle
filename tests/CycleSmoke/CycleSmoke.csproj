@@ -17,8 +17,9 @@
     <Compile Include="$(Ked)/Assets/Ked.Presentation/Playback/Host/IPlaybackStage.cs" />
     <Compile Include="$(Ked)/Assets/Ked.Presentation/Playback/Host/PlaybackUnit.cs" />
     <Compile Include="$(Ked)/Assets/Ked.Presentation/Playback/Host/IPlaybackHost.cs" />
-    <Compile Include="$(Ked)/Assets/Ked.Presentation/Playback/Memory/RollbackHistory.cs" />
-    <Compile Include="$(Ked)/Assets/Ked.Presentation/Playback/Memory/BacklogRecorder.cs" />
+    <Compile Include="$(Progression)/Runtime/Save/**/*.cs" />
+    <Compile Include="$(Ked)/Assets/Ked.Presentation/Playback/Memory/*.cs" />
+    <Compile Include="$(Ked)/Assets/Ked.Presentation/ProgressionHost/*Save*.cs" />
     <Compile Include="$(Ked)/Assets/Ked.Presentation/Playback/DialoguePresenter/Line/LineTarget.cs" />
     <Compile Include="Stubs.cs" />
     <Compile Include="../../Assets/Cycle/*.cs" />

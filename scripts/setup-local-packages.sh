@@ -39,4 +39,4 @@ prepare_package() {
 # Update the local checkout pin by changing the commit here after pushing a package.
 prepare_package ked-command-executor Ked.CommandExecutor 6093130819e1c9c940962af312526b6753890bd0
 prepare_package ked-progression-runtime Ked.Progression 6157c8641d337f011a49a217deb5ebc77cd82fdb
-prepare_package ked-presentation-runtime Ked.Presentation 053aab9ef022fb1c1af7802371eb4f30fcd6a6f9
+prepare_package ked-presentation-runtime Ked.Presentation 2c156a34f25d4afc4cf4822c04edf974678a6233

@@ -2,6 +2,7 @@
   "name": "Ked.Template.Cycle",
   "references": [
     "Ked.Progression",
+    "Ked.Progression.Save",
     "Ked.Presentation.ProgressionHost",
     "Ked.Presentation.Playback",
     "Ked.Presentation.Core"
