@@ -1,0 +1,9 @@
+{
+  "name": "Ked.Template.Cycle",
+  "references": [
+    "Ked.Progression",
+    "Ked.Presentation.ProgressionHost",
+    "Ked.Presentation.Playback",
+    "Ked.Presentation.Core"
+  ]
+}

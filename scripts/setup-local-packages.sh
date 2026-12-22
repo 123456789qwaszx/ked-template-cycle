@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Run with Bash (Git Bash on Windows). Only clone missing sibling repositories.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+prepare_package() {
+    local repo=$1 package=$2 revision=$3 dir="../$1"
+    if [[ ! -e "$dir" && ! -L "$dir" ]]; then
+        git clone --no-checkout "https://github.com/123456789qwaszx/$repo.git" "$dir"
+        git -C "$dir" switch -c local/presentation "$revision"
+    fi
+
+    if [[ ! -e "$dir/.git" && -f "$dir/.ked-revision" && -f "$dir/Assets/$package/package.json" ]]; then
+        [[ "$(cat "$dir/.ked-revision")" == "$revision" ]] || return 1
+        echo "$repo snapshot @ $revision"
+        return 0
+    fi
+    if [[ ! -e "$dir/.git" || ! -f "$dir/Assets/$package/package.json" ]]; then
+        echo "Missing $dir/Assets/$package/package.json or .git. Existing directory left untouched." >&2
+        echo "Check your work in $repo, then fetch and switch to a branch based on $revision." >&2
+        return 1
+    fi
+    local head
+    head=$(git -C "$dir" rev-parse HEAD)
+    echo "$repo @ $head"
+    if [[ "$head" != "$revision" ]]; then
+        echo "Using local checkout unchanged. CI expects $revision." >&2
+        if [[ "${GITHUB_ACTIONS:-}" == true ]]; then return 1; fi
+    fi
+}
+
+# Update the local checkout pin by changing the commit here after pushing a package.
+prepare_package ked-command-executor Ked.CommandExecutor 6093130819e1c9c940962af312526b6753890bd0
+prepare_package ked-progression-runtime Ked.Progression 6157c8641d337f011a49a217deb5ebc77cd82fdb
+prepare_package ked-presentation-runtime Ked.Presentation 276fe67a4b57ebc781e5c98df34d29929a300cba

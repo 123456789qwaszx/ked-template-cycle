@@ -1,0 +1,298 @@
+[
+  [
+    "library",
+    "library",
+    "library",
+    "open → meet (+0) → read → read → alone",
+    0,
+    "alone"
+  ],
+  [
+    "library",
+    "library",
+    "cafe",
+    "open → meet (+0) → read → tea (+0) → alone",
+    0,
+    "alone"
+  ],
+  [
+    "library",
+    "library",
+    "cafe",
+    "open → meet (+0) → read → tea (+1) → alone",
+    1,
+    "alone"
+  ],
+  [
+    "library",
+    "cafe",
+    "library",
+    "open → meet (+0) → tea (+0) → read → alone",
+    0,
+    "alone"
+  ],
+  [
+    "library",
+    "cafe",
+    "cafe",
+    "open → meet (+0) → tea (+0) → rest → alone",
+    0,
+    "alone"
+  ],
+  [
+    "library",
+    "cafe",
+    "library",
+    "open → meet (+0) → tea (+1) → promise (+0) → alone",
+    1,
+    "alone"
+  ],
+  [
+    "library",
+    "cafe",
+    "library",
+    "open → meet (+0) → tea (+1) → promise (+1) → letter → together",
+    2,
+    "together"
+  ],
+  [
+    "library",
+    "cafe",
+    "cafe",
+    "open → meet (+0) → tea (+1) → rest → alone",
+    1,
+    "alone"
+  ],
+  [
+    "library",
+    "library",
+    "library",
+    "open → meet (+1) → promise (+0) → read → alone",
+    1,
+    "alone"
+  ],
+  [
+    "library",
+    "library",
+    "cafe",
+    "open → meet (+1) → promise (+0) → tea (+0) → alone",
+    1,
+    "alone"
+  ],
+  [
+    "library",
+    "library",
+    "cafe",
+    "open → meet (+1) → promise (+0) → tea (+1) → letter → together",
+    2,
+    "together"
+  ],
+  [
+    "library",
+    "library",
+    "library",
+    "open → meet (+1) → promise (+1) → letter → read → together",
+    2,
+    "together"
+  ],
+  [
+    "library",
+    "library",
+    "cafe",
+    "open → meet (+1) → promise (+1) → letter → tea (+0) → together",
+    2,
+    "together"
+  ],
+  [
+    "library",
+    "library",
+    "cafe",
+    "open → meet (+1) → promise (+1) → letter → tea (+1) → together",
+    3,
+    "together"
+  ],
+  [
+    "library",
+    "cafe",
+    "library",
+    "open → meet (+1) → tea (+0) → promise (+0) → alone",
+    1,
+    "alone"
+  ],
+  [
+    "library",
+    "cafe",
+    "library",
+    "open → meet (+1) → tea (+0) → promise (+1) → letter → together",
+    2,
+    "together"
+  ],
+  [
+    "library",
+    "cafe",
+    "cafe",
+    "open → meet (+1) → tea (+0) → rest → alone",
+    1,
+    "alone"
+  ],
+  [
+    "library",
+    "cafe",
+    "library",
+    "open → meet (+1) → tea (+1) → promise (+0) → letter → together",
+    2,
+    "together"
+  ],
+  [
+    "library",
+    "cafe",
+    "library",
+    "open → meet (+1) → tea (+1) → promise (+1) → letter → together",
+    3,
+    "together"
+  ],
+  [
+    "library",
+    "cafe",
+    "cafe",
+    "open → meet (+1) → tea (+1) → rest → alone",
+    2,
+    "alone"
+  ],
+  [
+    "cafe",
+    "library",
+    "library",
+    "open → tea (+0) → meet (+0) → read → alone",
+    0,
+    "alone"
+  ],
+  [
+    "cafe",
+    "library",
+    "cafe",
+    "open → tea (+0) → meet (+0) → rest → alone",
+    0,
+    "alone"
+  ],
+  [
+    "cafe",
+    "library",
+    "library",
+    "open → tea (+0) → meet (+1) → promise (+0) → alone",
+    1,
+    "alone"
+  ],
+  [
+    "cafe",
+    "library",
+    "library",
+    "open → tea (+0) → meet (+1) → promise (+1) → letter → together",
+    2,
+    "together"
+  ],
+  [
+    "cafe",
+    "library",
+    "cafe",
+    "open → tea (+0) → meet (+1) → rest → alone",
+    1,
+    "alone"
+  ],
+  [
+    "cafe",
+    "cafe",
+    "library",
+    "open → tea (+0) → rest → meet (+0) → alone",
+    0,
+    "alone"
+  ],
+  [
+    "cafe",
+    "cafe",
+    "library",
+    "open → tea (+0) → rest → meet (+1) → alone",
+    1,
+    "alone"
+  ],
+  [
+    "cafe",
+    "cafe",
+    "cafe",
+    "open → tea (+0) → rest → rest → alone",
+    0,
+    "alone"
+  ],
+  [
+    "cafe",
+    "library",
+    "library",
+    "open → tea (+1) → meet (+0) → promise (+0) → alone",
+    1,
+    "alone"
+  ],
+  [
+    "cafe",
+    "library",
+    "library",
+    "open → tea (+1) → meet (+0) → promise (+1) → letter → together",
+    2,
+    "together"
+  ],
+  [
+    "cafe",
+    "library",
+    "cafe",
+    "open → tea (+1) → meet (+0) → rest → alone",
+    1,
+    "alone"
+  ],
+  [
+    "cafe",
+    "library",
+    "library",
+    "open → tea (+1) → meet (+1) → promise (+0) → letter → together",
+    2,
+    "together"
+  ],
+  [
+    "cafe",
+    "library",
+    "library",
+    "open → tea (+1) → meet (+1) → promise (+1) → letter → together",
+    3,
+    "together"
+  ],
+  [
+    "cafe",
+    "library",
+    "cafe",
+    "open → tea (+1) → meet (+1) → rest → alone",
+    2,
+    "alone"
+  ],
+  [
+    "cafe",
+    "cafe",
+    "library",
+    "open → tea (+1) → rest → meet (+0) → alone",
+    1,
+    "alone"
+  ],
+  [
+    "cafe",
+    "cafe",
+    "library",
+    "open → tea (+1) → rest → meet (+1) → alone",
+    2,
+    "alone"
+  ],
+  [
+    "cafe",
+    "cafe",
+    "cafe",
+    "open → tea (+1) → rest → rest → alone",
+    1,
+    "alone"
+  ]
+]

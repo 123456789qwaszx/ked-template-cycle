@@ -1,0 +1,16 @@
+{
+  "ChapterId": "ch_together",
+  "DisplayName": "동행",
+  "StartEpisodeId": "ch_together_intro",
+  "Stats": [],
+  "Nodes": [
+    {
+      "EpisodeId": "ch_together_intro",
+      "Title": "동행",
+      "DialogueEntryId": "ch_together_intro",
+      "SceneId": "ch_together_scene",
+      "EventKey": "",
+      "NextOptions": []
+    }
+  ]
+}

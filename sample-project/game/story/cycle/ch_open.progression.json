@@ -1,0 +1,16 @@
+{
+  "ChapterId": "ch_open",
+  "DisplayName": "도입",
+  "StartEpisodeId": "ch_open_intro",
+  "Stats": [],
+  "Nodes": [
+    {
+      "EpisodeId": "ch_open_intro",
+      "Title": "도입",
+      "DialogueEntryId": "ch_open_intro",
+      "SceneId": "ch_open_scene",
+      "EventKey": "",
+      "NextOptions": []
+    }
+  ]
+}

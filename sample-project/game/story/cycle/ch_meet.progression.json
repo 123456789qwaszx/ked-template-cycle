@@ -1,0 +1,58 @@
+{
+  "ChapterId": "ch_meet",
+  "DisplayName": "도서관 첫 만남",
+  "StartEpisodeId": "ch_meet_intro",
+  "Stats": [
+    {
+      "Key": "rapport_gain",
+      "DisplayName": "호감도 변화",
+      "Type": "Number",
+      "Initial": 0,
+      "Minimum": 0,
+      "Maximum": 1
+    }
+  ],
+  "Nodes": [
+    {
+      "EpisodeId": "ch_meet_intro",
+      "Title": "도서관 첫 만남",
+      "DialogueEntryId": "ch_meet_intro",
+      "SceneId": "ch_meet_scene",
+      "EventKey": "",
+      "NextOptions": [
+        {
+          "TargetEpisodeId": "ch_meet_outro",
+          "ChoiceLabel": "책을 같이 찾는다",
+          "Auto": false,
+          "Conditions": [],
+          "VisibleConditions": [],
+          "LockedReasonText": "",
+          "StatChanges": [
+            {
+              "Key": "rapport_gain",
+              "Amount": 1,
+              "Op": "Add"
+            }
+          ]
+        },
+        {
+          "TargetEpisodeId": "ch_meet_outro",
+          "ChoiceLabel": "혼자 찾는다",
+          "Auto": false,
+          "Conditions": [],
+          "VisibleConditions": [],
+          "LockedReasonText": "",
+          "StatChanges": []
+        }
+      ]
+    },
+    {
+      "EpisodeId": "ch_meet_outro",
+      "Title": "도서관 첫 만남",
+      "DialogueEntryId": "ch_meet_outro",
+      "SceneId": "ch_meet_scene",
+      "EventKey": "",
+      "NextOptions": []
+    }
+  ]
+}

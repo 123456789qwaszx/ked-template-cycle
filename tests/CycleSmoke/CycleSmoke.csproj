@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Ked>../../../ked-presentation-runtime</Ked>
+    <Progression>../../../ked-progression-runtime/Assets/Ked.Progression</Progression>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>9.0</LangVersion>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Progression)/Runtime/Core/**/*.cs" />
+    <Compile Include="$(Ked)/Assets/Ked.Presentation/ProgressionHost/SceneRunner.cs" />
+    <Compile Include="$(Ked)/Assets/Ked.Presentation/ProgressionHost/ProgressionContentLoader.cs" />
+    <Compile Include="$(Ked)/Assets/Ked.Presentation/Playback/Host/IPlaybackStage.cs" />
+    <Compile Include="$(Ked)/Assets/Ked.Presentation/Playback/Host/PlaybackUnit.cs" />
+    <Compile Include="$(Ked)/Assets/Ked.Presentation/Playback/Host/IPlaybackHost.cs" />
+    <Compile Include="$(Ked)/Assets/Ked.Presentation/Playback/Memory/RollbackHistory.cs" />
+    <Compile Include="$(Ked)/Assets/Ked.Presentation/Playback/Memory/BacklogRecorder.cs" />
+    <Compile Include="$(Ked)/Assets/Ked.Presentation/Playback/DialoguePresenter/Line/LineTarget.cs" />
+    <Compile Include="$(Ked)/tests/ProgressionHost/Stubs.cs" />
+    <Compile Include="../../Assets/Cycle/*.cs" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <None Include="expected.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../sample-project/game/**/*.json" Link="game/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+</Project>

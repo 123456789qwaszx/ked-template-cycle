@@ -1,0 +1,16 @@
+{
+  "ChapterId": "ch_letter",
+  "DisplayName": "저녁의 편지",
+  "StartEpisodeId": "ch_letter_intro",
+  "Stats": [],
+  "Nodes": [
+    {
+      "EpisodeId": "ch_letter_intro",
+      "Title": "저녁의 편지",
+      "DialogueEntryId": "ch_letter_intro",
+      "SceneId": "ch_letter_scene",
+      "EventKey": "",
+      "NextOptions": []
+    }
+  ]
+}

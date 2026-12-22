@@ -1,0 +1,58 @@
+{
+  "ChapterId": "ch_promise",
+  "DisplayName": "약속",
+  "StartEpisodeId": "ch_promise_intro",
+  "Stats": [
+    {
+      "Key": "rapport_gain",
+      "DisplayName": "호감도 변화",
+      "Type": "Number",
+      "Initial": 0,
+      "Minimum": 0,
+      "Maximum": 1
+    }
+  ],
+  "Nodes": [
+    {
+      "EpisodeId": "ch_promise_intro",
+      "Title": "약속",
+      "DialogueEntryId": "ch_promise_intro",
+      "SceneId": "ch_promise_scene",
+      "EventKey": "",
+      "NextOptions": [
+        {
+          "TargetEpisodeId": "ch_promise_outro",
+          "ChoiceLabel": "약속을 잡는다",
+          "Auto": false,
+          "Conditions": [],
+          "VisibleConditions": [],
+          "LockedReasonText": "",
+          "StatChanges": [
+            {
+              "Key": "rapport_gain",
+              "Amount": 1,
+              "Op": "Add"
+            }
+          ]
+        },
+        {
+          "TargetEpisodeId": "ch_promise_outro",
+          "ChoiceLabel": "다음으로 미룬다",
+          "Auto": false,
+          "Conditions": [],
+          "VisibleConditions": [],
+          "LockedReasonText": "",
+          "StatChanges": []
+        }
+      ]
+    },
+    {
+      "EpisodeId": "ch_promise_outro",
+      "Title": "약속",
+      "DialogueEntryId": "ch_promise_outro",
+      "SceneId": "ch_promise_scene",
+      "EventKey": "",
+      "NextOptions": []
+    }
+  ]
+}
