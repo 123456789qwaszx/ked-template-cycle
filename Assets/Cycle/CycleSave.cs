@@ -148,6 +148,16 @@ namespace Ked.Template.Cycle
             finally { _switching = false; }
         }
 
+        public bool CanContinue(PlaythroughSave save, string contentVersion)
+        {
+            if (save == null || save.ContentVersion != contentVersion ||
+                !_scenario.TryGetChapter(save.ChapterId, out _) ||
+                (!save.ChapterCompleted && !CanResumeScene(save.ChapterId, save.CurrentEpisodeId)))
+                return false;
+            _saves.ValidateRestore(save);
+            return true;
+        }
+
         public bool Resume()
         {
             if (_saves == null || _switching || HasPendingEvent || IsRunning ||

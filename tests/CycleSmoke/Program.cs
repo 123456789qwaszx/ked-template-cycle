@@ -7,9 +7,11 @@ using Newtonsoft.Json;
 using Ked.Progression;
 using Ked.Progression.Save;
 using Ked.Template.Cycle;
+using Ked.Presentation.Core;
 
 internal sealed class Stage : IPlaybackStage, IChapterOptionsView, IScenePersistence
 {
+    public PlaybackUnit Unit;
     public int Answer;
     public bool Asked, FailSave, Wait;
     private TaskCompletionSource<int> _pending;
@@ -27,7 +29,15 @@ internal sealed class Stage : IPlaybackStage, IChapterOptionsView, IScenePersist
     }
     public void AnswerNow() => _pending.SetResult(Answer);
     public void AbandonSeek() { }
-    public Task PlayEpisodeAsync(string nodeName) => Task.CompletedTask;
+    public static readonly ScriptBook Book = new();
+    public static readonly HashSet<string> Played = new();
+    public Task PlayEpisodeAsync(string nodeName)
+    {
+        if (!Book.TryGetEpisode(nodeName, out var episode) || episode.Lines.Count == 0)
+            throw new InvalidDataException(nodeName);
+        Played.Add(nodeName);
+        return Task.CompletedTask;
+    }
     public void PrepareReplay() { }
     public Task StopAsync() => Task.CompletedTask;
     public Task<int> ShowAsync(IReadOnlyList<ResolvedOption> options, int hiddenCount)
@@ -60,6 +70,28 @@ internal static class Program
             .Select(path => new ChapterSource(path, File.ReadAllText(path))).ToArray();
         var scenario = ProgressionContentLoader.LoadChapters(chapters, "cycle", "Cycle");
         Check(scenario?.Chapters.Count == 8 && UnityEngine.Debug.Errors.Count == 0, "Load");
+        foreach (var file in Directory.GetFiles("game/story/cycle", "*.yarn"))
+            Stage.Book.Add(EpisodeScriptReader.Read(File.ReadAllText(file), file));
+        Stage.Book.CheckDetours();
+        Check(!Stage.Book.Problems.Any(), string.Join("\n", Stage.Book.Problems));
+        var required = scenario.Chapters.SelectMany(c => c.Nodes).Select(n => n.DialogueEntryId).ToHashSet();
+        Check(required.Count == 11 && required.IsSubsetOf(Stage.Book.Episodes.Select(e => e.Name)), "dialogue entries");
+        foreach (var episode in Stage.Book.Episodes)
+            Check(!episode.Refusals.Any(), episode.Name + " " + string.Join(" ",episode.Refusals));
+        foreach (string path in new[] { "ch_meet", "ch_tea", "ch_promise" })
+        {
+            Check(Stage.Book.TryGetEpisode(path + "_outro", out var outro), path);
+            foreach (int reward in new[] {0,1})
+            {
+                var replies = outro.Steps.Where(step => step.Kind == EpisodeStepKind.Detour)
+                    .Select(step => Stage.Book.Episodes.Single(item => item.Name == step.DetourTarget))
+                    .Where(item => item.Condition.IsMet(key => key == "rapport_gain" ? reward :
+                        throw new InvalidDataException(key))).ToArray();
+                Check(replies.Length == 1 && replies[0].Name == path + (reward == 1 ? "_yes" : "_no"), path);
+            }
+        }
+        Console.WriteLine("PASS six conditional dialogue branches.");
+        Console.WriteLine($"ScriptBook: {required.Count} entries, {Stage.Book.Episodes.Sum(e => e.Lines.Count)} lines.");
         CycleSession Create(Stage stage) => new CycleSession(scenario, rows, 3,
             new PlaybackUnit(stage, new BacklogRecorder(), new RollbackHistory()), stage, stage);
 
@@ -113,6 +145,7 @@ internal static class Program
         Check(retry.Begin("library") == "meet" && retry.Poll() == ChapterStatus.Committed &&
               retry.Flow.Rapport == 1 && retry.Flow.Day == 2, "retry after stop");
         Console.WriteLine("PASS save failure, stop during choice, retry and single consumption.");
+        Check(required.SetEquals(Stage.Played), "routes missed a dialogue entry");
         await CheckSaves(scenario, rows);
     }
 
@@ -122,6 +155,7 @@ internal static class Program
         CycleSession Open(Stage stage, Action<string, string> write = null)
         {
             var unit = new PlaybackUnit(stage, stage.Backlog, stage.History);
+            stage.Unit = unit;
             return new CycleSession(scenario, rows, 3, unit, stage,
                 new PlaybackMemory(unit, stage.Backlog, stage.History),
                 new LocalFileSaveStore(root, write), "cycle-v1", () => 0);
@@ -135,6 +169,9 @@ internal static class Program
             Check(first.Flow.Slot == "morning", "early mutation");
             var a = new Stage { Wait = true };
             var play = Open(a);
+            var titleSave = new LocalFileSaveStore(root).LoadActive();
+            Check(!play.CanContinue(titleSave, "unknown") && play.CanContinue(titleSave, "cycle-v1") &&
+                play.Flow.Slot == "morning" && !play.IsRunning, "title probe mutated session");
             Check(play.Resume() && play.Flow.Slot == "free" && play.Poll() == ChapterStatus.Idle, "resume schedule");
             Check(play.Begin("library") == "meet" && a.Asked, "start meet");
             a.Show("repeat");
@@ -143,10 +180,25 @@ internal static class Program
             Check(play.Slots.TryCreate(), "manual slot");
             Check(play.Slots.TryReadSlots(out var slots), "slot list");
             string slot = slots.Single().Id;
+            string Files() => string.Join("|", Directory.GetFiles(root, "*", SearchOption.AllDirectories)
+                .OrderBy(f=>f).Select(f=>f+":"+Convert.ToBase64String(File.ReadAllBytes(f))));
+            string beforePreview = Files();
             await play.ExitAsync();
+            var preview = CyclePreview.Create(a.Unit, a);
+            a.Wait = false;
+            foreach (string id in new[] { "ch_meet", "ch_letter", "ch_together", "ch_alone" })
+            {
+                Check(scenario.TryGetChapter(id, out var chapter), id);
+                preview.Start(chapter, chapter.CreateEntryState());
+                Check(!preview.IsRunning, "preview did not finish");
+            }
+            Check(Files() == beforePreview && play.ActiveEvent.Id == "meet" && play.Flow.Day == 1 &&
+                  play.Flow.Rapport == 0 && !play.Flow.Done, "preview changed save or flow");
+            Console.WriteLine("PASS protected preview through both ending chapters, same PlaybackUnit and byte-identical saves.");
 
             var b = new Stage { Wait = true };
             var resumed = Open(b);
+            Check(resumed.CanContinue(new LocalFileSaveStore(root).LoadActive(), "cycle-v1"), "verify pending");
             Check(resumed.Resume() && b.Resumed?.Occurrence == 2 && b.Asked && resumed.Flow.Day == 1,
                 "mid-event resume");
             b.Show("repeat");
@@ -159,6 +211,7 @@ internal static class Program
             var loaded = Open(c);
             Check(loaded.Resume() && loaded.Flow.Day == 2 && loaded.Flow.Rapport == 1 &&
                 loaded.Poll() == ChapterStatus.Idle && !loaded.HasPendingEvent, "no double reward");
+            Check(!loaded.Slots.CanSave && new LocalFileSaveStore(root).LoadSaveSlot(slot) != null, "map save rule");
             Check(loaded.Slots.CanLoad(slot) && loaded.Flow.Day == 2, "validation changed schedule");
             Check(await loaded.Slots.LoadAsync(slot) && c.Resumed?.LineId == "repeat" &&
                 c.Resumed.Occurrence == 2 && loaded.Flow.Rapport == 0 && loaded.Flow.Day == 1 &&

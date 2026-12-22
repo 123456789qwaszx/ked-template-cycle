@@ -1,0 +1,205 @@
+{
+  "formatVersion": 3,
+  "fileId": "sf_5f0bdae7",
+  "name": "ch_promise",
+  "nodes": [
+    {
+      "id": "nd_0f1872c4",
+      "kind": "dialogue",
+      "name": "ch_promise_intro",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 380,
+        "writingHeight": 460,
+        "fitHeight": true
+      },
+      "script": {
+        "primaryLocale": "ko-KR",
+        "sourceRevision": 1,
+        "lines": [
+          {
+            "id": "cy_promise_001",
+            "revision": 1
+          },
+          {
+            "id": "cy_promise_002",
+            "revision": 1
+          },
+          {
+            "id": "cy_promise_003",
+            "revision": 1
+          },
+          {
+            "id": "cy_promise_004",
+            "revision": 1
+          }
+        ],
+        "locales": [
+          {
+            "locale": "ko-KR",
+            "entries": {
+              "cy_promise_001": {
+                "text": "초록색 표지 두 권을 나란히 펼쳐 놓고 서하가 나를 기다리고 있었다."
+              },
+              "cy_promise_002": {
+                "speaker": "서하",
+                "text": "찾았어요. 한 권은 떠나는 사람이, 다른 한 권은 남는 사람이 쓰는 거래요."
+              },
+              "cy_promise_003": {
+                "speaker": "서하",
+                "text": "이상하죠? 여기 날짜가 같은 글이 하나도 없어요."
+              },
+              "cy_promise_004": {
+                "speaker": "서하",
+                "text": "우리, 마지막 배가 뜨기 전에 같이 한 장씩 써 볼래요?"
+              }
+            }
+          }
+        ]
+      },
+      "episodeMark": "ch_promise_intro",
+      "lines": []
+    },
+    {
+      "id": "nd_21dd8d9b",
+      "kind": "dialogue",
+      "name": "ch_promise_yes",
+      "layout": {
+        "x": 520,
+        "y": 0,
+        "width": 380,
+        "writingHeight": 460,
+        "fitHeight": true
+      },
+      "script": {
+        "primaryLocale": "ko-KR",
+        "sourceRevision": 1,
+        "lines": [
+          {
+            "id": "cy_promise_101",
+            "revision": 1
+          }
+        ],
+        "locales": [
+          {
+            "locale": "ko-KR",
+            "entries": {
+              "cy_promise_101": {
+                "speaker": "서하",
+                "text": "그럼 선착장에서 만나요. 그 전에 책 사이에 쪽지 하나 끼워 둘게요."
+              }
+            }
+          }
+        ]
+      },
+      "branchCard": true,
+      "title": "마음을 열다",
+      "lines": [
+        {
+          "lineId": "cy_promise_101",
+          "condition": {
+            "kind": "beginIf",
+            "condition": "마음을 열다"
+          }
+        }
+      ],
+      "trailing": [
+        {
+          "kind": "endIf"
+        }
+      ]
+    },
+    {
+      "id": "nd_8e68b08f",
+      "kind": "dialogue",
+      "name": "ch_promise_no",
+      "layout": {
+        "x": 520,
+        "y": 430,
+        "width": 380,
+        "writingHeight": 460,
+        "fitHeight": true
+      },
+      "script": {
+        "primaryLocale": "ko-KR",
+        "sourceRevision": 1,
+        "lines": [
+          {
+            "id": "cy_promise_102",
+            "revision": 1
+          }
+        ],
+        "locales": [
+          {
+            "locale": "ko-KR",
+            "entries": {
+              "cy_promise_102": {
+                "speaker": "서하",
+                "text": "그래요. 첫 줄은 서두르면 꼭 지우게 되더라고요."
+              }
+            }
+          }
+        ]
+      },
+      "branchCard": true,
+      "title": "거리를 두다",
+      "lines": [
+        {
+          "lineId": "cy_promise_102",
+          "condition": {
+            "kind": "beginIf",
+            "condition": "거리를 두다"
+          }
+        }
+      ],
+      "trailing": [
+        {
+          "kind": "endIf"
+        }
+      ]
+    },
+    {
+      "id": "nd_f02bd2df",
+      "kind": "dialogue",
+      "name": "ch_promise_outro",
+      "layout": {
+        "x": 0,
+        "y": 600,
+        "width": 380,
+        "writingHeight": 460,
+        "fitHeight": true
+      },
+      "script": {
+        "primaryLocale": "ko-KR",
+        "sourceRevision": 1,
+        "lines": [
+          {
+            "id": "cy_promise_103",
+            "revision": 1
+          }
+        ],
+        "locales": [
+          {
+            "locale": "ko-KR",
+            "entries": {
+              "cy_promise_103": {
+                "text": "서하는 두 책 사이에 마른 벚꽃 한 송이를 나누어 끼웠다."
+              }
+            }
+          }
+        ]
+      },
+      "episodeMark": "ch_promise_outro",
+      "lines": [
+        {
+          "lineId": "cy_promise_103",
+          "detour": [
+            "nd_21dd8d9b",
+            "nd_8e68b08f"
+          ]
+        }
+      ]
+    }
+  ]
+}

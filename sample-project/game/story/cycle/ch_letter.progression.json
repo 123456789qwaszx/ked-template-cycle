@@ -7,10 +7,17 @@
     {
       "EpisodeId": "ch_letter_intro",
       "Title": "저녁의 편지",
+      "IndexText": "",
       "DialogueEntryId": "ch_letter_intro",
-      "SceneId": "ch_letter_scene",
+      "VisibleConditions": [],
+      "UnlockConditions": [],
+      "NextOptions": [],
       "EventKey": "",
-      "NextOptions": []
+      "SceneId": "ch_letter_scene",
+      "Position": {
+        "X": 0,
+        "Y": 0
+      }
     }
   ]
 }

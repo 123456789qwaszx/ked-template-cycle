@@ -1,0 +1,204 @@
+{
+  "formatVersion": 3,
+  "fileId": "sf_6a7a3842",
+  "name": "ch_meet",
+  "nodes": [
+    {
+      "id": "nd_7c0d35e5",
+      "kind": "dialogue",
+      "name": "ch_meet_intro",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 380,
+        "writingHeight": 460,
+        "fitHeight": true
+      },
+      "script": {
+        "primaryLocale": "ko-KR",
+        "sourceRevision": 1,
+        "lines": [
+          {
+            "id": "cy_meet_001",
+            "revision": 1
+          },
+          {
+            "id": "cy_meet_002",
+            "revision": 1
+          },
+          {
+            "id": "cy_meet_003",
+            "revision": 1
+          },
+          {
+            "id": "cy_meet_004",
+            "revision": 1
+          }
+        ],
+        "locales": [
+          {
+            "locale": "ko-KR",
+            "entries": {
+              "cy_meet_001": {
+                "text": "창가의 반납대에 책을 내려놓자 맞은편에서 손 하나가 불쑥 나타났다."
+              },
+              "cy_meet_002": {
+                "speaker": "서하",
+                "text": "잠깐만요. 혹시 그 책, 뒤표지 안쪽에 배가 그려져 있나요?"
+              },
+              "cy_meet_003": {
+                "text": "작은 종이배였다. 내 손가락과 그 사람의 손가락이 돛 끝에서 만났다."
+              },
+              "cy_meet_004": {
+                "speaker": "서하",
+                "text": "그 책, 나도 찾고 있었는데. 혹시 같이 찾아볼래요? 짝이 되는 다른 한 권을요."
+              }
+            }
+          }
+        ]
+      },
+      "episodeMark": "ch_meet_intro",
+      "lines": []
+    },
+    {
+      "id": "nd_2df18eb6",
+      "kind": "dialogue",
+      "name": "ch_meet_yes",
+      "layout": {
+        "x": 520,
+        "y": 0,
+        "width": 380,
+        "writingHeight": 460,
+        "fitHeight": true
+      },
+      "script": {
+        "primaryLocale": "ko-KR",
+        "sourceRevision": 1,
+        "lines": [
+          {
+            "id": "cy_meet_101",
+            "revision": 1
+          }
+        ],
+        "locales": [
+          {
+            "locale": "ko-KR",
+            "entries": {
+              "cy_meet_101": {
+                "speaker": "서하",
+                "text": "난 서하예요. 그쪽은 높은 칸을 봐 줄래요? 난 밑에서부터 찾아볼게요."
+              }
+            }
+          }
+        ]
+      },
+      "branchCard": true,
+      "title": "마음을 열다",
+      "lines": [
+        {
+          "lineId": "cy_meet_101",
+          "condition": {
+            "kind": "beginIf",
+            "condition": "마음을 열다"
+          }
+        }
+      ],
+      "trailing": [
+        {
+          "kind": "endIf"
+        }
+      ]
+    },
+    {
+      "id": "nd_f20bf31a",
+      "kind": "dialogue",
+      "name": "ch_meet_no",
+      "layout": {
+        "x": 520,
+        "y": 430,
+        "width": 380,
+        "writingHeight": 460,
+        "fitHeight": true
+      },
+      "script": {
+        "primaryLocale": "ko-KR",
+        "sourceRevision": 1,
+        "lines": [
+          {
+            "id": "cy_meet_102",
+            "revision": 1
+          }
+        ],
+        "locales": [
+          {
+            "locale": "ko-KR",
+            "entries": {
+              "cy_meet_102": {
+                "speaker": "서하",
+                "text": "아, 혼자 보시는 게 편하시구나. 그럼 전 저쪽에 있을게요."
+              }
+            }
+          }
+        ]
+      },
+      "branchCard": true,
+      "title": "거리를 두다",
+      "lines": [
+        {
+          "lineId": "cy_meet_102",
+          "condition": {
+            "kind": "beginIf",
+            "condition": "거리를 두다"
+          }
+        }
+      ],
+      "trailing": [
+        {
+          "kind": "endIf"
+        }
+      ]
+    },
+    {
+      "id": "nd_949ff5db",
+      "kind": "dialogue",
+      "name": "ch_meet_outro",
+      "layout": {
+        "x": 0,
+        "y": 600,
+        "width": 380,
+        "writingHeight": 460,
+        "fitHeight": true
+      },
+      "script": {
+        "primaryLocale": "ko-KR",
+        "sourceRevision": 1,
+        "lines": [
+          {
+            "id": "cy_meet_103",
+            "revision": 1
+          }
+        ],
+        "locales": [
+          {
+            "locale": "ko-KR",
+            "entries": {
+              "cy_meet_103": {
+                "text": "책등 사이로 난 좁은 틈에, 바다가 한 줄 들어와 있었다."
+              }
+            }
+          }
+        ]
+      },
+      "episodeMark": "ch_meet_outro",
+      "lines": [
+        {
+          "lineId": "cy_meet_103",
+          "detour": [
+            "nd_2df18eb6",
+            "nd_f20bf31a"
+          ]
+        }
+      ]
+    }
+  ]
+}

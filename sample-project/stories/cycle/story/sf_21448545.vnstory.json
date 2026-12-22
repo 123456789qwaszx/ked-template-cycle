@@ -1,0 +1,62 @@
+{
+  "formatVersion": 3,
+  "fileId": "sf_21448545",
+  "name": "ch_open",
+  "nodes": [
+    {
+      "id": "nd_0800e9ee",
+      "kind": "dialogue",
+      "name": "ch_open_intro",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 380,
+        "writingHeight": 460,
+        "fitHeight": true
+      },
+      "script": {
+        "primaryLocale": "ko-KR",
+        "sourceRevision": 1,
+        "lines": [
+          {
+            "id": "cy_open_001",
+            "revision": 1
+          },
+          {
+            "id": "cy_open_002",
+            "revision": 1
+          },
+          {
+            "id": "cy_open_003",
+            "revision": 1
+          },
+          {
+            "id": "cy_open_004",
+            "revision": 1
+          }
+        ],
+        "locales": [
+          {
+            "locale": "ko-KR",
+            "entries": {
+              "cy_open_001": {
+                "text": "배표에 찍힌 출항일은 사흘 뒤였다. 벚꽃이 지기 전에 떠나게 됐다."
+              },
+              "cy_open_002": {
+                "text": "짐을 싸다 도서관 책 한 권을 발견했다. 마지막 장에 반납 도장 대신 연필 자국이 남아 있었다."
+              },
+              "cy_open_003": {
+                "text": "“이 마을을 떠나는 사람에게. 첫 문장을 부탁해요.”"
+              },
+              "cy_open_004": {
+                "text": "표지에는 제목도 글쓴이도 없었다. 누가 이런 책을 만들었을까?"
+              }
+            }
+          }
+        ]
+      },
+      "episodeMark": "ch_open_intro",
+      "lines": []
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "formatVersion": 5,
+  "title": "사흘의 책갈피",
+  "startNode": "nd_0800e9ee",
+  "files": [
+    {
+      "id": "sf_21448545",
+      "name": "ch_open",
+      "path": "story/sf_21448545.vnstory.json"
+    },
+    {
+      "id": "sf_6a7a3842",
+      "name": "ch_meet",
+      "path": "story/sf_6a7a3842.vnstory.json"
+    },
+    {
+      "id": "sf_9b98916a",
+      "name": "ch_tea",
+      "path": "story/sf_9b98916a.vnstory.json"
+    },
+    {
+      "id": "sf_5f0bdae7",
+      "name": "ch_promise",
+      "path": "story/sf_5f0bdae7.vnstory.json"
+    },
+    {
+      "id": "sf_b63bb3f9",
+      "name": "ch_break",
+      "path": "story/sf_b63bb3f9.vnstory.json"
+    },
+    {
+      "id": "sf_d5f4d3fe",
+      "name": "ch_letter",
+      "path": "story/sf_d5f4d3fe.vnstory.json"
+    },
+    {
+      "id": "sf_00f6eb7a",
+      "name": "ch_together",
+      "path": "story/sf_00f6eb7a.vnstory.json"
+    },
+    {
+      "id": "sf_85a4f371",
+      "name": "ch_alone",
+      "path": "story/sf_85a4f371.vnstory.json"
+    }
+  ],
+  "chapters": [
+    {
+      "chapterId": "ch_open",
+      "displayName": "도입",
+      "episodes": [
+        {
+          "episodeId": "ch_open_intro",
+          "x": 0,
+          "y": 0,
+          "title": "도입",
+          "sceneId": "ch_open_scene"
+        }
+      ]
+    },
+    {
+      "chapterId": "ch_meet",
+      "displayName": "도서관 첫 만남",
+      "episodes": [
+        {
+          "episodeId": "ch_meet_intro",
+          "x": 0,
+          "y": 0,
+          "title": "도서관 첫 만남",
+          "sceneId": "ch_meet_scene"
+        },
+        {
+          "episodeId": "ch_meet_outro",
+          "x": 760,
+          "y": 0,
+          "title": "도서관 첫 만남 · 돌아오는 길",
+          "sceneId": "ch_meet_scene"
+        }
+      ],
+      "edges": [
+        {
+          "from": "ch_meet_intro",
+          "to": "ch_meet_outro",
+          "optionLabel": "책을 같이 찾는다",
+          "statChanges": [
+            {
+              "key": "rapport_gain",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "from": "ch_meet_intro",
+          "to": "ch_meet_outro",
+          "optionLabel": "혼자 찾는다"
+        }
+      ],
+      "conditions": [
+        {
+          "label": "마음을 열다",
+          "expression": "rapport_gain >= 1"
+        },
+        {
+          "label": "거리를 두다",
+          "expression": "rapport_gain == 0"
+        }
+      ],
+      "stats": [
+        {
+          "key": "rapport_gain",
+          "initial": 0,
+          "minimum": 0,
+          "maximum": 1
+        }
+      ],
+      "choiceOptions": [
+        {
+          "text": "책을 같이 찾는다",
+          "index": "10"
+        },
+        {
+          "text": "혼자 찾는다",
+          "index": "20"
+        }
+      ]
+    },
+    {
+      "chapterId": "ch_tea",
+      "displayName": "카페 대화",
+      "episodes": [
+        {
+          "episodeId": "ch_tea_intro",
+          "x": 0,
+          "y": 0,
+          "title": "카페 대화",
+          "sceneId": "ch_tea_scene"
+        },
+        {
+          "episodeId": "ch_tea_outro",
+          "x": 760,
+          "y": 0,
+          "title": "카페 대화 · 돌아오는 길",
+          "sceneId": "ch_tea_scene"
+        }
+      ],
+      "edges": [
+        {
+          "from": "ch_tea_intro",
+          "to": "ch_tea_outro",
+          "optionLabel": "이야기를 듣는다",
+          "statChanges": [
+            {
+              "key": "rapport_gain",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "from": "ch_tea_intro",
+          "to": "ch_tea_outro",
+          "optionLabel": "먼저 떠난다"
+        }
+      ],
+      "conditions": [
+        {
+          "label": "마음을 열다",
+          "expression": "rapport_gain >= 1"
+        },
+        {
+          "label": "거리를 두다",
+          "expression": "rapport_gain == 0"
+        }
+      ],
+      "stats": [
+        {
+          "key": "rapport_gain",
+          "initial": 0,
+          "minimum": 0,
+          "maximum": 1
+        }
+      ],
+      "choiceOptions": [
+        {
+          "text": "이야기를 듣는다",
+          "index": "10"
+        },
+        {
+          "text": "먼저 떠난다",
+          "index": "20"
+        }
+      ]
+    },
+    {
+      "chapterId": "ch_promise",
+      "displayName": "약속",
+      "episodes": [
+        {
+          "episodeId": "ch_promise_intro",
+          "x": 0,
+          "y": 0,
+          "title": "약속",
+          "sceneId": "ch_promise_scene"
+        },
+        {
+          "episodeId": "ch_promise_outro",
+          "x": 760,
+          "y": 0,
+          "title": "약속 · 돌아오는 길",
+          "sceneId": "ch_promise_scene"
+        }
+      ],
+      "edges": [
+        {
+          "from": "ch_promise_intro",
+          "to": "ch_promise_outro",
+          "optionLabel": "약속을 잡는다",
+          "statChanges": [
+            {
+              "key": "rapport_gain",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "from": "ch_promise_intro",
+          "to": "ch_promise_outro",
+          "optionLabel": "다음으로 미룬다"
+        }
+      ],
+      "conditions": [
+        {
+          "label": "마음을 열다",
+          "expression": "rapport_gain >= 1"
+        },
+        {
+          "label": "거리를 두다",
+          "expression": "rapport_gain == 0"
+        }
+      ],
+      "stats": [
+        {
+          "key": "rapport_gain",
+          "initial": 0,
+          "minimum": 0,
+          "maximum": 1
+        }
+      ],
+      "choiceOptions": [
+        {
+          "text": "약속을 잡는다",
+          "index": "10"
+        },
+        {
+          "text": "다음으로 미룬다",
+          "index": "20"
+        }
+      ]
+    },
+    {
+      "chapterId": "ch_break",
+      "displayName": "짧은 휴식",
+      "episodes": [
+        {
+          "episodeId": "ch_break_intro",
+          "x": 0,
+          "y": 0,
+          "title": "짧은 휴식",
+          "sceneId": "ch_break_scene"
+        }
+      ]
+    },
+    {
+      "chapterId": "ch_letter",
+      "displayName": "저녁의 편지",
+      "episodes": [
+        {
+          "episodeId": "ch_letter_intro",
+          "x": 0,
+          "y": 0,
+          "title": "저녁의 편지",
+          "sceneId": "ch_letter_scene"
+        }
+      ]
+    },
+    {
+      "chapterId": "ch_together",
+      "displayName": "동행",
+      "episodes": [
+        {
+          "episodeId": "ch_together_intro",
+          "x": 0,
+          "y": 0,
+          "title": "동행",
+          "sceneId": "ch_together_scene"
+        }
+      ]
+    },
+    {
+      "chapterId": "ch_alone",
+      "displayName": "기본",
+      "episodes": [
+        {
+          "episodeId": "ch_alone_intro",
+          "x": 0,
+          "y": 0,
+          "title": "기본",
+          "sceneId": "ch_alone_scene"
+        }
+      ]
+    }
+  ],
+  "speakers": [
+    {
+      "name": "서하",
+      "characterId": "seoha"
+    }
+  ]
+}

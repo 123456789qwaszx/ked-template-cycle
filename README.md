@@ -1,26 +1,18 @@
-# KED Cycle
+# KED Cycle · 사흘의 책갈피
 
-Unity 6000.3.16f1 · .NET 8. Git Bash에서 아래 명령으로 개발용 작업 폴더를 준비합니다.
+Unity 6000.3.16f1 프로젝트입니다. 공통 패키지 네 저장소는 같은 부모 폴더에 둡니다. 로컬 작업판은 함께 제공한 스냅샷 또는 Git 번들의 커밋을 사용하세요. 기존 체크아웃은 자동 전환하지 않습니다.
 
-```bash
-git clone --branch dev https://github.com/123456789qwaszx/ked-template-cycle.git
-cd ked-template-cycle
-bash scripts/setup-local-packages.sh
-```
-
-세 패키지는 같은 부모 폴더 아래에 둡니다. 스크립트는 새로 복제한 패키지를 지정된 커밋으로 맞춥니다. 기존 체크아웃은 수정하지 않으므로 버전 차이 경고가 뜨면 현재 작업부터 확인하세요. T02-02 ZIP의 패키지 폴더는 당시 버전의 스냅샷입니다. 새로 시작할 때는 별도 빈 폴더를 권장합니다.
-
-로컬 패키지 경로와 잠금 파일은 `python3 ../ked-presentation-runtime/scripts/verify-template.py`로 검사할 수 있습니다.
-
-이 프로젝트는 일정과 Chapter 실행을 검증하는 단계입니다. 아직 플레이 가능한 Unity 씬이나 연출 대본, 전용 UI는 없습니다.
+- 끝까지 진행하려면 `Assets/Cycle/Scenes/Cycle.unity`를 열고 처음부터를 선택합니다. 사흘 동안 도서관과 카페를 방문합니다. 도서관에서 두 번 긍정적으로 답하면 저녁 편지를 받고 동행 엔딩으로 갑니다. 첫 만남에서 거절하고 도서관만 방문하면 혼자 엔딩입니다.
+- 타이틀·지도·편지·엔딩은 `Assets/Game/CycleScreen*.cs`와 `Resources/KedUI/CycleScreen.prefab`, 설정은 `Assets/Game/CycleSettings.cs`, 재생과 모달은 `Assets/KedUI`의 화면을 사용합니다. 원화와 음향은 `sample-project/assets`, GUI 리소스는 `Assets/Cycle/UI/Art`에서 교체합니다.
+- `sample-project/stories/cycle/cycle.vnproject.json`을 Director에서 편집합니다. Tools로 같은 이야기의 `staging`을 합성합니다. 8개 진행 그래프, 11개 대화 입구와 6개 조건부 분기 대본을 사용합니다.
+- `bash scripts/setup-local-packages.sh`로 형제 패키지를 확인하고 `python scripts/build-windows.py --check`로 소스와 견본을 점검합니다. Windows 빌드는 `--check` 대신 `--unity "Unity.exe의 절대 경로"`를 줍니다. 전체 검수는 인계본 루트의 Build-Windows.cmd를 사용하세요.
 
 ## 구조
 
 - `Assets/Cycle/CycleFlow.cs`가 하루와 회차를 관리한다. T02-01 일정표 9행을 `sample-project/game/cycle/schedule.json`으로 옮겼다. 마지막 날은 생성자에서 3으로 설정한다.
-- `sample-project/game/story/cycle`의 8개 진행 그래프는 엑셀의 챕터 대조표로 만든 시험 데이터다. 실제 게임 제작에서는 Story Director에서 내보낸 그래프와 대사를 사용한다. 엑셀 실시간 연결은 없다.
 - 회차당 `CycleSession` 하나에 실제 PlaybackUnit과 선택 UI, 저장 구현을 전달한다. 자유 시간에는 `Begin("library")` 또는 `Begin("cafe")`를, 자동 시간에는 `Begin()`을 호출한다. 시나리오의 첫 챕터를 자동으로 열지 않는다.
 - `SceneRunner`가 최종 장면을 확정하면 상태를 보관한다. 메인 스레드에서 `Poll()`을 호출해 드라이버 종료 후 한 번만 진행시킨다. Committed이면 다음 시간대 또는 엔딩을 표시한다. Interrupted이면 실패 또는 중지로 처리한다. 취소하려면 ExitAsync 완료 후 Poll까지 호출한다.
-- 미리보기에는 게임 진행용 세션을 연결하지 않는다. Unity 화면 및 편집기 연결은 후속 작업이다.
+- 미리보기에는 게임 진행용 세션을 연결하지 않는다. `CyclePreview`가 저장소 없이 같은 무대를 사용한다. 기존 회차로 복귀할 때는 활성 저장을 다시 읽는다.
 
 ## 일정 저장과 복원
 

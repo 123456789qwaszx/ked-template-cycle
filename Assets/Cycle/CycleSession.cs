@@ -16,6 +16,9 @@ namespace Ked.Template.Cycle
         private ChapterState _committed;
         private bool _starting;
         public CycleFlow Flow { get; }
+        public ScheduleRow ActiveEvent => _active;
+        public ChapterState CurrentState => _driver.CurrentState;
+        public bool IsSwitching => _switching;
         public bool IsRunning => _starting || _driver.IsRunning;
         public bool HasPendingEvent => _active != null;
 
@@ -39,6 +42,7 @@ namespace Ked.Template.Cycle
             _active = row;
             _starting = true;
             try { _driver.Start(chapter, chapter.CreateEntryState()); }
+            catch { _active = null; throw; }
             finally { _starting = false; }
             return row.Id;
         }

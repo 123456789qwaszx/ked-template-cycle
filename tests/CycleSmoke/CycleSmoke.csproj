@@ -21,6 +21,8 @@
     <Compile Include="$(Ked)/Assets/Ked.Presentation/Playback/Memory/*.cs" />
     <Compile Include="$(Ked)/Assets/Ked.Presentation/ProgressionHost/*Save*.cs" />
     <Compile Include="$(Ked)/Assets/Ked.Presentation/Playback/DialoguePresenter/Line/LineTarget.cs" />
+    <Compile Include="$(Ked)/Assets/Ked.Presentation/Core/**/*.cs" />
+    <None Include="../../sample-project/game/story/cycle/*.yarn" Link="game/story/cycle/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Compile Include="Stubs.cs" />
     <Compile Include="../../Assets/Cycle/*.cs" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />

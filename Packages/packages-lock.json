@@ -6,6 +6,19 @@
       "source": "local",
       "dependencies": {}
     },
+    "com.ked.novel-ui": {
+      "version": "file:../../ked-presentation-runtime/Assets/Ked.NovelUI",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.ked.presentation": "0.1.0",
+        "com.ked.progression": "0.1.0",
+        "com.ked.ui-presentation-flow": "0.1.0",
+        "com.unity.ugui": "2.0.0",
+        "com.unity.modules.ui": "1.0.0",
+        "com.unity.modules.jsonserialize": "1.0.0"
+      }
+    },
     "com.ked.presentation": {
       "version": "file:../../ked-presentation-runtime/Assets/Ked.Presentation",
       "depth": 0,
@@ -30,6 +43,16 @@
       "source": "local",
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.2.1"
+      }
+    },
+    "com.ked.ui-presentation-flow": {
+      "version": "file:../../UIPresentationFlow/Assets/UIPresentationFlow",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.unity.ugui": "2.0.0",
+        "com.unity.modules.ui": "1.0.0",
+        "com.unity.modules.jsonserialize": "1.0.0"
       }
     },
     "com.unity.burst": {

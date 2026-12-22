@@ -1,0 +1,72 @@
+{
+  "ChapterId": "ch_promise",
+  "DisplayName": "약속",
+  "StartEpisodeId": "ch_promise_intro",
+  "Stats": [
+    {
+      "Key": "rapport_gain",
+      "DisplayName": "rapport_gain",
+      "Type": "Number",
+      "Initial": 0,
+      "Minimum": 0,
+      "Maximum": 1
+    }
+  ],
+  "Nodes": [
+    {
+      "EpisodeId": "ch_promise_intro",
+      "Title": "약속",
+      "IndexText": "",
+      "DialogueEntryId": "ch_promise_intro",
+      "VisibleConditions": [],
+      "UnlockConditions": [],
+      "NextOptions": [
+        {
+          "TargetEpisodeId": "ch_promise_outro",
+          "ChoiceLabel": "약속을 잡는다",
+          "Auto": false,
+          "VisibleConditions": [],
+          "Conditions": [],
+          "LockedReasonText": "",
+          "StatChanges": [
+            {
+              "Key": "rapport_gain",
+              "Amount": 1,
+              "Op": "Add"
+            }
+          ]
+        },
+        {
+          "TargetEpisodeId": "ch_promise_outro",
+          "ChoiceLabel": "다음으로 미룬다",
+          "Auto": false,
+          "VisibleConditions": [],
+          "Conditions": [],
+          "LockedReasonText": "",
+          "StatChanges": []
+        }
+      ],
+      "EventKey": "",
+      "SceneId": "ch_promise_scene",
+      "Position": {
+        "X": 0,
+        "Y": 0
+      }
+    },
+    {
+      "EpisodeId": "ch_promise_outro",
+      "Title": "약속 · 돌아오는 길",
+      "IndexText": "",
+      "DialogueEntryId": "ch_promise_outro",
+      "VisibleConditions": [],
+      "UnlockConditions": [],
+      "NextOptions": [],
+      "EventKey": "",
+      "SceneId": "ch_promise_scene",
+      "Position": {
+        "X": 760,
+        "Y": 0
+      }
+    }
+  ]
+}

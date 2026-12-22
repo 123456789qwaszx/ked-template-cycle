@@ -7,10 +7,17 @@
     {
       "EpisodeId": "ch_open_intro",
       "Title": "도입",
+      "IndexText": "",
       "DialogueEntryId": "ch_open_intro",
-      "SceneId": "ch_open_scene",
+      "VisibleConditions": [],
+      "UnlockConditions": [],
+      "NextOptions": [],
       "EventKey": "",
-      "NextOptions": []
+      "SceneId": "ch_open_scene",
+      "Position": {
+        "X": 0,
+        "Y": 0
+      }
     }
   ]
 }

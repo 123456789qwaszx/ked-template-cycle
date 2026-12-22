@@ -7,10 +7,17 @@
     {
       "EpisodeId": "ch_break_intro",
       "Title": "짧은 휴식",
+      "IndexText": "",
       "DialogueEntryId": "ch_break_intro",
-      "SceneId": "ch_break_scene",
+      "VisibleConditions": [],
+      "UnlockConditions": [],
+      "NextOptions": [],
       "EventKey": "",
-      "NextOptions": []
+      "SceneId": "ch_break_scene",
+      "Position": {
+        "X": 0,
+        "Y": 0
+      }
     }
   ]
 }

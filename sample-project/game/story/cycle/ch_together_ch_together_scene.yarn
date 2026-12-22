@@ -1,0 +1,24 @@
+// 장면: ch_together_scene
+
+// 에피소드: 동행
+title: ch_together_intro
+---
+<<at in screen_cover black 0fr>>
+<<at in shot_reset_all 0fr>>
+<<at in bg_spawn bg_main harbor stage00>>
+<<at in bg_fade_in bg_main 0fr>>
+<<at in bgm audio/tide 1s>>
+<<at in screen_cover_clear 0.55s>>
+<<at in sfx audio/page>>
+[beat=in/]밧줄 풀리는 소리가 들렸다. 서하가 내 무릎 위에 초록색 책 한 권을 올려 주었다. #line:cy_together_001
+<<at in slot seoha>>
+<<at in cast seoha seoha a 01>>
+<<at in place seoha 0u -3u 0fr>>
+<<at in fade_in seoha 0.5s>>
+<<at in motion seoha g10_bob>>
+서하: [beat=in/]하나, 둘, 셋 하면 바꿔 읽어요. 약속한 대로 한 줄씩. #line:cy_together_002
+“내가 돌아올 때까지 네가 이 책을 맡아 줘.” #line:cy_together_003
+<<at in motion seoha g10_bob>>
+서하: [beat=in/]“네가 돌아올 때까지 내가 이 책을 맡을게.” #line:cy_together_004
+종이 위에 같은 날짜가 두 번 찍혔다. #line:cy_together_005
+===

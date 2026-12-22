@@ -5,7 +5,7 @@
   "Stats": [
     {
       "Key": "rapport_gain",
-      "DisplayName": "호감도 변화",
+      "DisplayName": "rapport_gain",
       "Type": "Number",
       "Initial": 0,
       "Minimum": 0,
@@ -16,16 +16,17 @@
     {
       "EpisodeId": "ch_meet_intro",
       "Title": "도서관 첫 만남",
+      "IndexText": "",
       "DialogueEntryId": "ch_meet_intro",
-      "SceneId": "ch_meet_scene",
-      "EventKey": "",
+      "VisibleConditions": [],
+      "UnlockConditions": [],
       "NextOptions": [
         {
           "TargetEpisodeId": "ch_meet_outro",
           "ChoiceLabel": "책을 같이 찾는다",
           "Auto": false,
-          "Conditions": [],
           "VisibleConditions": [],
+          "Conditions": [],
           "LockedReasonText": "",
           "StatChanges": [
             {
@@ -39,20 +40,33 @@
           "TargetEpisodeId": "ch_meet_outro",
           "ChoiceLabel": "혼자 찾는다",
           "Auto": false,
-          "Conditions": [],
           "VisibleConditions": [],
+          "Conditions": [],
           "LockedReasonText": "",
           "StatChanges": []
         }
-      ]
+      ],
+      "EventKey": "",
+      "SceneId": "ch_meet_scene",
+      "Position": {
+        "X": 0,
+        "Y": 0
+      }
     },
     {
       "EpisodeId": "ch_meet_outro",
-      "Title": "도서관 첫 만남",
+      "Title": "도서관 첫 만남 · 돌아오는 길",
+      "IndexText": "",
       "DialogueEntryId": "ch_meet_outro",
-      "SceneId": "ch_meet_scene",
+      "VisibleConditions": [],
+      "UnlockConditions": [],
+      "NextOptions": [],
       "EventKey": "",
-      "NextOptions": []
+      "SceneId": "ch_meet_scene",
+      "Position": {
+        "X": 760,
+        "Y": 0
+      }
     }
   ]
 }

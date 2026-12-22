@@ -1,0 +1,197 @@
+{
+  "formatVersion": 3,
+  "fileId": "sf_9b98916a",
+  "name": "ch_tea",
+  "nodes": [
+    {
+      "id": "nd_cc9b8d19",
+      "kind": "dialogue",
+      "name": "ch_tea_intro",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 380,
+        "writingHeight": 460,
+        "fitHeight": true
+      },
+      "script": {
+        "primaryLocale": "ko-KR",
+        "sourceRevision": 1,
+        "lines": [
+          {
+            "id": "cy_tea_001",
+            "revision": 1
+          },
+          {
+            "id": "cy_tea_002",
+            "revision": 1
+          },
+          {
+            "id": "cy_tea_003",
+            "revision": 1
+          }
+        ],
+        "locales": [
+          {
+            "locale": "ko-KR",
+            "entries": {
+              "cy_tea_001": {
+                "text": "테라스의 빈 의자에 앉자 바람에 날린 쪽지 한 장이 찻잔에 걸렸다."
+              },
+              "cy_tea_002": {
+                "speaker": "서하",
+                "text": "앗, 제 쪽지예요! 젖은 데는 없어요?"
+              },
+              "cy_tea_003": {
+                "speaker": "서하",
+                "text": "여기서 배를 탄 사람들이 남긴 문장을 모으고 있어요. 한 편만 읽어 드릴까요?"
+              }
+            }
+          }
+        ]
+      },
+      "episodeMark": "ch_tea_intro",
+      "lines": []
+    },
+    {
+      "id": "nd_21796931",
+      "kind": "dialogue",
+      "name": "ch_tea_yes",
+      "layout": {
+        "x": 520,
+        "y": 0,
+        "width": 380,
+        "writingHeight": 460,
+        "fitHeight": true
+      },
+      "script": {
+        "primaryLocale": "ko-KR",
+        "sourceRevision": 1,
+        "lines": [
+          {
+            "id": "cy_tea_101",
+            "revision": 1
+          }
+        ],
+        "locales": [
+          {
+            "locale": "ko-KR",
+            "entries": {
+              "cy_tea_101": {
+                "speaker": "서하",
+                "text": "“일곱 번이나 떠났는데 엄마는 아직도 멀미약을 여덟 봉지씩 사 온다.” 이게 제가 제일 좋아하는 첫 문장이에요."
+              }
+            }
+          }
+        ]
+      },
+      "branchCard": true,
+      "title": "마음을 열다",
+      "lines": [
+        {
+          "lineId": "cy_tea_101",
+          "condition": {
+            "kind": "beginIf",
+            "condition": "마음을 열다"
+          }
+        }
+      ],
+      "trailing": [
+        {
+          "kind": "endIf"
+        }
+      ]
+    },
+    {
+      "id": "nd_db67ce8b",
+      "kind": "dialogue",
+      "name": "ch_tea_no",
+      "layout": {
+        "x": 520,
+        "y": 430,
+        "width": 380,
+        "writingHeight": 460,
+        "fitHeight": true
+      },
+      "script": {
+        "primaryLocale": "ko-KR",
+        "sourceRevision": 1,
+        "lines": [
+          {
+            "id": "cy_tea_102",
+            "revision": 1
+          }
+        ],
+        "locales": [
+          {
+            "locale": "ko-KR",
+            "entries": {
+              "cy_tea_102": {
+                "speaker": "서하",
+                "text": "다음에요, 그럼. 가시는 길에 꽃잎이 잔뜩 쌓인 계단은 조심하세요."
+              }
+            }
+          }
+        ]
+      },
+      "branchCard": true,
+      "title": "거리를 두다",
+      "lines": [
+        {
+          "lineId": "cy_tea_102",
+          "condition": {
+            "kind": "beginIf",
+            "condition": "거리를 두다"
+          }
+        }
+      ],
+      "trailing": [
+        {
+          "kind": "endIf"
+        }
+      ]
+    },
+    {
+      "id": "nd_e28ab13f",
+      "kind": "dialogue",
+      "name": "ch_tea_outro",
+      "layout": {
+        "x": 0,
+        "y": 600,
+        "width": 380,
+        "writingHeight": 460,
+        "fitHeight": true
+      },
+      "script": {
+        "primaryLocale": "ko-KR",
+        "sourceRevision": 1,
+        "lines": [
+          {
+            "id": "cy_tea_103",
+            "revision": 1
+          }
+        ],
+        "locales": [
+          {
+            "locale": "ko-KR",
+            "entries": {
+              "cy_tea_103": {
+                "text": "찬 바닷바람에 찻잔 속의 꽃잎이 가만히 돌았다."
+              }
+            }
+          }
+        ]
+      },
+      "episodeMark": "ch_tea_outro",
+      "lines": [
+        {
+          "lineId": "cy_tea_103",
+          "detour": [
+            "nd_21796931",
+            "nd_db67ce8b"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+// 장면: ch_promise_scene
+
+// 에피소드: 약속
+title: ch_promise_intro
+---
+<<at in screen_cover black 0fr>>
+<<at in shot_reset_all 0fr>>
+<<at in bg_spawn bg_main library stage00>>
+<<at in bg_fade_in bg_main 0fr>>
+<<at in bgm audio/tide 1s>>
+<<at in screen_cover_clear 0.55s>>
+[beat=in/]초록색 표지 두 권을 나란히 펼쳐 놓고 서하가 나를 기다리고 있었다. #line:cy_promise_001
+<<at in slot seoha>>
+<<at in cast seoha seoha a 01>>
+<<at in place seoha 0u -3u 0fr>>
+<<at in fade_in seoha 0.5s>>
+<<at in motion seoha g10_bob>>
+서하: [beat=in/]찾았어요. 한 권은 떠나는 사람이, 다른 한 권은 남는 사람이 쓰는 거래요. #line:cy_promise_002
+<<at in motion seoha g10_bob>>
+서하: [beat=in/]이상하죠? 여기 날짜가 같은 글이 하나도 없어요. #line:cy_promise_003
+<<at in motion seoha g10_bob>>
+서하: [beat=in/]우리, 마지막 배가 뜨기 전에 같이 한 장씩 써 볼래요? #line:cy_promise_004
+===
+
+// 에피소드: 약속 · 돌아오는 길
+title: ch_promise_outro
+---
+<<detour ch_promise_yes>>
+<<detour ch_promise_no>>
+서하는 두 책 사이에 마른 벚꽃 한 송이를 나누어 끼웠다. #line:cy_promise_103
+===
+
+// 분기 카드: 마음을 열다 — 「약속 · 돌아오는 길」에서 들른다
+title: ch_promise_yes
+---
+<<if stat("rapport_gain") >= 1>>
+<<at in motion seoha g10_bob>>
+    서하: [beat=in/]그럼 선착장에서 만나요. 그 전에 책 사이에 쪽지 하나 끼워 둘게요. #line:cy_promise_101
+<<endif>>
+===
+
+// 분기 카드: 거리를 두다 — 「약속 · 돌아오는 길」에서 들른다
+title: ch_promise_no
+---
+<<if stat("rapport_gain") == 0>>
+<<at in motion seoha g10_bob>>
+    서하: [beat=in/]그래요. 첫 줄은 서두르면 꼭 지우게 되더라고요. #line:cy_promise_102
+<<endif>>
+===

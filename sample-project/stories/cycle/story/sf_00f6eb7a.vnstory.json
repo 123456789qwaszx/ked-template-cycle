@@ -1,0 +1,71 @@
+{
+  "formatVersion": 3,
+  "fileId": "sf_00f6eb7a",
+  "name": "ch_together",
+  "nodes": [
+    {
+      "id": "nd_475dfd8f",
+      "kind": "dialogue",
+      "name": "ch_together_intro",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 380,
+        "writingHeight": 460,
+        "fitHeight": true
+      },
+      "script": {
+        "primaryLocale": "ko-KR",
+        "sourceRevision": 1,
+        "lines": [
+          {
+            "id": "cy_together_001",
+            "revision": 1
+          },
+          {
+            "id": "cy_together_002",
+            "revision": 1
+          },
+          {
+            "id": "cy_together_003",
+            "revision": 1
+          },
+          {
+            "id": "cy_together_004",
+            "revision": 1
+          },
+          {
+            "id": "cy_together_005",
+            "revision": 1
+          }
+        ],
+        "locales": [
+          {
+            "locale": "ko-KR",
+            "entries": {
+              "cy_together_001": {
+                "text": "밧줄 풀리는 소리가 들렸다. 서하가 내 무릎 위에 초록색 책 한 권을 올려 주었다."
+              },
+              "cy_together_002": {
+                "speaker": "서하",
+                "text": "하나, 둘, 셋 하면 바꿔 읽어요. 약속한 대로 한 줄씩."
+              },
+              "cy_together_003": {
+                "text": "“내가 돌아올 때까지 네가 이 책을 맡아 줘.”"
+              },
+              "cy_together_004": {
+                "speaker": "서하",
+                "text": "“네가 돌아올 때까지 내가 이 책을 맡을게.”"
+              },
+              "cy_together_005": {
+                "text": "종이 위에 같은 날짜가 두 번 찍혔다."
+              }
+            }
+          }
+        ]
+      },
+      "episodeMark": "ch_together_intro",
+      "lines": []
+    }
+  ]
+}

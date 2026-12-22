@@ -1,0 +1,55 @@
+{
+  "formatVersion": 3,
+  "fileId": "sf_b63bb3f9",
+  "name": "ch_break",
+  "nodes": [
+    {
+      "id": "nd_0d4454d6",
+      "kind": "dialogue",
+      "name": "ch_break_intro",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 380,
+        "writingHeight": 460,
+        "fitHeight": true
+      },
+      "script": {
+        "primaryLocale": "ko-KR",
+        "sourceRevision": 1,
+        "lines": [
+          {
+            "id": "cy_break_001",
+            "revision": 1
+          },
+          {
+            "id": "cy_break_002",
+            "revision": 1
+          },
+          {
+            "id": "cy_break_003",
+            "revision": 1
+          }
+        ],
+        "locales": [
+          {
+            "locale": "ko-KR",
+            "entries": {
+              "cy_break_001": {
+                "text": "오늘은 창가에서 바다가 가장 잘 보이는 자리를 골랐다."
+              },
+              "cy_break_002": {
+                "text": "수평선 위의 배 한 척이 손톱만 해질 때까지, 괜히 연필을 깎았다."
+              },
+              "cy_break_003": {
+                "text": "다 쓴 줄 알았던 연필에서도 아직 좋은 나무 냄새가 났다."
+              }
+            }
+          }
+        ]
+      },
+      "episodeMark": "ch_break_intro",
+      "lines": []
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+// 장면: ch_meet_scene
+
+// 에피소드: 도서관 첫 만남
+title: ch_meet_intro
+---
+창가의 반납대에 책을 내려놓자 맞은편에서 손 하나가 불쑥 나타났다. #line:cy_meet_001
+서하: 잠깐만요. 혹시 그 책, 뒤표지 안쪽에 배가 그려져 있나요? #line:cy_meet_002
+작은 종이배였다. 내 손가락과 그 사람의 손가락이 돛 끝에서 만났다. #line:cy_meet_003
+서하: 그 책, 나도 찾고 있었는데. 혹시 같이 찾아볼래요? 짝이 되는 다른 한 권을요. #line:cy_meet_004
+===
+
+// 에피소드: 도서관 첫 만남 · 돌아오는 길
+title: ch_meet_outro
+---
+<<detour ch_meet_yes>>
+<<detour ch_meet_no>>
+책등 사이로 난 좁은 틈에, 바다가 한 줄 들어와 있었다. #line:cy_meet_103
+===
+
+// 분기 카드: 마음을 열다 — 「도서관 첫 만남 · 돌아오는 길」에서 들른다
+title: ch_meet_yes
+---
+<<if stat("rapport_gain") >= 1>>
+    서하: 난 서하예요. 그쪽은 높은 칸을 봐 줄래요? 난 밑에서부터 찾아볼게요. #line:cy_meet_101
+<<endif>>
+===
+
+// 분기 카드: 거리를 두다 — 「도서관 첫 만남 · 돌아오는 길」에서 들른다
+title: ch_meet_no
+---
+<<if stat("rapport_gain") == 0>>
+    서하: 아, 혼자 보시는 게 편하시구나. 그럼 전 저쪽에 있을게요. #line:cy_meet_102
+<<endif>>
+===

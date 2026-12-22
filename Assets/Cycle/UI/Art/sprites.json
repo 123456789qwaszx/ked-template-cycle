@@ -1,0 +1,761 @@
+{
+  "schema": "cycle-ui/1",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "pixelsPerUnit": 100,
+  "palette": {
+    "paper": "#FFFAED",
+    "ink": "#123D40",
+    "jade": "#0C5857",
+    "teal": "#14736D",
+    "gold": "#C69A56",
+    "glint": "#F8DF9C",
+    "coral": "#BF4D40",
+    "muted": "#546A68"
+  },
+  "sprites": [
+    {
+      "id": "action_idle",
+      "file": "Sprites/action_idle.png",
+      "width": 288,
+      "height": 96,
+      "mode": "Sliced",
+      "borderLTRB": [
+        25,
+        25,
+        25,
+        25
+      ]
+    },
+    {
+      "id": "action_hover",
+      "file": "Sprites/action_hover.png",
+      "width": 288,
+      "height": 96,
+      "mode": "Sliced",
+      "borderLTRB": [
+        25,
+        25,
+        25,
+        25
+      ]
+    },
+    {
+      "id": "action_pressed",
+      "file": "Sprites/action_pressed.png",
+      "width": 288,
+      "height": 96,
+      "mode": "Sliced",
+      "borderLTRB": [
+        25,
+        25,
+        25,
+        25
+      ]
+    },
+    {
+      "id": "action_selected",
+      "file": "Sprites/action_selected.png",
+      "width": 288,
+      "height": 96,
+      "mode": "Sliced",
+      "borderLTRB": [
+        25,
+        25,
+        25,
+        25
+      ]
+    },
+    {
+      "id": "action_disabled",
+      "file": "Sprites/action_disabled.png",
+      "width": 288,
+      "height": 96,
+      "mode": "Sliced",
+      "borderLTRB": [
+        25,
+        25,
+        25,
+        25
+      ]
+    },
+    {
+      "id": "frame_focus",
+      "file": "Sprites/frame_focus.png",
+      "width": 288,
+      "height": 96,
+      "mode": "Sliced",
+      "borderLTRB": [
+        25,
+        25,
+        25,
+        25
+      ]
+    },
+    {
+      "id": "sheet_paper",
+      "file": "Sprites/sheet_paper.png",
+      "width": 360,
+      "height": 228,
+      "mode": "Sliced",
+      "borderLTRB": [
+        25,
+        25,
+        25,
+        25
+      ]
+    },
+    {
+      "id": "sheet_jade",
+      "file": "Sprites/sheet_jade.png",
+      "width": 360,
+      "height": 228,
+      "mode": "Sliced",
+      "borderLTRB": [
+        25,
+        25,
+        25,
+        25
+      ]
+    },
+    {
+      "id": "plate_speaker",
+      "file": "Sprites/plate_speaker.png",
+      "width": 250,
+      "height": 66,
+      "mode": "Sliced",
+      "borderLTRB": [
+        25,
+        25,
+        25,
+        25
+      ]
+    },
+    {
+      "id": "plate_rose",
+      "file": "Sprites/plate_rose.png",
+      "width": 250,
+      "height": 66,
+      "mode": "Sliced",
+      "borderLTRB": [
+        25,
+        25,
+        25,
+        25
+      ]
+    },
+    {
+      "id": "round_idle",
+      "file": "Sprites/round_idle.png",
+      "width": 80,
+      "height": 80,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "round_hover",
+      "file": "Sprites/round_hover.png",
+      "width": 80,
+      "height": 80,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "round_pressed",
+      "file": "Sprites/round_pressed.png",
+      "width": 80,
+      "height": 80,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "round_selected",
+      "file": "Sprites/round_selected.png",
+      "width": 80,
+      "height": 80,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "round_disabled",
+      "file": "Sprites/round_disabled.png",
+      "width": 80,
+      "height": 80,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_book",
+      "file": "Sprites/icon_book.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_cup",
+      "file": "Sprites/icon_cup.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_menu",
+      "file": "Sprites/icon_menu.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_close",
+      "file": "Sprites/icon_close.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_arrow",
+      "file": "Sprites/icon_arrow.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_back",
+      "file": "Sprites/icon_back.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_bookmark",
+      "file": "Sprites/icon_bookmark.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_heart",
+      "file": "Sprites/icon_heart.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_sun",
+      "file": "Sprites/icon_sun.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_moon",
+      "file": "Sprites/icon_moon.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_letter",
+      "file": "Sprites/icon_letter.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_save",
+      "file": "Sprites/icon_save.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_load",
+      "file": "Sprites/icon_load.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_history",
+      "file": "Sprites/icon_history.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_sound",
+      "file": "Sprites/icon_sound.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_skip",
+      "file": "Sprites/icon_skip.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_play",
+      "file": "Sprites/icon_play.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_pause",
+      "file": "Sprites/icon_pause.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_hide",
+      "file": "Sprites/icon_hide.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_settings",
+      "file": "Sprites/icon_settings.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_check",
+      "file": "Sprites/icon_check.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_calendar",
+      "file": "Sprites/icon_calendar.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_home",
+      "file": "Sprites/icon_home.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon_plus",
+      "file": "Sprites/icon_plus.png",
+      "width": 96,
+      "height": 96,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pin",
+      "file": "Sprites/pin.png",
+      "width": 100,
+      "height": 122,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "ribbon",
+      "file": "Sprites/ribbon.png",
+      "width": 90,
+      "height": 128,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "star",
+      "file": "Sprites/star.png",
+      "width": 64,
+      "height": 64,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "rule",
+      "file": "Sprites/rule.png",
+      "width": 320,
+      "height": 28,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "blossom",
+      "file": "Sprites/blossom.png",
+      "width": 120,
+      "height": 120,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "seal",
+      "file": "Sprites/seal.png",
+      "width": 128,
+      "height": 128,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "veil",
+      "file": "Sprites/veil.png",
+      "width": 8,
+      "height": 8,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "fade",
+      "file": "Sprites/fade.png",
+      "width": 12,
+      "height": 512,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "slider_track",
+      "file": "Sprites/slider_track.png",
+      "width": 128,
+      "height": 18,
+      "mode": "Sliced",
+      "borderLTRB": [
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "id": "slider_fill",
+      "file": "Sprites/slider_fill.png",
+      "width": 128,
+      "height": 18,
+      "mode": "Sliced",
+      "borderLTRB": [
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "id": "scroll_track",
+      "file": "Sprites/scroll_track.png",
+      "width": 18,
+      "height": 128,
+      "mode": "Sliced",
+      "borderLTRB": [
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "id": "scroll_thumb",
+      "file": "Sprites/scroll_thumb.png",
+      "width": 18,
+      "height": 128,
+      "mode": "Sliced",
+      "borderLTRB": [
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "id": "slider_handle",
+      "file": "Sprites/slider_handle.png",
+      "width": 48,
+      "height": 48,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "toggle_off",
+      "file": "Sprites/toggle_off.png",
+      "width": 96,
+      "height": 52,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "toggle_on",
+      "file": "Sprites/toggle_on.png",
+      "width": 96,
+      "height": 52,
+      "mode": "Simple",
+      "borderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "slot_empty",
+      "file": "Sprites/slot_empty.png",
+      "width": 416,
+      "height": 172,
+      "mode": "Sliced",
+      "borderLTRB": [
+        25,
+        25,
+        25,
+        25
+      ]
+    },
+    {
+      "id": "slot_filled",
+      "file": "Sprites/slot_filled.png",
+      "width": 416,
+      "height": 172,
+      "mode": "Sliced",
+      "borderLTRB": [
+        25,
+        25,
+        25,
+        25
+      ]
+    },
+    {
+      "id": "slot_error",
+      "file": "Sprites/slot_error.png",
+      "width": 416,
+      "height": 172,
+      "mode": "Sliced",
+      "borderLTRB": [
+        25,
+        25,
+        25,
+        25
+      ]
+    }
+  ]
+}

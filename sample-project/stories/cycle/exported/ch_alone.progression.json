@@ -1,0 +1,23 @@
+{
+  "ChapterId": "ch_alone",
+  "DisplayName": "기본",
+  "StartEpisodeId": "ch_alone_intro",
+  "Stats": [],
+  "Nodes": [
+    {
+      "EpisodeId": "ch_alone_intro",
+      "Title": "기본",
+      "IndexText": "",
+      "DialogueEntryId": "ch_alone_intro",
+      "VisibleConditions": [],
+      "UnlockConditions": [],
+      "NextOptions": [],
+      "EventKey": "",
+      "SceneId": "ch_alone_scene",
+      "Position": {
+        "X": 0,
+        "Y": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df3215ef6268c91498724ce0d4617b00, type: 3}
+  m_Name: Ked.PlayScreenPresentation.UltraWide_HudInBoard
+  m_EditorClassIdentifier: UIPresentationFlow.Runtime::LayoutPatchSpec
+  widgets:
+  - refId: ChapterTag
+    overrideActive: 0
+    active: 1
+    rect:
+      overrideAnchors: 1
+      anchorMin: {x: 0.5, y: 1}
+      anchorMax: {x: 0.5, y: 1}
+      overridePivot: 0
+      pivot: {x: 0, y: 0}
+      overrideAnchoredPosition: 1
+      anchoredPosition: {x: -736, y: -40}
+      overrideSizeDelta: 0
+      sizeDelta: {x: 0, y: 0}
+  - refId: QuickMenu
+    overrideActive: 0
+    active: 1
+    rect:
+      overrideAnchors: 1
+      anchorMin: {x: 0.5, y: 1}
+      anchorMax: {x: 0.5, y: 1}
+      overridePivot: 0
+      pivot: {x: 0, y: 0}
+      overrideAnchoredPosition: 1
+      anchoredPosition: {x: 748, y: -26}
+      overrideSizeDelta: 0
+      sizeDelta: {x: 0, y: 0}

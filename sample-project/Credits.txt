@@ -1,0 +1,7 @@
+사흘의 책갈피
+항구와 서하 원화, Cycle UI 키트 — 제공된 KED-Cycle-UI-Kit (AI 원화)
+도서관과 카페 배경 — 제공된 항구를 참조해 이 작품용으로 생성한 AI 원화
+음악 tide와 효과음 page — 본 샘플을 위해 합성한 소리
+몸짓 g08_bow, g10_bob — KED Classic 샘플
+Noto Sans KR / Noto Serif KR — Adobe · Google, SIL Open Font License 1.1
+배포 파일의 Licenses 폴더를 참고하세요.

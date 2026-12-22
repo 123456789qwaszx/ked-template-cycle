@@ -7,10 +7,17 @@
     {
       "EpisodeId": "ch_alone_intro",
       "Title": "기본",
+      "IndexText": "",
       "DialogueEntryId": "ch_alone_intro",
-      "SceneId": "ch_alone_scene",
+      "VisibleConditions": [],
+      "UnlockConditions": [],
+      "NextOptions": [],
       "EventKey": "",
-      "NextOptions": []
+      "SceneId": "ch_alone_scene",
+      "Position": {
+        "X": 0,
+        "Y": 0
+      }
     }
   ]
 }

@@ -1,0 +1,41 @@
+{
+  "formatVersion": 3,
+  "fileId": "sf_d5f4d3fe",
+  "name": "ch_letter",
+  "nodes": [
+    {
+      "id": "nd_3c72a6e4",
+      "kind": "dialogue",
+      "name": "ch_letter_intro",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 380,
+        "writingHeight": 460,
+        "fitHeight": true
+      },
+      "script": {
+        "primaryLocale": "ko-KR",
+        "sourceRevision": 1,
+        "lines": [
+          {
+            "id": "cy_letter_001",
+            "revision": 1
+          }
+        ],
+        "locales": [
+          {
+            "locale": "ko-KR",
+            "entries": {
+              "cy_letter_001": {
+                "text": "봄이 이렇게 짧은 줄은 몰랐어요. 마지막 배가 뜨기 전, 책을 들고 선착장으로 와 줄래요? 마지막 장은 같이 읽고 싶어요."
+              }
+            }
+          }
+        ]
+      },
+      "episodeMark": "ch_letter_intro",
+      "lines": []
+    }
+  ]
+}

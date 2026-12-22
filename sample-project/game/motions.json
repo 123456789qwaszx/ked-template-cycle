@@ -1,0 +1,93 @@
+{
+  "schema": "motions/2",
+  "motions": [
+    {
+      "name": "g08_bow",
+      "rig": "character",
+      "duration": 0.7333,
+      "end": "restore",
+      "channels": [
+        {
+          "node": "CharacterPortrait_Track_Move",
+          "kind": "position",
+          "y": [
+            {
+              "t": 0,
+              "v": 0,
+              "inTangent": 0,
+              "outTangent": 0
+            },
+            {
+              "t": 0.06666667,
+              "v": -13.36,
+              "inTangent": -262.63,
+              "outTangent": -262.63
+            },
+            {
+              "t": 0.36666667,
+              "v": -59.86,
+              "inTangent": 0,
+              "outTangent": 0
+            },
+            {
+              "t": 0.6,
+              "v": -31.73,
+              "inTangent": 208.1,
+              "outTangent": 208.1
+            },
+            {
+              "t": 0.7333,
+              "v": 0,
+              "inTangent": 0,
+              "outTangent": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "g10_bob",
+      "rig": "character",
+      "duration": 0.3,
+      "end": "restore",
+      "channels": [
+        {
+          "node": "CharacterPortrait_Track_Move",
+          "kind": "position",
+          "y": [
+            {
+              "t": 0,
+              "v": 0,
+              "inTangent": 0,
+              "outTangent": 0
+            },
+            {
+              "t": 0.033333335,
+              "v": -8.09,
+              "inTangent": -230.24,
+              "outTangent": -230.24
+            },
+            {
+              "t": 0.16666667,
+              "v": -23.7,
+              "inTangent": 0,
+              "outTangent": 0
+            },
+            {
+              "t": 0.26666668,
+              "v": -8.06,
+              "inTangent": 177.75,
+              "outTangent": 177.75
+            },
+            {
+              "t": 0.3,
+              "v": 0,
+              "inTangent": 0,
+              "outTangent": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

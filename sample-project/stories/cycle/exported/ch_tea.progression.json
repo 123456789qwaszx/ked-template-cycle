@@ -1,0 +1,72 @@
+{
+  "ChapterId": "ch_tea",
+  "DisplayName": "카페 대화",
+  "StartEpisodeId": "ch_tea_intro",
+  "Stats": [
+    {
+      "Key": "rapport_gain",
+      "DisplayName": "rapport_gain",
+      "Type": "Number",
+      "Initial": 0,
+      "Minimum": 0,
+      "Maximum": 1
+    }
+  ],
+  "Nodes": [
+    {
+      "EpisodeId": "ch_tea_intro",
+      "Title": "카페 대화",
+      "IndexText": "",
+      "DialogueEntryId": "ch_tea_intro",
+      "VisibleConditions": [],
+      "UnlockConditions": [],
+      "NextOptions": [
+        {
+          "TargetEpisodeId": "ch_tea_outro",
+          "ChoiceLabel": "이야기를 듣는다",
+          "Auto": false,
+          "VisibleConditions": [],
+          "Conditions": [],
+          "LockedReasonText": "",
+          "StatChanges": [
+            {
+              "Key": "rapport_gain",
+              "Amount": 1,
+              "Op": "Add"
+            }
+          ]
+        },
+        {
+          "TargetEpisodeId": "ch_tea_outro",
+          "ChoiceLabel": "먼저 떠난다",
+          "Auto": false,
+          "VisibleConditions": [],
+          "Conditions": [],
+          "LockedReasonText": "",
+          "StatChanges": []
+        }
+      ],
+      "EventKey": "",
+      "SceneId": "ch_tea_scene",
+      "Position": {
+        "X": 0,
+        "Y": 0
+      }
+    },
+    {
+      "EpisodeId": "ch_tea_outro",
+      "Title": "카페 대화 · 돌아오는 길",
+      "IndexText": "",
+      "DialogueEntryId": "ch_tea_outro",
+      "VisibleConditions": [],
+      "UnlockConditions": [],
+      "NextOptions": [],
+      "EventKey": "",
+      "SceneId": "ch_tea_scene",
+      "Position": {
+        "X": 760,
+        "Y": 0
+      }
+    }
+  ]
+}

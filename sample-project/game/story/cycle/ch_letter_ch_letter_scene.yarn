@@ -1,0 +1,14 @@
+// 장면: ch_letter_scene
+
+// 에피소드: 저녁의 편지
+title: ch_letter_intro
+---
+<<at in screen_cover black 0fr>>
+<<at in shot_reset_all 0fr>>
+<<at in bg_spawn bg_main harbor stage00>>
+<<at in bg_fade_in bg_main 0fr>>
+<<at in bgm audio/tide 1s>>
+<<at in screen_cover_clear 0.55s>>
+<<at in sfx audio/page>>
+[beat=in/]봄이 이렇게 짧은 줄은 몰랐어요. 마지막 배가 뜨기 전, 책을 들고 선착장으로 와 줄래요? 마지막 장은 같이 읽고 싶어요. #line:cy_letter_001
+===
