@@ -23,11 +23,6 @@ public static class PlayerPackager
         if (!Ked.Samples.UI.Editor.KedUIValidate.Validate(out string message))
             throw new InvalidDataException(message);
         Debug.Log(message);
-        var page = Resources.Load<Ked.Samples.UI.CycleScreen>("KedUI/CycleScreen");
-        if (!page) throw new InvalidDataException("CycleScreen 프리팹이 없습니다.");
-        var sprites = new SerializedObject(page).FindProperty("art");
-        if (sprites.arraySize != 57 || Enumerable.Range(0, sprites.arraySize).Any(i => !sprites.GetArrayElementAtIndex(i).objectReferenceValue))
-            throw new InvalidDataException("Cycle UI 스프라이트를 확인하세요.");
         string exe = Path.Combine(target, "KedPlayer.exe");
         var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {

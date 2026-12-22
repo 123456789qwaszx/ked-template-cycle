@@ -23,14 +23,8 @@ namespace Ked.Samples.UI
         [Header("Evening letter")]
         [SerializeField] private GameObject evening;
         [SerializeField] private TMP_Text letterBody;
-        [SerializeField] private Button foldButton;
-        public Button FoldButton => foldButton;
-        [SerializeField] private Image foldFocus;
-        public Image FoldFocus => foldFocus;
-        [SerializeField] private Image foldIcon;
-        public Image FoldIcon => foldIcon;
-        [SerializeField] private TMP_Text foldText;
-        public TMP_Text FoldText => foldText;
+        [SerializeField] private CycleButtonLook foldButton;
+        public CycleButtonLook FoldButton => foldButton;
 
         private string _cycleDay;
 

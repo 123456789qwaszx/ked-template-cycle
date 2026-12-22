@@ -23,15 +23,11 @@ namespace Ked.Samples.UI
         private bool _configured;
         private CycleBootstrap _game;
         private ManualSaveFlow _saves;
-        private CycleScreen _screen;
-        private bool _atTitle;
-        private bool _home;
-        public bool HomeVisible => _home && _ui.CurrentRoot is CycleScreen && !_ui.HasPanel;
+        public bool HomeVisible => _ui.CurrentRoot is CycleTitle && !_ui.HasPanel;
         public bool CanSeek => !_ui.HasPanel && IsPlayRoot && !_playScreen.IsHudHidden;
         public void Connect(CycleBootstrap game)
         {
             _game = game;
-            _screen = _ui.GetUI<CycleScreen>();
         }
 
         public KedUIFlow(
@@ -63,9 +59,9 @@ namespace Ked.Samples.UI
             _typewriter = typewriter;
             _audio = audio;
             _stage = stage;
-            _ui.GetUI<CycleSettings>().Configure(_screen, _typewriter, _audio, _playbackState);
+            _ui.GetUI<CycleSettings>().Configure(_typewriter, _audio, _playbackState);
             ConfigurePlay(inputPoller);
-            _screen.BindLetter(_playScreen, runtime);
+            _playScreen.FoldButton.Bind(() => runtime.AdvanceDispatcher.DispatchAdvance());
             ConfigureBacklog(scriptLines);
 
             _configured = true;
@@ -87,16 +83,10 @@ namespace Ked.Samples.UI
             CloseAllPanels();
         }
 
-        private void Page(Action<CycleScreen> draw)
+        private void ShowRoot<T>(Action<T> present) where T : UIBase, IUIRoot
         {
             BeforeSwitch();
-            _home = false;
-            _atTitle = false;
-            _ui.SwitchRoot<CycleScreen>(Presentation<CycleScreen>(), root =>
-            {
-                root.ResetPage();
-                draw(root);
-            }, Unbind);
+            _ui.SwitchRoot<T>(Presentation<T>(), present, Unbind);
         }
 
         public void Home(bool resume, string warning)
@@ -108,23 +98,20 @@ namespace Ked.Samples.UI
                 if (resume || warning != null) _modals.Confirm(ConfirmPanel.Question.NewGame, _game.NewGame);
                 else _game.NewGame();
             }
-            Page(page => page.Title(Start, resume ? _game.Continue : null, OpenLoad, OpenSettings, warning));
-            _home = true;
-            _atTitle = true;
+            ShowRoot<CycleTitle>(page => page.Present(Start, resume ? _game.Continue : null, OpenLoad, OpenSettings, warning));
         }
 
-        public void Map(int day) => Page(page => page.Map(day, _game.Visit, OpenLoad, OpenMenu));
-        public void Ending(bool together)
-        {
-            Page(page => page.Ending(together, _game.ReturnHome));
-            _atTitle = true;
-        }
-        public void Problem(string reason, Action retry, Action close)
-        {
-            Page(page => page.Problem(reason, retry, close));
-            _atTitle = true;
-        }
-        public void GoToPresentationView() { _home = false; _atTitle = false; OpenPlay(); }
+        public void Map(int day) =>
+            ShowRoot<CycleHarbor>(page => page.Present(day, _game.Visit, OpenLoad, OpenMenu));
+
+        public void Ending(bool together) =>
+            ShowRoot<CycleEnding>(page => page.Present(together, _game.ReturnHome));
+
+        public void Problem(string reason, Action retry, Action close) =>
+            ShowRoot<CycleProblem>(page => page.Present(reason, retry, close));
+
+        public void GoToPresentationView() => OpenPlay();
+
         private int _lastBlockedFrame;
         public void SyncPlaybackState()
         {
@@ -224,7 +211,7 @@ namespace Ked.Samples.UI
             else if (_ui.HasPanel) ClosePanel();
             else if (IsPlayRoot && _playScreen.IsHudHidden) _controls.RestoreHud();
             else if (_game.InPreview) _game.FinishPreview();
-            else if (!_atTitle) OpenMenu();
+            else if (IsPlayRoot || _ui.CurrentRoot is CycleHarbor) OpenMenu();
         }
 
         #endregion

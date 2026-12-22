@@ -16,6 +16,9 @@ screens = assets / 'KedUI/Screens'
 canvas = (assets / 'Game/Resources/KedUI/KedUICanvas.prefab').read_text(encoding='utf-8')
 views = [p.parent.parent / 'Scripts' / (p.stem + '.cs')
          for p in screens.glob('*/Prefabs/*.prefab') if p.stem != 'KedOptionItem']
+cycle = {'Title', 'Harbor', 'Ending', 'Problem', 'Settings'}
+for folder in sorted(cycle):
+    views.append(assets / 'KedUI' / folder / 'Scripts' / f'Cycle{folder}.cs')
 keys = set()
 for script in views:
     match = re.search(r'UIViewKey\("([^"]+)"\)', script.read_text(encoding='utf-8-sig'))
@@ -24,7 +27,7 @@ for script in views:
     prefab = script.parent.parent / 'Prefabs' / (script.stem + '.prefab')
     body = prefab.read_text(encoding='utf-8')
     owner = (prefab.parent / 'RecordPanel.prefab').read_text(encoding='utf-8') if prefab.stem.endswith('Page') else canvas
-    if guid(prefab) not in owner:
+    if 'm_SourcePrefab: {fileID: 100100000, guid: ' + guid(prefab) not in owner:
         raise ValueError(f'Unregistered prefab: {prefab}')
     key = match[1]
     if key in keys:
@@ -33,12 +36,15 @@ for script in views:
     if 'm_Script: {fileID: 11500000, guid: ' + guid(script) not in body:
         raise ValueError(f'Missing script link: {script}')
     spec = script.parent.parent / 'Presentation' / (key + 'Presentation.asset')
-    if guid(spec) not in canvas:
+    if canvas.count('{fileID: 11400000, guid: ' + guid(spec) + ', type: 2}') != 1:
         raise ValueError(f'Unregistered Presentation: {spec}')
     if not any(line.strip() == 'presentationId: ' + key
                for line in spec.read_text(encoding='utf-8').splitlines()):
         raise ValueError(f'Presentation key mismatch: {spec}')
 
+for name in cycle:
+    if 'Cycle.' + name not in keys:
+        raise ValueError(f'Missing Cycle screen: {name}')
 if 'Ked.PlayScreen' not in keys:
     raise ValueError('PlayScreen is missing')
 print(f'Checked {len(keys)} local screen bindings')

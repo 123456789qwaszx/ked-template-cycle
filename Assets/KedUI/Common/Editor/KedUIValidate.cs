@@ -78,6 +78,7 @@ namespace Ked.Samples.UI.Editor
                 UIScreenChecks.WidgetRefs | UIScreenChecks.PresentationIds);
 
             CheckLetter(problems);
+            CyclePrefabCheck.Check(problems);
             int units = KedUIUnits.Rules.Audit(problems);
             int keys = CheckKeys(problems, requiredViews);
 
@@ -102,7 +103,7 @@ namespace Ked.Samples.UI.Editor
                 return;
             }
 
-            foreach (string field in new[] { "letterBody", "foldButton", "foldFocus", "foldText", "foldIcon" })
+            foreach (string field in new[] { "letterBody", "foldButton" })
             {
                 var part = data.FindProperty(field)?.objectReferenceValue as Component;
                 if (part == null || !part.transform.IsChildOf(root.transform))

@@ -1,7 +1,6 @@
 using System;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Ked.Samples.UI
 {
@@ -9,12 +8,25 @@ namespace Ked.Samples.UI
     public sealed class CycleSettings : UIPanel<CycleSettings.Refs>
     {
         public enum Refs { }
-        private CycleScreen _art;
+        [Serializable]
+        private sealed class Row
+        {
+            public CycleButtonLook decrease, increase;
+            public TMP_Text value;
+
+            public void Bind(Action<int> adjust)
+            {
+                decrease.Bind(() => adjust(-1));
+                increase.Bind(() => adjust(1));
+            }
+        }
+
+        [SerializeField] private Row speed, delay, music, effects, display;
+        [SerializeField] private CycleButtonLook cancel, save;
         private EllipsisBreathTypewriter _writer;
         private AudioSystem _audio;
         private PlaybackRuntimeState _state;
         private Action _close;
-        private RectTransform _card;
         private const string Pref = "cycle.options.1";
         [Serializable] private class Values
         {
@@ -23,12 +35,22 @@ namespace Ked.Samples.UI
         }
         private Values _draft, _saved;
         private readonly string[] _modes = { "창  1280 × 720", "창  1600 × 900", "창  1920 × 1080", "전체 화면" };
-        public void Configure(CycleScreen art, EllipsisBreathTypewriter writer, AudioSystem audio, PlaybackRuntimeState state)
+        public void Configure(EllipsisBreathTypewriter writer, AudioSystem audio, PlaybackRuntimeState state)
         {
-            _art = art;
             _writer = writer;
             _audio = audio;
             _state = state;
+            speed.Bind(d => { _draft.cps = Mathf.Clamp(_draft.cps + d * 5, 10, 90); Preview(); });
+            delay.Bind(d => { _draft.delay = Mathf.Clamp(_draft.delay + d * .5f, .5f, 5); Preview(); });
+            music.Bind(d => { _draft.music = Mathf.Clamp01(_draft.music + d * .05f); Preview(); });
+            effects.Bind(d => { _draft.fx = Mathf.Clamp01(_draft.fx + d * .05f); Preview(); });
+            display.Bind(d =>
+            {
+                _draft.resolution = (_draft.resolution + d + _modes.Length) % _modes.Length;
+                RefreshValues();
+            });
+            cancel.Bind(Cancel);
+            save.Bind(Save);
             try { _saved = JsonUtility.FromJson<Values>(PlayerPrefs.GetString(Pref, "")); }
             catch (ArgumentException) { _saved = null; }
             _saved ??= new Values();
@@ -65,34 +87,23 @@ namespace Ked.Samples.UI
         {
             _close = close;
             _draft = JsonUtility.FromJson<Values>(JsonUtility.ToJson(_saved));
-            if (_card != null) { _card.gameObject.SetActive(false); Destroy(_card.gameObject); }
-            _card = CycleScreen.Box(transform, "Preferences", 0, 0, 1120, 808);
-            _art.ImageAt(_card, null, 0, 0, 5000, 5000, new Color(.02f,.12f,.15f,.69f)).raycastTarget = true;
-            _art.ImageAt(_card, "sheet_paper", 0, 0, 1120, 808).raycastTarget = true;
-            _art.Label(_card, "환경설정", 0, -311, 850, 85, 48, CycleScreen.Ink, true);
-            _art.ImageAt(_card, "rule", 0, -251, 304, 17);
-            var first = Row("글자 속도", -183, d => _draft.cps = Mathf.Clamp(_draft.cps + d*5, 10, 90), () => $"{_draft.cps:0} 글자 / 초");
-            Row("자동 진행 간격", -91, d => _draft.delay = Mathf.Clamp(_draft.delay + d*.5f, .5f, 5), () => $"{_draft.delay:F1} 초");
-            Row("배경음악", 1, d => _draft.music = Mathf.Clamp01(_draft.music + d*.05f), () => $"{_draft.music:P0}");
-            Row("효과음", 93, d => _draft.fx = Mathf.Clamp01(_draft.fx + d*.05f), () => $"{_draft.fx:P0}");
-            Row("화면 크기", 185, d => _draft.resolution = (_draft.resolution + d + _modes.Length)%_modes.Length, () => _modes[_draft.resolution]);
-            _art.ActionButton(_card, "취소", -157, 305, 280, 78, Cancel);
-            _art.ActionButton(_card, "적용", 157, 305, 280, 78, Save, "check", primary:true);
-            first.Select();
+            RefreshValues();
+            speed.decrease.Select();
         }
 
-        private Button Row(string name, int y, Action<int> change, Func<string> value)
+        private void Preview()
         {
-            _art.Label(_card, name, -264, y, 316, 56, 27, CycleScreen.Ink).alignment = TextAlignmentOptions.Left;
-            TMP_Text label = _art.Label(_card, value(), 157, y, 358, 57, 26, CycleScreen.Ink);
-            void Adjust(int direction)
-            {
-                change(direction);
-                Apply(_draft);
-                label.text = value();
-            }
-            _art.ActionButton(_card, "+", 405, y, 78, 68, () => Adjust(1), shape:"round");
-            return _art.ActionButton(_card, "−", -91, y, 78, 68, () => Adjust(-1), shape:"round");
+            Apply(_draft);
+            RefreshValues();
+        }
+
+        private void RefreshValues()
+        {
+            speed.value.text = $"{_draft.cps:0} 글자 / 초";
+            delay.value.text = $"{_draft.delay:F1} 초";
+            music.value.text = $"{_draft.music:P0}";
+            effects.value.text = $"{_draft.fx:P0}";
+            display.value.text = _modes[_draft.resolution];
         }
 
         public void Cancel() { Apply(_saved); _close(); }

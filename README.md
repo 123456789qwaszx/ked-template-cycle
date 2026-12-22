@@ -3,7 +3,7 @@
 Unity 6000.3.16f1 프로젝트입니다. 공통 패키지 네 저장소는 같은 부모 폴더에 둡니다. 로컬 작업판은 함께 제공한 스냅샷 또는 Git 번들의 커밋을 사용하세요. 기존 체크아웃은 자동 전환하지 않습니다.
 
 - 끝까지 진행하려면 `Assets/Cycle/Scenes/Cycle.unity`를 열고 처음부터를 선택합니다. 사흘 동안 도서관과 카페를 방문합니다. 도서관에서 두 번 긍정적으로 답하면 저녁 편지를 받고 동행 엔딩으로 갑니다. 첫 만남에서 거절하고 도서관만 방문하면 혼자 엔딩입니다.
-- 타이틀·지도·편지·엔딩은 `Assets/KedUI/Harbor/Scripts/CycleScreen.cs`와 `Resources/KedUI/CycleScreen.prefab`, 설정은 `Assets/KedUI/Settings/Scripts/CycleSettings.cs`, 재생과 모달은 `Assets/KedUI`의 화면을 사용합니다. 원화와 음향은 `sample-project/assets`, GUI 리소스는 `Assets/Cycle/UI/Art`에서 교체합니다.
+- 타이틀과 항구 등은 아래의 개별 프리팹에서 수정합니다. 원화와 음향은 `sample-project/assets`, GUI 리소스는 `Assets/Cycle/UI/Art`에 있습니다.
 - `sample-project/stories/cycle/cycle.vnproject.json`을 Director에서 편집합니다. Tools로 같은 이야기의 `staging`을 합성합니다. 8개 진행 그래프, 11개 대화 입구와 6개 조건부 분기 대본을 사용합니다.
 - `bash scripts/setup-local-packages.sh`로 형제 패키지를 확인하고 `python scripts/build-windows.py --check`로 소스와 견본을 점검합니다. Windows 빌드는 `--check` 대신 `--unity "Unity.exe의 절대 경로"`를 줍니다. 전체 검수는 인계본 루트의 Build-Windows.cmd를 사용하세요.
 
@@ -37,8 +37,23 @@ Unity 6000.3.16f1 프로젝트입니다. 공통 패키지 네 저장소는 같�
 
 ## Cycle 화면 편집
 
+`Assets/KedUI`에서 다음 프리팹을 열어 수정합니다. 화면마다 같은 폴더의 Scripts와 Presentation에 동작과 화면 설정이 있습니다.
+
+| 화면 | 프리팹 | 편집 위치 |
+| --- | --- | --- |
+| 타이틀 | Title/Prefabs/CycleTitle.prefab | TitleCard, Settings, Quit |
+| 항구·일정·활동 | Harbor/Prefabs/CycleHarbor.prefab | Schedule, Scenery/Locations, LibraryCard, CafeCard |
+| 엔딩 | Ending/Prefabs/CycleEnding.prefab | Together와 Alone을 하나씩 활성화해 편집 |
+| 환경설정 | Settings/Prefabs/CycleSettings.prefab | Speed, Delay, Music, Effects, Display |
+| 오류 안내 | Problem/Prefabs/CycleProblem.prefab | Reason, Retry, Close |
+
+`Assets/Game/Resources/KedUI/KedUICanvas.prefab`이 화면과 Presentation을 등록합니다. 배치와 이미지 수정은 개별 프리팹에서 합니다. 프리팹 모드에서는 sample-project의 항구 배경과 인물을 임시로 표시합니다. 이미지가 프리팹에 저장되지는 않습니다. 게임에서는 현재 작품 폴더의 이미지를 불러옵니다. 핀은 배경과 함께 확대되고 하단 카드는 고정됩니다. 날짜, 이어하기 가능 여부, 설정값, 오류 문구는 게임 상태를 따릅니다.
+
+CycleButtonLook의 기본 이미지는 같은 오브젝트의 Image에, 포커스와 상태별 스프라이트는 컴포넌트에 지정합니다. 수정 후 `Tools/Ked UI/Validate Cycle UI`로 연결을 검사합니다.
+
+
 - 대사창과 선택지는 `Assets/KedUI/Screens/Play/Prefabs/PlayScreen.prefab`의 DialogueFrame과 OptionsRoot에서 편집합니다. 작품의 대화 설정과 와이드 화면용 Presentation은 실행 시 적용됩니다.
 - 같은 프리팹에서 Evening을 잠시 켜면 편지 배치와 버튼을 편집할 수 있습니다. 저장 전 Evening은 다시 끕니다. 편지 본문과 표시 글자 수는 재생 중 대사에서 가져옵니다.
 - 선택지의 기본 이미지는 KedOptionItem 프리팹의 Image에서, 선택 및 비활성 이미지는 CustomOptionItem에서 정합니다.
 - 메뉴, 백로그, 확인창, 알림창, 기록 화면은 각 화면의 Prefabs 폴더에서 수정합니다. 버튼의 상태별 이미지는 KedButton, 슬롯의 채움 및 오류 이미지는 SaveSlotCard에서 지정합니다.
-- CycleHeading이 붙은 제목은 실행 시 CycleScreen의 명조 글꼴을 사용합니다. 프리팹 글꼴을 유지하려면 해당 컴포넌트를 끕니다.
+- CycleHeading이 붙은 제목은 실행 시 KedUIHost의 명조 글꼴을 사용합니다. 프리팹 글꼴을 유지하려면 해당 컴포넌트를 끕니다.

@@ -5,13 +5,23 @@ namespace Ked.Samples.UI
         private readonly PlayScreen _playScreen;
         private PlayScreenControls _controls;
 
+        private static bool ButtonOwnsSubmit()
+        {
+            var selected = UnityEngine.EventSystems.EventSystem.current?.currentSelectedGameObject;
+            return selected != null && selected.activeInHierarchy &&
+                selected.TryGetComponent<UnityEngine.UI.Selectable>(out _) &&
+                (UnityEngine.Input.GetKeyDown(UnityEngine.KeyCode.Return) ||
+                 UnityEngine.Input.GetKeyDown(UnityEngine.KeyCode.Space) ||
+                 UnityEngine.Input.GetKeyDown(UnityEngine.KeyCode.KeypadEnter));
+        }
+
         private void ConfigurePlay(AdvanceInputPoller inputPoller)
         {
             _controls = new PlayScreenControls(_ui, _runtime, _playbackState, inputPoller, new float[] { 2f, 4f, 8f })
             {
                 ChapterLabel = ChapterLabel,
                 IsTransitioning = () => _game.IsTransitioning || !UnityEngine.Application.isFocused ||
-                    _playScreen.Options.IsShowing || _game.Letter || CycleScreen.ButtonOwnsSubmit(),
+                    _playScreen.Options.IsShowing || _game.Letter || ButtonOwnsSubmit(),
             };
         }
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 namespace Ked.Samples.UI
 {
@@ -15,6 +16,18 @@ namespace Ked.Samples.UI
     {
         public const string ResourcePath = "KedUI/KedUICanvas";
 
+        [SerializeField] private Font headingFont;
+        [SerializeField] private TMP_FontAsset fallbackFont;
+        private TMP_FontAsset _heading;
+        private float _lastClick = -1;
+
+        private bool AcceptClick()
+        {
+            if (!Application.isFocused || Time.unscaledTime - _lastClick < .22f) return false;
+            _lastClick = Time.unscaledTime;
+            return true;
+        }
+
         [Header("UIPF 층")]
         [SerializeField] private RectTransform rootLayer;
         [SerializeField] private RectTransform panelLayer;
@@ -28,7 +41,7 @@ namespace Ked.Samples.UI
         [Tooltip("UI 글자 표의 언어 열(ko-KR · en-US). 긴 영어 글자 확인용으로 바꿔 볼 수 있다.")]
         [SerializeField] private string localeId = "ko-KR";
         [SerializeField] private TextAsset texts;
-        [Tooltip("화면별 Presentation. presentationId = 화면 키(UIViewKey — 묶음은 Ked.{타입}). 없는 화면은 빈 Presentation으로 연다.")]
+        [Tooltip("각 화면의 UIViewKey와 일치하는 Presentation을 연결합니다.")]
         [SerializeField] private UIPresentationSpec[] presentations = Array.Empty<UIPresentationSpec>();
 
         [Header("재생 쪽에 넘기는 것")]
@@ -80,14 +93,13 @@ namespace Ked.Samples.UI
                 coveredPanelAlpha: 1f,
                 overlayLayer: overlayLayer);
 
-            var screen = Instantiate(Resources.Load<CycleScreen>("KedUI/CycleScreen"), rootLayer, false);
-            var settings = new GameObject("CycleSettings", typeof(RectTransform), typeof(CanvasGroup));
-            settings.transform.SetParent(panelLayer, false);
-            settings.AddComponent<CycleSettings>();
             List<UIBase> views = RegisterViews();
-            screen.EnsureInitialized();
+            _heading = TMP_FontAsset.CreateFontAsset(headingFont);
+            if (_heading != null) _heading.fallbackFontAssetTable = new List<TMP_FontAsset> { fallbackFont };
             foreach (var heading in GetComponentsInChildren<CycleHeading>(true))
-                heading.Bind(screen.HeadingFont);
+                heading.Bind(_heading);
+            foreach (var button in GetComponentsInChildren<CycleButtonLook>(true))
+                button.Initialize(AcceptClick);
 
             PlayScreen play = _ui.GetUI<PlayScreen>();
             if (play == null)
@@ -120,6 +132,7 @@ namespace Ked.Samples.UI
         {
             Flow?.Dispose();
             _viewTexts?.Dispose();
+            if (_heading != null) Destroy(_heading);
         }
 
         // 층 아래의 화면(Root · Panel · Page · Overlay)을 모두 등록하고 감춘다. 위젯(카드·줄)은 화면의 일부라 등록하지 않는다.
@@ -150,12 +163,7 @@ namespace Ked.Samples.UI
             string key = UIViewKey.Of(viewType);
 
             if (!_presentationById.TryGetValue(key, out spec) || spec == null)
-            {
-                // 빌더가 Presentation을 만들지 않은 화면: 빈 Presentation(프리팹 그대로 + 공용 글꼴·글자 크기).
-                spec = ScriptableObject.CreateInstance<UIPresentationSpec>();
-                spec.name = key;
-                spec.presentationId = key;
-            }
+                throw new InvalidOperationException($"[Cycle] KedUICanvas에 {key} Presentation을 연결하세요.");
 
             _presentationByType[viewType] = spec;
             return spec;
