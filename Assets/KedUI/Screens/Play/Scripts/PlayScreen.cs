@@ -20,6 +20,48 @@ namespace Ked.Samples.UI
     [UIViewKey("Ked.PlayScreen")]
     public sealed class PlayScreen : UIRoot<PlayScreen.Refs>, ILocalizedView
     {
+        [Header("Evening letter")]
+        [SerializeField] private GameObject evening;
+        [SerializeField] private TMP_Text letterBody;
+        [SerializeField] private Button foldButton;
+        public Button FoldButton => foldButton;
+        [SerializeField] private Image foldFocus;
+        public Image FoldFocus => foldFocus;
+        [SerializeField] private Image foldIcon;
+        public Image FoldIcon => foldIcon;
+        [SerializeField] private TMP_Text foldText;
+        public TMP_Text FoldText => foldText;
+
+        private string _cycleDay;
+
+        public void SyncCycleState(bool letter, string day, bool preview, float? dateTop)
+        {
+            if (_cycleDay != day)
+            {
+                _cycleDay = day;
+                SetChapterLabel(day);
+            }
+            if (dateTop.HasValue)
+            {
+                var tag = View.Rect(Refs.ChapterTag);
+                if (tag != null && tag.anchoredPosition.y != -dateTop.Value)
+                    tag.anchoredPosition = new Vector2(tag.anchoredPosition.x, -dateTop.Value);
+            }
+            KedUIUtil.SetActive(View.Rect(Refs.Quick_backlog), !preview);
+            KedUIUtil.SetActive(View.Rect(Refs.QuickMenu), !Options.IsShowing && !letter);
+            if (evening.activeSelf != letter)
+            {
+                evening.SetActive(letter);
+                if (letter) FoldButton.Select();
+                else Dialogue.Group.alpha = 1f;
+            }
+            if (!letter) return;
+            if (letterBody.text != Dialogue.Line.text) letterBody.text = Dialogue.Line.text;
+            if (letterBody.maxVisibleCharacters != Dialogue.Line.maxVisibleCharacters)
+                letterBody.maxVisibleCharacters = Dialogue.Line.maxVisibleCharacters;
+            Dialogue.Group.alpha = 0f;
+        }
+
         public enum Refs
         {
             SafeAreaRoot,

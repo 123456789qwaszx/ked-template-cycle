@@ -146,8 +146,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 9f96a55fe5892c048a3a5d43dc4f71ba, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: f0f18006ba7aab3c139a158df6e57a7c, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -236,6 +236,9 @@ MonoBehaviour:
   _disabledAlpha: 0.45
   _normalAlpha: 1
   _hoveredAlpha: 1
+  _selectedPlate: {fileID: 21300000, guid: 95aa5dc006a74eb33816ab163630e0c5, type: 3}
+  _disabledPlate: {fileID: 21300000, guid: 801d79b5010f6f1118c9353baf55aaf4, type: 3}
+  _selectedText: {r: 1, g: 0.980392157, b: 0.929411765, a: 1}
 --- !u!1 &7874015967642776742
 GameObject:
   m_ObjectHideFlags: 0
@@ -310,8 +313,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 0.16078432, g: 0.2784314, b: 0.42352942, a: 1}
+    rgba: 4282400018
+  m_fontColor: {r: 0.0705882353, g: 0.239215686, b: 0.250980392, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -331,9 +334,9 @@ MonoBehaviour:
   m_fontSize: 25
   m_fontSizeBase: 25
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 17
+  m_fontSizeMax: 28
   m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -425,7 +428,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8225488017375227552}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name:
@@ -447,8 +450,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 0.44313726, g: 0.52156866, b: 0.59607846, a: 1}
+    rgba: 4282400018
+  m_fontColor: {r: 0.0705882353, g: 0.239215686, b: 0.250980392, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

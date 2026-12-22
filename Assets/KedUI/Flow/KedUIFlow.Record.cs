@@ -44,14 +44,14 @@ namespace Ked.Samples.UI
                     _ui.SwitchPage<SavePage>(
                         owner,
                         Presentation<SavePage>(),
-                        afterPresented: page => { _slotControls.Present(page, save: true); _screen.StylePanel(page); },
+                        afterPresented: page => _slotControls.Present(page, save: true),
                         afterClosed: _ => _slotControls.Unbind());
                     break;
                 case RecordPanel.Tab.Load:
                     _ui.SwitchPage<LoadPage>(
                         owner,
                         Presentation<LoadPage>(),
-                        afterPresented: page => { _slotControls.Present(page, save: false); _screen.StylePanel(page); },
+                        afterPresented: page => _slotControls.Present(page, save: false),
                         afterClosed: _ => _slotControls.Unbind());
                     break;
             }

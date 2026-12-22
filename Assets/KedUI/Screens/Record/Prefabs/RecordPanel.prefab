@@ -149,8 +149,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 0.16078432, g: 0.2784314, b: 0.42352942, a: 1}
+    rgba: 4282400018
+  m_fontColor: {r: 0.0705882353, g: 0.239215686, b: 0.250980392, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -286,8 +286,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 0.16078432, g: 0.2784314, b: 0.42352942, a: 1}
+    rgba: 4282400018
+  m_fontColor: {r: 0.0705882353, g: 0.239215686, b: 0.250980392, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -423,8 +423,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 0.16078432, g: 0.2784314, b: 0.42352942, a: 1}
+    rgba: 4282400018
+  m_fontColor: {r: 0.0705882353, g: 0.239215686, b: 0.250980392, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -584,14 +584,14 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.03, g: 0.14, b: 0.17, a: 0.78}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 4a99eaab2a02b2e4aa1b1479d0ff6b76, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -747,7 +747,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &640293976731156621
 RectTransform:
   m_ObjectHideFlags: 0
@@ -901,7 +901,7 @@ MonoBehaviour:
   selectedSprite: {fileID: 21300000, guid: 5dcddf51263c6d14eacaad4b2a4860b3, type: 3}
   backgroundNormal: {r: 1, g: 1, b: 1, a: 1}
   backgroundSelected: {r: 1, g: 1, b: 1, a: 1}
-  labelNormal: {r: 0.16078432, g: 0.2784314, b: 0.42352942, a: 1}
+  labelNormal: {r: 0.0705882353, g: 0.239215686, b: 0.250980392, a: 1}
   labelSelected: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &3784135040367980072
 GameObject:
@@ -1078,7 +1078,7 @@ MonoBehaviour:
   selectedSprite: {fileID: 21300000, guid: 5dcddf51263c6d14eacaad4b2a4860b3, type: 3}
   backgroundNormal: {r: 1, g: 1, b: 1, a: 1}
   backgroundSelected: {r: 1, g: 1, b: 1, a: 1}
-  labelNormal: {r: 0.16078432, g: 0.2784314, b: 0.42352942, a: 1}
+  labelNormal: {r: 0.0705882353, g: 0.239215686, b: 0.250980392, a: 1}
   labelSelected: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &3881938382059790607
 GameObject:
@@ -1154,8 +1154,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 0.44313726, g: 0.52156866, b: 0.59607846, a: 1}
+    rgba: 4282400018
+  m_fontColor: {r: 0.0705882353, g: 0.239215686, b: 0.250980392, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1366,8 +1366,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 0.16078432, g: 0.2784314, b: 0.42352942, a: 1}
+    rgba: 4282400018
+  m_fontColor: {r: 0.0705882353, g: 0.239215686, b: 0.250980392, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1643,7 +1643,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3314890406529199261
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1797,7 +1797,7 @@ MonoBehaviour:
   selectedSprite: {fileID: 21300000, guid: 5dcddf51263c6d14eacaad4b2a4860b3, type: 3}
   backgroundNormal: {r: 1, g: 1, b: 1, a: 1}
   backgroundSelected: {r: 1, g: 1, b: 1, a: 1}
-  labelNormal: {r: 0.16078432, g: 0.2784314, b: 0.42352942, a: 1}
+  labelNormal: {r: 0.0705882353, g: 0.239215686, b: 0.250980392, a: 1}
   labelSelected: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &7902147027656759832
 GameObject:
@@ -1810,6 +1810,7 @@ GameObject:
   - component: {fileID: 3385797917315093427}
   - component: {fileID: 7188647102226665737}
   - component: {fileID: 523186473223434051}
+  - component: {fileID: 7052300000000000061}
   m_Layer: 5
   m_Name: RecordTitle
   m_TagString: Untagged
@@ -1873,8 +1874,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 0.16078432, g: 0.2784314, b: 0.42352942, a: 1}
+    rgba: 4282400018
+  m_fontColor: {r: 0.0705882353, g: 0.239215686, b: 0.250980392, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2324,7 +2325,7 @@ MonoBehaviour:
   selectedSprite: {fileID: 21300000, guid: 5dcddf51263c6d14eacaad4b2a4860b3, type: 3}
   backgroundNormal: {r: 1, g: 1, b: 1, a: 1}
   backgroundSelected: {r: 1, g: 1, b: 1, a: 1}
-  labelNormal: {r: 0.16078432, g: 0.2784314, b: 0.42352942, a: 1}
+  labelNormal: {r: 0.0705882353, g: 0.239215686, b: 0.250980392, a: 1}
   labelSelected: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &9031218436726135657
 GameObject:
@@ -2462,7 +2463,7 @@ MonoBehaviour:
   selectedSprite: {fileID: 0}
   backgroundNormal: {r: 0.972549, g: 0.972549, b: 0.94509804, a: 0.9372549}
   backgroundSelected: {r: 0.07450981, g: 0.7411765, b: 0.77254903, a: 0.2509804}
-  labelNormal: {r: 0.16078432, g: 0.2784314, b: 0.42352942, a: 1}
+  labelNormal: {r: 0.0705882353, g: 0.239215686, b: 0.250980392, a: 1}
   labelSelected: {r: 0.16078432, g: 0.2784314, b: 0.42352942, a: 1}
 --- !u!1001 &3858375014056118106
 PrefabInstance:
@@ -2888,3 +2889,15 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1356806149543787294, guid: bcce1f966abfe85408ed471cbd70ec46, type: 3}
   m_PrefabInstance: {fileID: 7782131557015532003}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7052300000000000061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7902147027656759832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 348178067abb4b03999156dd71304ca7, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Ked.Samples.UI::Ked.Samples.UI.CycleHeading

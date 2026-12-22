@@ -15,6 +15,11 @@ public sealed class CustomOptionItem : Selectable, ISubmitHandler, IPointerClick
     [SerializeField] private CanvasGroup _canvasGroup;
     [SerializeField] private GameObject _selectionIndicator;
 
+    [SerializeField] private Sprite _selectedPlate;
+    [SerializeField] private Sprite _disabledPlate;
+    [SerializeField] private Color _selectedText;
+    private Color _normalText;
+
     [Header("Appearance")]
     [SerializeField] private float _disabledAlpha = 0.35f;
     [SerializeField] private float _normalAlpha = 0.75f;
@@ -35,6 +40,7 @@ public sealed class CustomOptionItem : Selectable, ISubmitHandler, IPointerClick
     protected override void Awake()
     {
         base.Awake();
+        if (_label != null) _normalText = _label.color;
         ResetView();
     }
 
@@ -147,7 +153,11 @@ public sealed class CustomOptionItem : Selectable, ISubmitHandler, IPointerClick
     {
         bool canShowSelection = _isBound && _isAvailable;
 
-        SetSelectionIndicator(highlighted && canShowSelection);
+        bool selected = highlighted && canShowSelection;
+        SetSelectionIndicator(selected);
+        if (targetGraphic is Image plate)
+            plate.overrideSprite = !_isAvailable ? _disabledPlate : selected ? _selectedPlate : null;
+        if (_label != null) _label.color = selected ? _selectedText : _normalText;
 
         _stateAlpha = highlighted && canShowSelection
             ? _hoveredAlpha

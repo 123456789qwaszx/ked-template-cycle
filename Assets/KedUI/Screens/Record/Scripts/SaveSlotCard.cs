@@ -16,6 +16,9 @@ namespace Ked.Samples.UI
     [UIViewKey("Ked.SaveSlotCard")]
     public sealed class SaveSlotCard : UIBase<SaveSlotCard.Refs>
     {
+        [SerializeField] private Sprite filledPlate;
+        [SerializeField] private Sprite errorPlate;
+
         public enum Refs
         {
             CardButton,
@@ -57,6 +60,9 @@ namespace Ked.Samples.UI
         public void Present(Model model, Localizer texts)
         {
             bool filled = model.Filled;
+            var plate = View.Button(Refs.CardButton).targetGraphic as Image;
+            if (plate != null)
+                plate.overrideSprite = !filled ? null : model.Selectable ? filledPlate : errorPlate;
 
             KedUIUtil.SetActive(View.Rect(Refs.CardNumber), filled);
             KedUIUtil.SetActive(View.Rect(Refs.CardTitle), filled);

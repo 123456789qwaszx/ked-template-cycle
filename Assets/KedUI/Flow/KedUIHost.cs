@@ -85,6 +85,9 @@ namespace Ked.Samples.UI
             settings.transform.SetParent(panelLayer, false);
             settings.AddComponent<CycleSettings>();
             List<UIBase> views = RegisterViews();
+            screen.EnsureInitialized();
+            foreach (var heading in GetComponentsInChildren<CycleHeading>(true))
+                heading.Bind(screen.HeadingFont);
 
             PlayScreen play = _ui.GetUI<PlayScreen>();
             if (play == null)
@@ -111,7 +114,7 @@ namespace Ked.Samples.UI
             Flow?.SyncPlaybackState();
         }
 
-        private void LateUpdate() => Flow?.RefreshSkin();
+        private void LateUpdate() => Flow?.SyncPlayView();
 
         private void OnDestroy()
         {

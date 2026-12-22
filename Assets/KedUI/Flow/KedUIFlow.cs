@@ -21,7 +21,6 @@ namespace Ked.Samples.UI
         private PresentationUIRoot _stage;
 
         private bool _configured;
-        private UIBase _styledPanel;
         private CycleBootstrap _game;
         private ManualSaveFlow _saves;
         private CycleScreen _screen;
@@ -66,6 +65,7 @@ namespace Ked.Samples.UI
             _stage = stage;
             _ui.GetUI<CycleSettings>().Configure(_screen, _typewriter, _audio, _playbackState);
             ConfigurePlay(inputPoller);
+            _screen.BindLetter(_playScreen, runtime);
             ConfigureBacklog(scriptLines);
 
             _configured = true;
@@ -170,23 +170,13 @@ namespace Ked.Samples.UI
         public void DialogueRendered(object context, TMPro.TMP_Text line) => _design?.DialogueRendered(context, line);
         public Newtonsoft.Json.Linq.JObject DialogueReport(object context) => _design?.DialogueReport(context);
 
-        public void RefreshSkin()
+        public void SyncPlayView()
         {
             if (!_configured) return;
             _design?.PollDialogue();
-            if (_styledPanel != _ui.TopPanel)
-            {
-                _styledPanel = _ui.TopPanel;
-                if (_styledPanel != null && _styledPanel is not CycleSettings) _screen.StylePanel(_styledPanel);
-            }
             if (IsPlayRoot)
             {
-                _screen.StylePlay(_playScreen, _game.Letter, _game.DayLabel, _runtime, _game.InPreview);
-                if (_playScreen.TryGetRect("ChapterTag", out var tag) && tag != null)
-                {
-                    float top = _design?.DateTop ?? 40;
-                    if (tag.anchoredPosition.y != -top) tag.anchoredPosition = new Vector2(tag.anchoredPosition.x, -top);
-                }
+                _playScreen.SyncCycleState(_game.Letter, _game.DayLabel, _game.InPreview, _design?.DateTop);
                 if (_playScreen.Options.IsShowing || _ui.HasPanel || !Application.isFocused)
                     StopFastForward();
             }
@@ -221,11 +211,7 @@ namespace Ked.Samples.UI
 
         // 기존 패널로 되돌아가며 사라지는 창도 일반 닫기와 같은 경로로 정리한다.
         private void PushPanel<T>(Action<T> presented) where T : UIBase, IUIPanel =>
-            _ui.PushPanel<T>(Presentation<T>(), panel =>
-            {
-                presented(panel);
-                if (panel is not CycleSettings) _screen.StylePanel(panel);
-            }, afterClosed: _modals.OnPanelClosed);
+            _ui.PushPanel<T>(Presentation<T>(), presented, afterClosed: _modals.OnPanelClosed);
 
         private void ClosePanel() => _ui.PopPanel(_modals.OnPanelClosed);
 

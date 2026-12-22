@@ -77,10 +77,37 @@ namespace Ked.Samples.UI.Editor
                 problems,
                 UIScreenChecks.WidgetRefs | UIScreenChecks.PresentationIds);
 
+            CheckLetter(problems);
             int units = KedUIUnits.Rules.Audit(problems);
             int keys = CheckKeys(problems, requiredViews);
 
             return $"화면 묶음 {units} · {screens} · 화면 키 {keys}";
+        }
+
+        private static void CheckLetter(List<string> problems)
+        {
+            string path = KedUIUnits.UnitsDir + "/Play/Prefabs/PlayScreen.prefab";
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            if (prefab == null || !prefab.TryGetComponent<PlayScreen>(out var play))
+            {
+                problems.Add($"PlayScreen 프리팹을 확인하세요. {path}");
+                return;
+            }
+
+            var data = new SerializedObject(play);
+            var root = data.FindProperty("evening")?.objectReferenceValue as GameObject;
+            if (root == null || root == prefab || root.activeSelf || !root.transform.IsChildOf(play.transform))
+            {
+                problems.Add("PlayScreen의 evening에 비활성 편지 루트를 연결하세요.");
+                return;
+            }
+
+            foreach (string field in new[] { "letterBody", "foldButton", "foldFocus", "foldText", "foldIcon" })
+            {
+                var part = data.FindProperty(field)?.objectReferenceValue as Component;
+                if (part == null || !part.transform.IsChildOf(root.transform))
+                    problems.Add($"PlayScreen의 {field}에 편지 루트 아래의 컴포넌트를 연결하세요.");
+            }
         }
 
         private const string KeyPrefix = "Ked.";

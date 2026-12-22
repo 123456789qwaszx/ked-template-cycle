@@ -140,8 +140,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ff874df038fe6b940b09ba73939f5183, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: a3f94c8cd7c68d0264703c8e6c3074a8, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -161,6 +161,7 @@ GameObject:
   - component: {fileID: 4190884359162627607}
   - component: {fileID: 2595598965205883226}
   - component: {fileID: 5671171272218716742}
+  - component: {fileID: 7052300000000000002}
   m_Layer: 5
   m_Name: ConfirmTitle
   m_TagString: Untagged
@@ -224,8 +225,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4282400018
+  m_fontColor: {r: 0.0705882353, g: 0.239215686, b: 0.250980392, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -358,8 +359,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 13f06ad98be1cbf4eac33e6f5e24bc23, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: f0f18006ba7aab3c139a158df6e57a7c, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -457,12 +458,12 @@ MonoBehaviour:
   focusRing: {fileID: 2933460326313655058}
   canvasGroup: {fileID: 5381025638003159145}
   label: {fileID: 4511845897019937475}
-  normalSprite: {fileID: 21300000, guid: 13f06ad98be1cbf4eac33e6f5e24bc23, type: 3}
-  hoverSprite: {fileID: 0}
+  normalSprite: {fileID: 21300000, guid: f0f18006ba7aab3c139a158df6e57a7c, type: 3}
+  hoverSprite: {fileID: 21300000, guid: de930fb42d51f6ea5117da81661efeb4, type: 3}
   selectedSprite: {fileID: 0}
   backgroundNormal: {r: 1, g: 1, b: 1, a: 1}
   backgroundSelected: {r: 1, g: 1, b: 1, a: 1}
-  labelNormal: {r: 1, g: 1, b: 1, a: 1}
+  labelNormal: {r: 0.0705882353, g: 0.239215686, b: 0.250980392, a: 1}
   labelSelected: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &2933460326313655058
 GameObject:
@@ -610,8 +611,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 0ec68e1f59804444ba0f885d261d6de3, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: f0f18006ba7aab3c139a158df6e57a7c, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -709,12 +710,12 @@ MonoBehaviour:
   focusRing: {fileID: 128032521020295521}
   canvasGroup: {fileID: 3349749519531247512}
   label: {fileID: 4070885130718046089}
-  normalSprite: {fileID: 21300000, guid: 0ec68e1f59804444ba0f885d261d6de3, type: 3}
-  hoverSprite: {fileID: 0}
+  normalSprite: {fileID: 21300000, guid: f0f18006ba7aab3c139a158df6e57a7c, type: 3}
+  hoverSprite: {fileID: 21300000, guid: de930fb42d51f6ea5117da81661efeb4, type: 3}
   selectedSprite: {fileID: 0}
   backgroundNormal: {r: 1, g: 1, b: 1, a: 1}
   backgroundSelected: {r: 1, g: 1, b: 1, a: 1}
-  labelNormal: {r: 0.16078432, g: 0.2784314, b: 0.42352942, a: 1}
+  labelNormal: {r: 0.0705882353, g: 0.239215686, b: 0.250980392, a: 1}
   labelSelected: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &5509103690320745296
 GameObject:
@@ -790,8 +791,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 0.16078432, g: 0.2784314, b: 0.42352942, a: 1}
+    rgba: 4282400018
+  m_fontColor: {r: 0.0705882353, g: 0.239215686, b: 0.250980392, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1038,8 +1039,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4282400018
+  m_fontColor: {r: 0.0705882353, g: 0.239215686, b: 0.250980392, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1238,8 +1239,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 0.16078432, g: 0.2784314, b: 0.42352942, a: 1}
+    rgba: 4282400018
+  m_fontColor: {r: 0.0705882353, g: 0.239215686, b: 0.250980392, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1341,3 +1342,15 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1600, y: 900}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7052300000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2214959473129841671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 348178067abb4b03999156dd71304ca7, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Ked.Samples.UI::Ked.Samples.UI.CycleHeading

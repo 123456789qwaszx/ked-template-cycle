@@ -8,7 +8,7 @@ using UnityEngine.UI;
 namespace Ked.Samples.UI
 {
     [UIViewKey("Cycle.Harbor")]
-    public sealed partial class CycleScreen : UIRoot<CycleScreen.Refs>
+    public sealed class CycleScreen : UIRoot<CycleScreen.Refs>
     {
         public enum Refs { }
         [SerializeField] private Sprite[] art;
@@ -36,6 +36,21 @@ namespace Ked.Samples.UI
         {
             if (_serif != null) Destroy(_serif);
             base.OnDestroy();
+        }
+
+        internal TMP_FontAsset HeadingFont => _serif;
+
+        internal void BindLetter(PlayScreen play, PresentationRuntime runtime)
+        {
+            Button fold = play.FoldButton;
+            fold.gameObject.AddComponent<CycleButtonLook>().Setup(this, "action", fold,
+                play.FoldFocus, play.FoldText, play.FoldIcon, true);
+            fold.onClick.AddListener(() =>
+            {
+                if (!Application.isFocused || Time.unscaledTime - _lastClick < .22f) return;
+                _lastClick = Time.unscaledTime;
+                runtime.AdvanceDispatcher.DispatchAdvance();
+            });
         }
 
         internal Sprite Art(string key) => _sprites[key];
