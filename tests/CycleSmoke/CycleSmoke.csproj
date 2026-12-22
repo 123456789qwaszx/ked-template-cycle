@@ -23,10 +23,10 @@
     <Compile Include="$(Ked)/Assets/Ked.Presentation/Playback/DialoguePresenter/Line/LineTarget.cs" />
     <Compile Include="$(Ked)/Assets/Ked.Presentation/Core/**/*.cs" />
     <None Include="../../sample-project/game/story/cycle/*.yarn" Link="game/story/cycle/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
-    <Compile Include="../../Assets/KedUI/Screens/Play/Playback/DialogueDesign.cs" />
-    <Compile Include="../../Assets/KedUI/Screens/Play/Playback/DialoguePng.cs" />
+    <Compile Include="../../Assets/Cycle/UI/Screens/Play/Playback/DialogueDesign.cs" />
+    <Compile Include="../../Assets/Cycle/UI/Screens/Play/Playback/DialoguePng.cs" />
     <Compile Include="Stubs.cs" />
-    <Compile Include="../../Assets/Cycle/*.cs" />
+    <Compile Include="../../Assets/Cycle/Runtime/*.cs" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <None Include="expected.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../sample-project/game/**/*.json" Link="game/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

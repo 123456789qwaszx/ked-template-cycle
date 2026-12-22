@@ -9,7 +9,7 @@ Unity 6000.3.16f1 프로젝트입니다. 공통 패키지 네 저장소는 같�
 
 ## 구조
 
-- `Assets/Cycle/CycleFlow.cs`가 하루와 회차를 관리한다. T02-01 일정표 9행을 `sample-project/game/cycle/schedule.json`으로 옮겼다. 마지막 날은 생성자에서 3으로 설정한다.
+- `Assets/Cycle/Runtime/CycleFlow.cs`가 하루와 회차를 관리한다. T02-01 일정표 9행을 `sample-project/game/cycle/schedule.json`으로 옮겼다. 마지막 날은 생성자에서 3으로 설정한다.
 - 회차당 `CycleSession` 하나에 실제 PlaybackUnit과 선택 UI, 저장 구현을 전달한다. 자유 시간에는 `Begin("library")` 또는 `Begin("cafe")`를, 자동 시간에는 `Begin()`을 호출한다. 시나리오의 첫 챕터를 자동으로 열지 않는다.
 - `SceneRunner`가 최종 장면을 확정하면 상태를 보관한다. 메인 스레드에서 `Poll()`을 호출해 드라이버 종료 후 한 번만 진행시킨다. Committed이면 다음 시간대 또는 엔딩을 표시한다. Interrupted이면 실패 또는 중지로 처리한다. 취소하려면 ExitAsync 완료 후 Poll까지 호출한다.
 - 미리보기에는 게임 진행용 세션을 연결하지 않는다. `CyclePreview`가 저장소 없이 같은 무대를 사용한다. 기존 회차로 복귀할 때는 활성 저장을 다시 읽는다.
@@ -33,13 +33,13 @@ Unity 6000.3.16f1 프로젝트입니다. 공통 패키지 네 저장소는 같�
 
 고정 작품의 Studio v2 대사에서 최종 무대·카메라·음원과 진행 상태를 보냅니다. 일정 진행 중에는 현재 이벤트, 보호 미리보기에서는 미리보기 상태를 사용합니다. 일정 홈과 기존 선택 파일은 유지됩니다. 대화창 편집은 세대 0이며 `design`을 보내지 않습니다. 공통 패키지의 `scripts/TEMPLATE-BUILD.md`에 따라 Classic과 같은 방식으로 Windows x64 설치 ZIP과 별도 지문을 생성합니다.
 
-화면별 Scripts, Prefabs, Presentation, Playback은 `Assets/KedUI/Screens`에 있습니다. `Ked.Samples.UI`는 프리팹 참조를 보존한 프로젝트 내 어셈블리입니다. 화면 검사는 `Tools/Ked UI/Validate Cycle UI`에서 실행합니다.
+화면별 Scripts, Prefabs, Presentation, Playback은 `Assets/Cycle/UI/Screens`에 있습니다. `Ked.Samples.UI`는 프리팹 참조를 보존한 프로젝트 내 어셈블리입니다. 화면 검사는 `Tools/KED/Validate UI`에서 실행합니다.
 
 ## Cycle 화면 편집
 
 ### 타이틀 편집 규칙
 
-**Tools → KED → UI Screens**에서 Title을 검색합니다. **씬 선택**은 RootLayer의 인스턴스로 이동합니다. **프리팹**을 누르면 [CycleTitle.prefab](Assets/KedUI/Title/Prefabs/CycleTitle.prefab)이 열립니다. 화면 스크립트와 Presentation은 같은 Title 폴더의 Scripts와 Presentation에 있습니다.
+**Tools → KED → UI Screens**에서 Title을 검색합니다. **씬 선택**은 RootLayer의 인스턴스로 이동합니다. **프리팹**을 누르면 [CycleTitle.prefab](Assets/Cycle/UI/Screens/Title/Prefabs/CycleTitle.prefab)이 열립니다. 화면 스크립트와 Presentation은 같은 Title 폴더의 Scripts와 Presentation에 있습니다.
 
 - 씬에는 작업용 루트 위치와 활성 상태만 남깁니다. 실행 시 루트 위치가 초기화됩니다. 자식 배치, 글꼴, 색상, 버튼은 원본 프리팹에서 수정합니다.
 - 프리팹 모드에서 보이는 견본 이미지는 sample-project에서 임시로 읽습니다. 게임에서 사용되는 이미지는 작품 데이터가 결정합니다.
@@ -52,7 +52,7 @@ Unity 6000.3.16f1 프로젝트입니다. 공통 패키지 네 저장소는 같�
 Unity에서 **Tools → KED → UI Screens**를 열고 화면 키, 오브젝트 이름, 클래스명 또는 역할로 검색합니다. **씬 선택**으로 캔버스 내 위치를 확인하고 **프리팹**으로 개별 화면 원본을 엽니다. 저장·불러오기 페이지도 RecordPanel을 거치지 않고 열 수 있습니다. 검사 전 프리팹을 저장하세요.
 **Presentation**은 캔버스에 연결된 에셋을 선택하고 **C#**은 화면 스크립트를 엽니다. **전체 검사**에서 누락이나 중복이 보고되면 화면의 UIViewKey와 KedUIHost의 presentations를 대조하세요. 잘못된 연결은 시작 단계에서 오류로 처리합니다.
 
-`Assets/KedUI`에서 다음 프리팹을 열어 수정합니다. 화면마다 같은 폴더의 Scripts와 Presentation에 동작과 화면 설정이 있습니다.
+`Assets/Cycle/UI/Screens`에서 다음 프리팹을 열어 수정합니다. 화면마다 같은 폴더의 Scripts와 Presentation에 동작과 화면 설정이 있습니다.
 
 | 화면 | 프리팹 | 편집 위치 |
 | --- | --- | --- |
@@ -64,11 +64,23 @@ Unity에서 **Tools → KED → UI Screens**를 열고 화면 키, 오브젝트 
 
 `Assets/Cycle/Scenes/Cycle.unity`의 KedUICanvas가 화면과 Presentation을 등록합니다. 배치와 이미지 수정은 개별 프리팹에서 합니다. 프리팹 모드에서는 sample-project의 항구 배경과 인물을 임시로 표시합니다. 이미지가 프리팹에 저장되지는 않습니다. 게임에서는 현재 작품 폴더의 이미지를 불러옵니다. 핀은 배경과 함께 확대되고 하단 카드는 고정됩니다. 날짜, 이어하기 가능 여부, 설정값, 오류 문구는 게임 상태를 따릅니다.
 
-CycleButtonLook의 기본 이미지는 같은 오브젝트의 Image에, 포커스와 상태별 스프라이트는 컴포넌트에 지정합니다. 수정 후 `Tools/Ked UI/Validate Cycle UI`로 연결을 검사합니다.
+CycleButtonLook의 기본 이미지는 같은 오브젝트의 Image에, 포커스와 상태별 스프라이트는 컴포넌트에 지정합니다. 수정 후 `Tools/KED/Validate UI`로 연결을 검사합니다.
 
 
-- 대사창과 선택지는 `Assets/KedUI/Screens/Play/Prefabs/PlayScreen.prefab`의 DialogueFrame과 OptionsRoot에서 편집합니다. 작품의 대화 설정과 와이드 화면용 Presentation은 실행 시 적용됩니다.
+- 대사창과 선택지는 `Assets/Cycle/UI/Screens/Play/Prefabs/PlayScreen.prefab`의 DialogueFrame과 OptionsRoot에서 편집합니다. 작품의 대화 설정과 와이드 화면용 Presentation은 실행 시 적용됩니다.
 - 같은 프리팹에서 Evening을 잠시 켜면 편지 배치와 버튼을 편집할 수 있습니다. 저장 전 Evening은 다시 끕니다. 편지 본문과 표시 글자 수는 재생 중 대사에서 가져옵니다.
 - 선택지의 기본 이미지는 KedOptionItem 프리팹의 Image에서, 선택 및 비활성 이미지는 CustomOptionItem에서 정합니다.
 - 메뉴, 백로그, 확인창, 알림창, 기록 화면은 각 화면의 Prefabs 폴더에서 수정합니다. 버튼의 상태별 이미지는 KedButton, 슬롯의 채움 및 오류 이미지는 SaveSlotCard에서 지정합니다.
 - CycleHeading이 붙은 제목은 실행 시 KedUIHost의 명조 글꼴을 사용합니다. 프리팹 글꼴을 유지하려면 해당 컴포넌트를 끕니다.
+
+## 화면 폴더와 참조 규칙
+
+`Assets/Cycle/UI/Screens/<기능>`에서 한 화면에 필요한 파일을 찾습니다.
+
+- `Scripts/<클래스>.cs`와 `Prefabs/<클래스>.prefab`의 이름을 맞춥니다. 화면 키는 `UIViewKey`에 선언하고 같은 기능의 `Presentation/<화면 키>Presentation.asset`을 씬의 KedUIHost에 한 번 등록합니다.
+- 이름으로 찾는 고정 요소는 Refs에 선언합니다. Inspector로 연결하는 복합 컨트롤은 해당 화면 안의 자식으로 둡니다. 여러 화면이 쓰는 위젯은 `UI/Common/Scripts`에서 관리합니다.
+- 화면 전환은 `UI/Runtime/Flow`, 씬 연결은 `UI/Runtime/KedUIHost.cs`, 편집 도구는 `UI/Editor`에 있습니다.
+- 씬에 화면을 펼쳐 두고 자식의 변경만 해당 프리팹에 Apply합니다. 중첩 페이지는 페이지 원본에 적용합니다. 작업용 루트 위치와 활성 상태는 씬에 남겨 둡니다.
+- 저장 후 **Tools → KED → Validate UI**로 검사합니다. Unity를 열기 전에는 `python scripts/verify-ui.py`로 저장된 연결을 확인할 수 있습니다.
+
+배포 시 글꼴 라이선스를 수집하는 경로는 `Assets/KedUI/Common/Fonts`와 `Assets/Game/Fonts`로 유지합니다. 게임 진행 코드는 `Assets/Cycle/Runtime`에 있습니다.

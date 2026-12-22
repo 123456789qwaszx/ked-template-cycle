@@ -1,0 +1,24 @@
+{
+    "name": "Ked.Samples.UI",
+    "rootNamespace": "Ked.Samples.UI",
+    "references": [
+        "UIPresentationFlow.Runtime",
+        "Ked.Presentation.Playback",
+        "Ked.Presentation.Core",
+        "Ked.Presentation.Stage",
+        "Ked.Progression",
+        "Ked.Progression.Save",
+        "Ked.Presentation.ProgressionHost",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
