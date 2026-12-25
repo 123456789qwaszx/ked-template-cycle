@@ -1,0 +1,58 @@
+{
+  "files": [
+    {
+      "format": "ScriptIndex",
+      "folder": "../../game/script",
+      "name": "index.json",
+      "sha256": "02f3e68c17a726cfde0eddb924a7637538d679ab1dc7edd2424b46b2a229ed7e"
+    },
+    {
+      "format": "Progression",
+      "folder": "../../game/script",
+      "name": "ch_open.progression.json",
+      "sha256": "8d080be8f0879c29e876144f9c1ac67823f55c9c5971b1646b6798607496671b"
+    },
+    {
+      "format": "Progression",
+      "folder": "../../game/script",
+      "name": "ch_meet.progression.json",
+      "sha256": "0045c8b3c00d132bfe12ac6c2bd89fd0ccf88185b5a70c69410bf9b20bd2e8b8"
+    },
+    {
+      "format": "Progression",
+      "folder": "../../game/script",
+      "name": "ch_tea.progression.json",
+      "sha256": "bf52f7d5367217230e75ac512f10a425e6d0493c2a3bd2c2e4ac09a8263126d1"
+    },
+    {
+      "format": "Progression",
+      "folder": "../../game/script",
+      "name": "ch_promise.progression.json",
+      "sha256": "d3196e6c018f789cedf35a72c9deec46487b9f1f2b8e87dd922e99c0a1fa9f91"
+    },
+    {
+      "format": "Progression",
+      "folder": "../../game/script",
+      "name": "ch_break.progression.json",
+      "sha256": "f3ff98eac21f669e2b47183ca1c8066a76011b52d12aaa839694d310c108beae"
+    },
+    {
+      "format": "Progression",
+      "folder": "../../game/script",
+      "name": "ch_letter.progression.json",
+      "sha256": "deb851619e80aee96689917f0647340e7ce06e4a4b4804a89ad5ce55dfbb9454"
+    },
+    {
+      "format": "Progression",
+      "folder": "../../game/script",
+      "name": "ch_together.progression.json",
+      "sha256": "926a7b78eb51b65807ee95a4555235e00d93176f45dfb9269d1759f16194db29"
+    },
+    {
+      "format": "Progression",
+      "folder": "../../game/script",
+      "name": "ch_alone.progression.json",
+      "sha256": "b2cbc6d149f18f20184e90d60f2bc5144b4f951162cf49567c69845b1260d4f3"
+    }
+  ]
+}

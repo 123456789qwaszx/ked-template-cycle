@@ -6,42 +6,42 @@
     {
       "id": "sf_21448545",
       "name": "ch_open",
-      "path": "story/sf_21448545.vnstory.json"
+      "path": "chapters/sf_21448545.vnstory.json"
     },
     {
       "id": "sf_6a7a3842",
       "name": "ch_meet",
-      "path": "story/sf_6a7a3842.vnstory.json"
+      "path": "chapters/sf_6a7a3842.vnstory.json"
     },
     {
       "id": "sf_9b98916a",
       "name": "ch_tea",
-      "path": "story/sf_9b98916a.vnstory.json"
+      "path": "chapters/sf_9b98916a.vnstory.json"
     },
     {
       "id": "sf_5f0bdae7",
       "name": "ch_promise",
-      "path": "story/sf_5f0bdae7.vnstory.json"
+      "path": "chapters/sf_5f0bdae7.vnstory.json"
     },
     {
       "id": "sf_b63bb3f9",
       "name": "ch_break",
-      "path": "story/sf_b63bb3f9.vnstory.json"
+      "path": "chapters/sf_b63bb3f9.vnstory.json"
     },
     {
       "id": "sf_d5f4d3fe",
       "name": "ch_letter",
-      "path": "story/sf_d5f4d3fe.vnstory.json"
+      "path": "chapters/sf_d5f4d3fe.vnstory.json"
     },
     {
       "id": "sf_00f6eb7a",
       "name": "ch_together",
-      "path": "story/sf_00f6eb7a.vnstory.json"
+      "path": "chapters/sf_00f6eb7a.vnstory.json"
     },
     {
       "id": "sf_85a4f371",
       "name": "ch_alone",
-      "path": "story/sf_85a4f371.vnstory.json"
+      "path": "chapters/sf_85a4f371.vnstory.json"
     }
   ],
   "chapters": [

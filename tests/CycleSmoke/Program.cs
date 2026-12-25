@@ -62,15 +62,55 @@ internal static class Program
         if (!ok) throw new Exception(message + "\n" + string.Join("\n", UnityEngine.Debug.Errors));
     }
 
-    public static async Task Main()
+    private static void CheckPublication(string source, bool fixture)
     {
+        string root = Path.Combine(Path.GetTempPath(), "일정 검사 " + Guid.NewGuid().ToString("N"));
+        try
+        {
+            foreach (string folder in new[] { "game/script", "game/cycle" })
+            {
+                string dest = Directory.CreateDirectory(Path.Combine(root, folder)).FullName;
+                foreach (string file in Directory.GetFiles(Path.Combine(source, folder)).OrderByDescending(x => x))
+                    File.Copy(file, Path.Combine(dest, Path.GetFileName(file)));
+            }
+
+            var index = ScriptIndex.Load(root, schedule: true);
+            string path = Path.Combine(root, "game/cycle/schedule.json");
+            var rows = JsonConvert.DeserializeObject<ScheduleRow[]>(File.ReadAllText(path));
+            Check(index.StartChapterId == "ch_open" && index.Chapters.Count == 8 &&
+                rows.Length == 9 && rows.All(r => index.Chapters.Contains(r.ChapterId)), "schedule");
+            if (fixture)
+                Check(index.Book.Episodes.Sum(e => e.Lines.Count) == 11, "fixture lines");
+            foreach (var row in rows)
+            {
+                string id = row.ChapterId;
+                row.ChapterId = "missing";
+                string broken = JsonConvert.SerializeObject(rows);
+                File.WriteAllText(path, broken);
+                try { ScriptIndex.Load(root, true); throw new Exception("accepted " + row.Id); }
+                catch (InvalidDataException e) when (e.Message.Contains("schedule.json")) { }
+                Check(File.ReadAllText(path) == broken, "damaged input overwritten");
+                row.ChapterId = id;
+            }
+            File.Copy(Path.Combine(source, "game/cycle/schedule.json"), path, true);
+            Check(ScriptIndex.Load(root, true).Chapters.SequenceEqual(index.Chapters), "recovery");
+            Console.WriteLine($"PASS {source}: ch_open, 8 chapters, 9 valid references, 9 missing rejected, recovery.");
+        }
+        finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
+    }
+
+    public static async Task Main(string[] args)
+    {
+        if (args.Length > 0) CheckPublication(Path.GetFullPath(args.Single()), true);
+        CheckPublication(AppContext.BaseDirectory, false);
         Directory.SetCurrentDirectory(AppContext.BaseDirectory);
         var rows = JsonConvert.DeserializeObject<ScheduleRow[]>(File.ReadAllText("game/cycle/schedule.json"));
-        var chapters = Directory.GetFiles("game/story/cycle", "*.progression.json")
+        var chapters = ScriptIndex.Load(AppContext.BaseDirectory, true).Chapters
+            .Select(id => $"game/script/{id}.progression.json")
             .Select(path => new ChapterSource(path, File.ReadAllText(path))).ToArray();
         var scenario = ProgressionContentLoader.LoadChapters(chapters, "cycle", "Cycle");
         Check(scenario?.Chapters.Count == 8 && UnityEngine.Debug.Errors.Count == 0, "Load");
-        foreach (var file in Directory.GetFiles("game/story/cycle", "*.yarn"))
+        foreach (var file in Directory.GetFiles("game/script", "*.yarn"))
             Stage.Book.Add(EpisodeScriptReader.Read(File.ReadAllText(file), file));
         Stage.Book.CheckDetours();
         Check(!Stage.Book.Problems.Any(), string.Join("\n", Stage.Book.Problems));
