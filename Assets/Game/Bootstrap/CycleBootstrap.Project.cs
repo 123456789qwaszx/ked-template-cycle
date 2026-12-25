@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Text;
+using System.Linq;
+using Ked.Template.Cycle;
+using Newtonsoft.Json;
 using Ked.Progression;
 using UnityEngine;
 
@@ -9,13 +11,12 @@ public partial class CycleBootstrap
 {
     private const string ProjectTag = "[프로젝트]";
 
-    private const string ProjectArgument = "--project";
-
-    private const string BundledSampleFolderName = "sample-project";
-    private const string GameFolderName = "game";
+    private static readonly string[] Features =
+    {
+        "studioHome", "distributionHome", "display", "previewLine", "seek", "stand", "replaceText", "schedule"
+    };
     private const string LockFileName = "player.lock";
 
-    private const string StoryFolderName = "story";
     private const string ScriptFileSuffix = ".yarn";
     private const string MoreMotionsFileSuffix = ".motions.json";
 
@@ -24,100 +25,30 @@ public partial class CycleBootstrap
     private bool ReadsProjectFolder => _gameFolder != null;
 
     private FileStream _projectLock;
+    private byte[] _manifest;
+    private string SchedulePath => Path.Combine(_gameFolder, "cycle", "schedule.json");
+    private ScheduleRow[] ReadSchedule() =>
+        JsonConvert.DeserializeObject<ScheduleRow[]>(File.ReadAllText(SchedulePath));
 
     private bool TryResolveProjectFolder()
     {
-        string given = ReadCommandLineArgument(ProjectArgument);
-        string[] args = Environment.GetCommandLineArgs();
-        if (string.IsNullOrEmpty(given) && TemplateLaunch.HasBindingArgs(args))
+        var args = TemplateLaunch.ApplicationArguments(Environment.GetCommandLineArgs());
+        _launch = TemplateLaunch.Resolve(args, "ked-template-cycle", Application.version, Features);
+        string project = _launch.Root;
+        _manifest = File.ReadAllBytes(Path.Combine(project, "ked-project.json"));
+        _gameFolder = Path.Combine(project, "game");
+        if (!_launch.Distribution)
         {
-            Debug.LogError("[KED] 절대 작품 경로가 필요합니다.");
-            return false;
+            Directory.CreateDirectory(_launch.StudioFolder);
+            if (!TryHoldProjectLock(_launch.StudioFolder)) return false;
         }
-
-        if (string.IsNullOrEmpty(given))
-        {
-            if (Application.isEditor)
-            {
-                given = (projectFolder ?? "").Trim();
-
-                if (given.Length == 0)
-                    given = BundledSampleFolderName;
-            }
-            else
-            {
-
-                given = BundledSampleFolderName;
-
-                string player = Path.GetDirectoryName(Application.dataPath);
-                if (File.Exists(Path.Combine(player, "..", "ked-template.json")))
-                {
-                    try
-                    {
-                        given = TemplateLaunch.SampleCopy(player, Application.persistentDataPath,
-                            "ked-template-cycle", Application.version);
-                    }
-                    catch (Exception error)
-                    {
-                        Debug.LogError($"[KED] 견본을 복사할 수 없습니다. {error.Message}");
-                        return false;
-                    }
-                }
-                if (!Directory.Exists(Path.Combine(ToAbsolutePath(given), GameFolderName)))
-                {
-                    Debug.LogError(
-                        $"{ProjectTag} 프로젝트를 주지 않았다 — 세우지 않는다. " +
-                        $"런처나 툴의 「재생」으로 켜거나, 명령줄에서 KedPlayer.exe {ProjectArgument} <프로젝트 폴더>로 켠다. " +
-                        $"(실행 파일 곁에 견본 '{BundledSampleFolderName}'도 없다)");
-                    return false;
-                }
-            }
-        }
-
-        string project;
-
-        try
-        {
-            project = ToAbsolutePath(given);
-        }
-        catch (Exception error)
-        {
-            Debug.LogError($"{ProjectTag} 프로젝트 폴더 '{given}'은 경로로 읽을 수 없다 — 세우지 않는다. ({error.Message})");
-            return false;
-        }
-
-        try
-        {
-            _launch = TemplateLaunch.Resolve(args, project, "ked-template-cycle", Application.version);
-        }
-        catch (Exception e)
-        {
-            Debug.LogError($"[KED] {e.Message}");
-            return false;
-        }
-        string game = Path.Combine(project, GameFolderName);
-
-        if (!Directory.Exists(game))
-        {
-            Debug.LogError(
-                $"{ProjectTag} 프로젝트 폴더 '{project}'에 {GameFolderName} 폴더가 없다 — 세우지 않는다. " +
-                (Application.isEditor
-                    ? "CycleBootstrap의 Project Folder를 고친다."
-                    : $"명령줄의 {ProjectArgument}를 고친다."));
-            return false;
-        }
-
-        if (_launch?.Distribution != true && !TryHoldProjectLock(project))
-            return false;
-
-        _gameFolder = game;
 
         ProjectPictures.UseFolder(Path.Combine(project, ProjectPictures.AssetsFolderName));
 
         ProjectSounds.UseFolder(Path.Combine(project, ProjectPictures.AssetsFolderName));
 
-        if (_launch?.Distribution == true) return true;
-        _notices.RecordTo(Path.Combine(project, PlayerNotices.RecordFileName));
+        if (_launch.Distribution) return true;
+        _notices.RecordTo(Path.Combine(_launch.StudioFolder, PlayerNotices.RecordFileName));
 
         IgnoreRequestFileAsOfNow();
 
@@ -155,93 +86,15 @@ public partial class CycleBootstrap
         _projectLock = null;
     }
 
-    private static string ReadCommandLineArgument(string name)
-    {
-        string[] arguments = Environment.GetCommandLineArgs();
-
-        for (int i = 0; i < arguments.Length - 1; i++)
-        {
-            if (arguments[i] == name)
-                return arguments[i + 1].Trim();
-        }
-
-        return null;
-    }
-
-    private static string ToAbsolutePath(string path)
-    {
-        if (Path.IsPathRooted(path))
-            return Path.GetFullPath(path);
-
-        string root = Path.GetDirectoryName(Application.dataPath);
-        return Path.GetFullPath(Path.Combine(root, path));
-    }
-
-    private string ProjectSaveRoot()
-    {
-        if (_launch != null) return _launch.SaveRoot(Application.persistentDataPath);
-        string project = Path.GetDirectoryName(_gameFolder);
-        string name = Path.GetFileName(project);
-
-        string pathKey = Hash128.Compute(project.ToLowerInvariant()).ToString().Substring(0, 8);
-
-        return Path.Combine(Application.persistentDataPath, "saves-project", $"{name}-{pathKey}");
-    }
-
-    private List<ChapterSource> ReadProjectChapters()
+    private List<ChapterSource> ReadProjectChapters(ScriptIndex index)
     {
         List<ChapterSource> chapters = new();
-
-        _storyOfChapterId.Clear();
-        _projectChapterPaths = FindGameFiles(ProgressionFileSuffix);
-
-        foreach (string path in _projectChapterPaths)
+        foreach (string id in index.Chapters)
         {
-            string json = ReadGameFile(path);
-
-            if (json == null)
-                continue;
-
-            string label = GameFileLabel(path);
-            chapters.Add(new ChapterSource(label, json));
-
-            string story = StoryOf(label);
-            string chapterId = ReadChapterId(json);
-
-            if (story != null && !string.IsNullOrEmpty(chapterId))
-                _storyOfChapterId[chapterId] = story;
+            string path = Path.Combine(index.Folder, id + ProgressionFileSuffix);
+            chapters.Add(new ChapterSource(GameFileLabel(path), File.ReadAllText(path)));
         }
-
         return chapters;
-    }
-
-    private readonly Dictionary<string, string> _storyOfChapterId = new(StringComparer.Ordinal);
-
-    private static string StoryOf(string label)
-    {
-        string[] parts = label.Split('/');
-
-        return parts.Length >= 3 && string.Equals(parts[0], StoryFolderName, StringComparison.OrdinalIgnoreCase)
-            ? parts[1]
-            : null;
-    }
-
-    [Serializable]
-    private sealed class ChapterIdOnly
-    {
-        public string ChapterId;
-    }
-
-    private static string ReadChapterId(string json)
-    {
-        try
-        {
-            return JsonUtility.FromJson<ChapterIdOnly>(json)?.ChapterId;
-        }
-        catch (Exception)
-        {
-            return null;
-        }
     }
 
     private List<DialogueScriptAsset> ReadProjectScripts()
@@ -362,30 +215,41 @@ public partial class CycleBootstrap
     private List<string> _projectMotionPaths = new();
     private List<string> _projectEmojiPaths = new();
     private List<string> _projectScriptPaths = new();
-    private List<string> _projectChapterPaths = new();
+    private List<string> _publishedFiles;
+    private bool _invalidPublication;
 
-    private string _chapterSignature;
+    private List<string> PublishedFiles()
+    {
+        var paths = FindGameFiles(ProgressionFileSuffix);
+        paths.AddRange(FindGameFiles(ScriptFileSuffix));
+        paths.Add(Path.Combine(_launch.Script.Folder, "index.json"));
+        paths.Add(SchedulePath);
+        paths.Add(Path.Combine(_launch.Root, "ked-project.json"));
+        return paths;
+    }
 
     private readonly Dictionary<string, DateTime> _gameFileWriteTimes = new(StringComparer.Ordinal);
 
     private void WatchProjectFolder()
     {
-        ReloadProjectContent(out bool reloaded, out bool progressionChanged);
+        bool wasInvalid = _invalidPublication;
+        try { RefreshPublishedFiles(); }
+        catch (Exception error)
+        {
+            if (!wasInvalid) Debug.LogError($"{ProjectTag} 재생본 갱신 보류: {error.Message}");
+            _invalidPublication = true;
+        }
+        if (_invalidPublication) return;
+        ReloadProjectContent(out bool reloaded);
 
         if (TryFollowRequestFile())
             return;
-
-        if (progressionChanged)
-        {
-            ReturnAfterProgressionChange();
-            return;
-        }
 
         if (reloaded && replayLineWhenAuthorAssetsChange)
             ReplayCurrentLine();
     }
 
-    private void ReloadProjectContent(out bool reloaded, out bool progressionChanged)
+    private void ReloadProjectContent(out bool reloaded)
     {
         reloaded = ReloadChangedProjectFiles();
 
@@ -397,9 +261,8 @@ public partial class CycleBootstrap
 
         if (ReloadChangedCharacters())
             reloaded = true;
-        progressionChanged = ReloadChangedProgression();
 
-        if (reloaded || progressionChanged)
+        if (reloaded)
             _linePresentationFlow.InvalidateTimePreview();
     }
 
@@ -417,103 +280,46 @@ public partial class CycleBootstrap
         if (emojisChanged && ReloadEmojis())
             reloaded = true;
 
-        if (ReloadChangedProjectScripts())
-            reloaded = true;
-
         return reloaded;
     }
 
-    private bool ReloadChangedProjectScripts()
+    // 진행과 대사를 함께 검사한 뒤 교체한다. 진행 중인 회차는 기존 일정으로 마친다.
+    private void RefreshPublishedFiles()
     {
-        List<string> found = FindGameFiles(ScriptFileSuffix);
-
-        if (!SameFiles(found, _projectScriptPaths))
+        var paths = PublishedFiles();
+        if (!HaveGameFilesChanged(paths, _publishedFiles) && !_invalidPublication) return;
+        if (!_manifest.SequenceEqual(File.ReadAllBytes(Path.Combine(_launch.Root, "ked-project.json"))))
+            throw new InvalidDataException("작품 명세 변경. Studio에서 다시 열어 주세요.");
+        var next = TemplateLaunch.Resolve(new[] { "--project", _launch.Root, "--ked-launch", "studioHome" },
+            "ked-template-cycle", Application.version, Features);
+        var chapters = ReadProjectChapters(next.Script);
+        var scenario = ProgressionContentLoader.LoadChapters(chapters, "cycle", "사흘의 책갈피");
+        var schedule = ReadSchedule();
+        if (scenario == null || scenario.Chapters.Count != chapters.Count)
+            throw new InvalidDataException("진행 파일 오류");
+        CycleFlow.ValidateSchedule(schedule, scenario, 3);
+        var scripts = ReadProjectScripts();
+        try
         {
-
-            List<DialogueScriptAsset> scripts = ReadProjectScripts();
-
+            if (scripts.Count != _projectScriptPaths.Count) throw new InvalidDataException("대본 파일 오류");
             _scripts.Reset(scripts);
-            DestroyScriptAssets(scripts);
-
-            KeepStandScript();
-
-            Debug.Log(
-                $"{ScriptTag} 대본 파일이 생기거나 없어졌다 — 목록을 다시 세웠다" +
-                $"(대본 {_scripts.FileCount}개 · 에피소드 {_scripts.EpisodeCount}개).", this);
-
-            return true;
         }
-
-        bool replaced = false;
-
-        foreach (string path in found)
+        finally
         {
-            if (!HasGameFileChanged(path))
-                continue;
-
-            DialogueScriptAsset script = ReadProjectScript(path);
-
-            if (script == null)
-                continue;
-
-            if (ReplaceDialogueScript(script))
-                replaced = true;
-
-            Destroy(script);
+            foreach (var script in scripts) Destroy(script);
         }
-
-        return replaced;
-    }
-
-    private static void DestroyScriptAssets(List<DialogueScriptAsset> scripts)
-    {
-        foreach (DialogueScriptAsset script in scripts)
-            Destroy(script);
-    }
-
-    private bool ReloadChangedProgression()
-    {
-        if (!HaveGameFilesChanged(FindGameFiles(ProgressionFileSuffix), _projectChapterPaths))
-            return false;
-
-        List<ChapterSource> chapters = ReadProjectChapters();
-
-        string signature = SignatureOf(chapters);
-
-        if (signature == _chapterSignature)
-            return false;
-
-        ScenarioDefinition scenario = ProgressionContentLoader.LoadChapters(chapters, "story", "스토리");
-
-        if (scenario == null || scenario.Chapters.Count < chapters.Count)
-        {
-            Debug.LogError($"{ProjectTag} 진행 JSON을 다시 싣지 못했다 — 옛 진행을 그대로 쓴다. 파일이 다시 바뀌면 다시 읽는다.", this);
-            return false;
-        }
-
-        if (!ValidateScenario(scenario)) return false;
+        KeepStandScript();
+        _studio?.Display.Begin(null);
+        StopLivePreview();
+        _launch = next;
+        StartLivePreview();
         _scenarioDef = scenario;
-        _chapterSignature = signature;
-
-        Debug.Log($"{ProjectTag} 진행을 다시 읽었다 — 챕터 {scenario.Chapters.Count}개.", this);
-        return true;
-    }
-
-    private void ReturnAfterProgressionChange()
-    {
-        if (!InPreview || !IsLinePreview) return;
-        if (_rollbackHistory.GetCurrentPoint(out RollbackPoint point))
-            GoToLine(point.lineId, "진행 갱신", true, atUs: PreviewTimeUs);
-    }
-
-    private static string SignatureOf(List<ChapterSource> chapters)
-    {
-        StringBuilder all = new();
-
-        foreach (ChapterSource chapter in chapters)
-            all.Append(chapter.Name).Append('\n').Append(chapter.Json).Append('\n');
-
-        return Hash128.Compute(all.ToString()).ToString();
+        _schedule = schedule;
+        _publishedFiles = paths;
+        _invalidPublication = false;
+        _linePresentationFlow.InvalidateTimePreview();
+        if (IsLinePreview && _rollbackHistory.GetCurrentPoint(out RollbackPoint point))
+            GoToLine(point.lineId, "진행 갱신", PreviewTimeUs);
     }
 
     private bool HaveGameFilesChanged(List<string> found, List<string> before)
@@ -522,7 +328,7 @@ public partial class CycleBootstrap
 
         foreach (string path in found)
         {
-            if (HasGameFileChanged(path))
+            if (!File.Exists(path) || HasGameFileChanged(path))
                 changed = true;
         }
 
@@ -612,7 +418,7 @@ public partial class CycleBootstrap
     {
         List<string> paths = new();
 
-        foreach (string path in Directory.GetFiles(suffix == MoreMotionsFileSuffix ? _gameFolder : Path.Combine(_gameFolder, "story", _launch?.Story ?? "cycle"), "*" + suffix, SearchOption.AllDirectories))
+        foreach (string path in Directory.GetFiles(_launch.Script.Folder, "*" + suffix, SearchOption.TopDirectoryOnly))
         {
 
             if (path.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))

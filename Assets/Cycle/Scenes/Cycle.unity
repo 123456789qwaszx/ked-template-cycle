@@ -816,7 +816,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 355984e90625bb24fbaa9aa39f39f63f, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::CycleBootstrap
-  projectFolder: sample-project
   showProblemsOnScreen: 1
   stage: {fileID: 1739354825}
   audioSystem: {fileID: 32255926}

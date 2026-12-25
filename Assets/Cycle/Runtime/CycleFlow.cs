@@ -23,6 +23,9 @@ namespace Ked.Template.Cycle
         public string Ending { get; private set; }
         public bool Done => Ending != null;
 
+        public static void ValidateSchedule(IEnumerable<ScheduleRow> rows, ScenarioDefinition scenario, int lastDay)
+            => _ = new CycleFlow(rows, scenario, lastDay);
+
         internal CycleFlow(IEnumerable<ScheduleRow> rows, ScenarioDefinition scenario, int lastDay, int initialRapport = 0)
         {
             if (initialRapport < 0 || initialRapport > 2) throw new ArgumentOutOfRangeException(nameof(initialRapport));

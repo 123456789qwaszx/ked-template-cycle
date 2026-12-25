@@ -5,8 +5,6 @@ using UnityEngine;
 
 public partial class CycleBootstrap
 {
-    private static string DialogueFolder => System.IO.Path.Combine(Application.dataPath, "Dialogue");
-
     private MotionLibrary _motions;
     private EmojiLibrary _emojis;
     private StageEquivalenceHarness _equivalenceHarness;
@@ -144,7 +142,7 @@ public partial class CycleBootstrap
             if (PreviewTimeUs is long atUs)
             {
                 if (_rollbackHistory.GetCurrentPoint(out RollbackPoint point))
-                    GoToLine(point.lineId, "작가 자산을 다시 읽음", previewLine: true, atUs: atUs);
+                    GoToLine(point.lineId, "작가 자산을 다시 읽음", atUs: atUs);
                 return;
             }
 

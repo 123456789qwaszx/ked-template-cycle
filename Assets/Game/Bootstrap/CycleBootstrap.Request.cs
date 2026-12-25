@@ -10,76 +10,17 @@ public partial class CycleBootstrap
 {
     private const string RequestTag = "[요청]";
 
-    private const string LineArgument = "--line";
-    private const string PreviewLineArgument = "--preview-line";
-    private const string TraceLineArgument = "--trace-line";
-    private string _tracedPreviewLineId;
-    private const string StoryArgument = "--story";
-    private const string StandArgument = "--stand";
-    private const string BackgroundArgument = "--background";
-    private const string BesideArgument = "--beside";
+    private readonly HashSet<string> _seenRequests = new(StringComparer.Ordinal);
     private const string RequestFileName = "player-request.json";
 
-    private string RequestFilePath() => Path.Combine(Path.GetDirectoryName(_gameFolder), RequestFileName);
+    private string RequestFilePath() => Path.Combine(_launch.StudioFolder, RequestFileName);
 
-    private void FollowStartRequest()
+    private bool FollowPreview(string from)
     {
-
-        string[] args = Environment.GetCommandLineArgs();
-        int index = Array.IndexOf(args, PreviewLineArgument);
-        bool trace = Array.IndexOf(args, TraceLineArgument) >= 0;
-        if (!PlayerRequestFile.TryReadTimeArgument(args, out long? atUs)
-            || (atUs.HasValue && (index < 0 || trace)))
-        {
-            Debug.LogError($"{RequestTag} --at-us는 --preview-line과 함께 0 이상의 정수로 지정한다. --trace-line과 함께 쓸 수 없다.");
-            return;
-        }
-        if (trace && index < 0)
-        {
-            Debug.LogError($"{RequestTag} {TraceLineArgument}는 {PreviewLineArgument}와 함께 지정한다.");
-            return;
-        }
-        if (index >= 0)
-        {
-            string preview = index + 1 < args.Length ? args[index + 1].Trim() : "";
-            if (preview.Length == 0 || preview.StartsWith("--", StringComparison.Ordinal)
-                || Array.LastIndexOf(args, PreviewLineArgument) != index
-                || Array.Exists(args, arg => arg == LineArgument || arg == StoryArgument || arg == StandArgument
-                    || arg == BackgroundArgument || arg == BesideArgument))
-                Debug.LogError($"{RequestTag} {PreviewLineArgument}는 줄 ID 하나를 지정하고 다른 재생 요청과 함께 쓰지 않는다.");
-            else if (!GoToLine(preview, "명령줄", previewLine: true, trace: trace, atUs: atUs))
-                _studio?.Display.Reject();
-            return;
-        }
-
-        string line = ReadCommandLineArgument(LineArgument);
-        string story = ReadCommandLineArgument(StoryArgument);
-
-        if (StandRequest.TryParseArguments(
-                ReadCommandLineArgument(StandArgument),
-                ReadCommandLineArgument(BackgroundArgument),
-                ReadCommandLineArgument(BesideArgument),
-                out StandRequest stand,
-                out string problem))
-        {
-            if (!string.IsNullOrEmpty(line) || !string.IsNullOrEmpty(story))
-                Debug.LogWarning($"{RequestTag} 명령줄 — {StandArgument}가 있어 {LineArgument} · {StoryArgument}는 보지 않는다.");
-
-            if (!FollowStand(stand, "명령줄")) _studio?.Display.Reject();
-            return;
-        }
-
-        if (problem != null)
-        {
-            _studio?.Display.Reject();
-            Debug.LogError($"{RequestTag} 세워 보기 — 명령줄: {problem}");
-            return;
-        }
-
-        if (string.IsNullOrEmpty(line) && string.IsNullOrEmpty(story))
-            return;
-
-        if (!FollowRequest(line, story, "명령줄")) _studio?.Display.Reject();
+        _seekDisplay = null;
+        return _launch.Stand != null
+            ? FollowStand(_launch.Stand, from)
+            : GoToLine(_launch.PreviewLine, from, _launch.AtUs);
     }
 
     private void IgnoreRequestFileAsOfNow()
@@ -89,11 +30,10 @@ public partial class CycleBootstrap
         if (File.Exists(path))
         {
             _gameFileWriteTimes[path] = File.GetLastWriteTimeUtc(path);
-            if (_launch == null) return;
             try
             {
                 if (PlayerRequestFile.TryRead(File.ReadAllText(path), out var old, out _))
-                    _launch.First(old.StudioRequest);
+                    _seenRequests.Add(old.StudioRequest);
             }
             catch (IOException e) { Debug.LogWarning(e.Message); }
         }
@@ -103,7 +43,7 @@ public partial class CycleBootstrap
     {
         string path = RequestFilePath();
 
-        if (IsTransitioning || !HasGameFileChanged(path))
+        if (_studio == null || _studio.Closed || IsTransitioning || !HasGameFileChanged(path))
             return false;
 
         string text;
@@ -122,104 +62,41 @@ public partial class CycleBootstrap
 
         if (!PlayerRequestFile.TryRead(text, out PlayerRequestFile request, out string problem))
         {
-            if (_launch != null && _studio != null)
+            try
             {
-                try
+                var id = (string)JObject.Parse(text, new Newtonsoft.Json.Linq.JsonLoadSettings
                 {
-                    var id = (string)JObject.Parse(text)["studioRequest"];
-                    if (_launch.First(id))
-                    {
-                        _studio.Display.Begin(id);
-                        _studio.Display.Reject();
-                    }
+                    DuplicatePropertyNameHandling = DuplicatePropertyNameHandling.Error
+                })["studioRequest"];
+                if (Guid.TryParseExact(id, "N", out var guid) && guid != Guid.Empty &&
+                    guid.ToString("N") == id && _seenRequests.Add(id))
+                {
+                    _studio.Display.Begin(id);
+                    _studio.Display.Reject();
                 }
-                catch (Newtonsoft.Json.JsonException) { }
             }
-            Debug.LogError($"{RequestTag} {RequestFileName}을 읽지 못했다 — {problem}");
+            catch (Exception) { /* 요청을 식별할 수 없으면 현재 표시를 유지한다. */ }
+            Debug.LogError($"{RequestTag} {problem}");
             return false;
         }
 
-        if (_launch != null)
+        if (!_seenRequests.Add(request.StudioRequest)) return false;
+        if (!_launch.Accept(request))
         {
-            if (_studio == null || _studio.Closed || !_launch.First(request.StudioRequest)) return false;
             _studio.Display.Begin(request.StudioRequest);
-            _seekDisplay = null;
-            if (!_launch.Accept(request))
-            {
-                RejectLaunch();
-                return false;
-            }
+            RejectLaunch();
+            return false;
         }
-        else
-        {
-            if (request.KedLaunch != null) return false;
-            _studio?.Display.Begin(request.StudioRequest);
-        }
-        _liveServer?.Disconnect();
-        _livePreview?.Release();
-        bool accepted = request.PreviewLine != null
-            ? GoToLine(request.PreviewLine, RequestFileName, previewLine: true, trace: request.Trace, atUs: request.AtUs)
-            : request.Stand != null
-                ? FollowStand(request.Stand, RequestFileName)
-                : FollowRequest(request.Line, request.Story, RequestFileName);
-        if (!accepted) _studio?.Display.Reject();
-        return accepted;
+        _studio.Display.Begin(request.StudioRequest);
+        if (!FollowPreview(RequestFileName)) RejectLaunch();
+        return true;
     }
 
-    private bool FollowRequest(string line, string story, string from)
-    {
-        if (!string.IsNullOrWhiteSpace(line))
-            return GoToLine(line.Trim(), from);
-
-        if (!string.IsNullOrWhiteSpace(story))
-            return GoToStory(story.Trim(), from);
-
-        Debug.LogError($"{RequestTag} {from} — line도 story도 비어 있다.");
-        return false;
-    }
-
-    private LinePlaybackTrace BeginPreviewTrace(string lineId)
-    {
-        if (_tracedPreviewLineId == null || lineId != _tracedPreviewLineId || !ReadsProjectFolder
-            || !IsLinePreview || !_rollbackHistory.GetCurrentPoint(out RollbackPoint point)
-            || point.lineId != lineId)
-            return null;
-
-        return new LinePlaybackTrace(_presentation.Clock, lineId, point.occurrence, WritePreviewTrace);
-    }
-
-    private void WritePreviewTrace(LinePlaybackTrace.Report report)
-    {
-        try
-        {
-            PlayerTraceFile.Write(Path.GetDirectoryName(_gameFolder), report);
-            long readyUs = report.events[report.events.Count - 1].atUs;
-            Debug.Log($"{RequestTag} '{report.lineId}'의 줄 준비까지 {readyUs / 1000000d:F3}초. " +
-                $"실행 기록 {PlayerTraceFile.Name} ({report.traceId})");
-        }
-        catch (Exception error)
-        {
-
-            Debug.LogWarning($"{RequestTag} {PlayerTraceFile.Name}을 쓰지 못했다. ({error.Message})");
-        }
-    }
-
-    private bool GoToLine(string lineId, string from, bool previewLine = false, bool trace = false, long? atUs = null)
+    private bool GoToLine(string lineId, string from, long? atUs = null)
     {
         if (IsTransitioning) return false;
-        previewLine = true;
-
-        if (!_scripts.TryFindLine(lineId, out _) && _scripts.TryFindLine("line:" + lineId, out _))
-            lineId = "line:" + lineId;
-
-        if (previewLine && !trace && atUs is long us &&
-            TrySeekPreview(lineId, us, _linePresentationFlow.TrySeekPreview))
-        {
-
-            if (_livePreview?.Pending != true)
-                Debug.Log($"[시각 미리 보기] {lineId} {us}us (줄 재사용)");
+        if (atUs is long us && TrySeekPreview(lineId, us, _linePresentationFlow.TrySeekPreview))
             return true;
-        }
 
         if (!LineLocator.TryFind(_scenarioDef, _scripts, lineId, out LinePlace place, out string why))
         {
@@ -244,27 +121,11 @@ public partial class CycleBootstrap
         }
 
         Debug.Log(
-            $"{RequestTag} {from} — 줄 '{lineId}'로 간다 {(previewLine ? "[미리 보기]" : "[새 회차]")} " +
+            $"{RequestTag} {from} — 줄 '{lineId}'로 간다 [미리 보기] " +
             $"(챕터 {place.Chapter.ChapterId} · 장면의 루트 {place.SceneRootEpisodeId} · 간선 {place.Path.Count}개).");
 
-        _tracedPreviewLineId = previewLine && trace ? lineId : null;
         return Preview(place.Chapter, place.SceneRootEpisodeId, place.Path, lineId, openEpisodes, atUs);
     }
-
-    private bool GoToStory(string story, string from)
-    {
-        if (story != "cycle" || IsTransitioning)
-        {
-            Debug.LogError($"[Cycle] 시작할 수 없는 이야기 {story}");
-            return false;
-        }
-        NewGame();
-        return true;
-    }
-}
-
-public partial class CycleBootstrap
-{
 
     private string _standSource;
 

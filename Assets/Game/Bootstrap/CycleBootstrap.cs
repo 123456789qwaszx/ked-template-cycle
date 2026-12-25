@@ -6,12 +6,10 @@ using Ked.Progression;
 using Ked.Progression.Save;
 using Ked.Template.Cycle;
 using Ked.Samples.UI;
-using Newtonsoft.Json;
 using UnityEngine;
 
 public partial class CycleBootstrap : MonoBehaviour, IPlaybackHost
 {
-    [SerializeField] private string projectFolder = "sample-project";
     [SerializeField] private bool showProblemsOnScreen = true;
     [SerializeField] private PresentationUIRoot stage;
     [SerializeField] private AudioSystem audioSystem;
@@ -58,7 +56,7 @@ public partial class CycleBootstrap : MonoBehaviour, IPlaybackHost
     {
         get
         {
-            if (InPreview) return "편집 미리보기";
+            if (InPreview || _session == null) return "편집 미리보기";
             var row = _session.ActiveEvent;
             string phase = row?.Place == "library" ? "도서관" : row?.Place == "cafe" ? "카페" :
                 row?.Slot == "evening" ? "저녁" : row?.Slot == "ending" ? "선착장" : "오전";
@@ -72,41 +70,43 @@ public partial class CycleBootstrap : MonoBehaviour, IPlaybackHost
         _notices.ShowOnScreen = showProblemsOnScreen;
         try
         {
-            if (_kedUI == null || !_kedUI.isActiveAndEnabled || _kedUI.gameObject.scene != gameObject.scene)
+            if (_kedUI == null || !_kedUI.enabled || !_kedUI.gameObject.activeInHierarchy || _kedUI.gameObject.scene != gameObject.scene)
                 throw new InvalidOperationException("[Cycle] 같은 씬의 활성 KedUICanvas를 연결하세요.");
             _kedUI.Prepare();
             _kedUI.Flow.Connect(this);
             if (!TryResolveProjectFolder()) throw new IOException("작품 경로와 실행 중인 창을 확인하세요.");
-            string project = Path.GetDirectoryName(_gameFolder);
-            var info = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(project, "ked-project.json")));
-            if ((string)info["format"] != "ked-project/1" || (string)info["player"] != "0.6")
-                throw new InvalidDataException("이 빌드는 ked-project/1, player 0.6 작품을 지원합니다.");
-            _schedule = JsonConvert.DeserializeObject<ScheduleRow[]>(
-                File.ReadAllText(Path.Combine(_gameFolder, "cycle", "schedule.json")));
-            var sources = ReadProjectChapters();
-            _chapterSignature = SignatureOf(sources);
+            string project = _launch.Root;
+            _publishedFiles = PublishedFiles();
+            foreach (var file in _publishedFiles) _gameFileWriteTimes[file] = File.GetLastWriteTimeUtc(file);
+            _schedule = ReadSchedule();
+            var sources = ReadProjectChapters(_launch.Script);
             _scenarioDef = ProgressionContentLoader.LoadChapters(sources, "cycle", "사흘의 책갈피");
-            _store = new LocalFileSaveStore(ProjectSaveRoot());
+            if (!_launch.Home) CycleFlow.ValidateSchedule(_schedule, _scenarioDef, 3);
+            if (_launch.Home) _store = new LocalFileSaveStore(_launch.SaveRoot(Application.persistentDataPath));
             _runtime = AssemblePresentation();
             if (!ValidateScenario(_scenarioDef)) throw new InvalidDataException("일정과 대본을 확인하세요.");
             _runtime.AttachHost(this);
             _preview = CyclePreview.Create(_runtime.Unit, _kedUI.Adapters.Options);
             _episodeScriptRunner.UseStatReader(new ProgressionStatFunction(() =>
                 InPreview ? _preview.CurrentState : _session?.CurrentState).Read);
-            _linePresentationFlow.BeginPreviewTrace = BeginPreviewTrace;
             ellipsisBreathTypewriter.SuppressJitter = () => IsLinePreview;
             _kedUI.Flow.Configure(_runtime, _presentation.State, vnAdvanceInputPoller,
                 ellipsisBreathTypewriter, audioSystem, _episodeScriptRunner, stage);
-            _kedUI.Flow.WatchDialogue(project, _launch?.Distribution != true);
-            ResetSession();
+            _kedUI.Flow.WatchDialogue(project, !_launch.Distribution);
+            if (_store != null) ResetSession();
             _ready = true;
         }
         catch (Exception e)
         {
-            Debug.LogException(e);
-            vnAdvanceInputPoller.enabled = false;
-            _kedUI?.Flow?.Problem(e.Message, () => UnityEngine.SceneManagement.SceneManager.LoadScene(0), Application.Quit);
+            RejectStart(e.Message);
         }
+    }
+
+    private void RejectStart(string reason)
+    {
+        _ready = false;
+        Debug.LogError($"KED_START_REJECTED {reason}");
+        Application.Quit(2);
     }
 
     private bool ValidateScenario(ScenarioDefinition scenario)
@@ -115,7 +115,7 @@ public partial class CycleBootstrap : MonoBehaviour, IPlaybackHost
         {
             if (scenario == null || !scenario.TryGetChapter(row.ChapterId, out var chapter))
             {
-                Debug.LogError($"[Cycle] {row.Id} → game/story/cycle/{row.ChapterId}.progression.json");
+                Debug.LogError($"[Cycle] {row.Id} → game/script/{row.ChapterId}.progression.json");
                 return false;
             }
             foreach (var node in chapter.Nodes)
@@ -131,23 +131,22 @@ public partial class CycleBootstrap : MonoBehaviour, IPlaybackHost
     private void Start()
     {
         if (!_ready) return;
-        ShowTitle();
-        PlayerStartupLog.Watch(_runtime);
-        if (_launch == null) StartLivePreview();
-        if (ReadsProjectFolder && _projectLock != null)
-            _studio = StudioConnection.Open(Path.GetDirectoryName(_gameFolder), _launch);
-        if (_studio?.Display.IsPackage == true) StartCoroutine(ObserveRenderedDialogue());
-        if (_launch != null)
+        if (_launch.Home) ShowTitle();
+        PlayerStartupLog.Watch(_runtime, _launch.Home);
+        StartLivePreview();
+        _studio = StudioConnection.Open(_launch);
+        if (_studio != null)
         {
-            if (!_launch.AcceptStart(Environment.GetCommandLineArgs()) || (!_launch.Distribution && _studio == null))
-            {
-                RejectLaunch();
-                return;
-            }
-            _linePresentationFlow.TimePreviewApplied += AppliedSeek;
-            if (_launch.Home) return;
+            // 목차를 다시 읽어도 최초 실행의 요청 ID는 재사용하지 않는다.
+            _seenRequests.Add(Environment.GetEnvironmentVariable("KED_STUDIO_READING").Split(':')[2]);
+            StartCoroutine(ObserveRenderedDialogue());
         }
-        FollowStartRequest();
+        _linePresentationFlow.TimePreviewApplied += AppliedSeek;
+        if (!_launch.Home && !FollowPreview("명령줄"))
+        {
+            RejectStart("미리보기를 열 수 없습니다.");
+            return;
+        }
 #if KED_CYCLE_QA
         StartCoroutine(CaptureRoutes());
 #endif
@@ -196,7 +195,7 @@ public partial class CycleBootstrap : MonoBehaviour, IPlaybackHost
     {
         await StopPlayback();
         // 새 게임을 확정한 시점에만 읽는다. 이어하기와 슬롯 복원은 저장된 스냅샷을 쓴다.
-        if (_launch?.Distribution != true) _kedUI.Flow.WatchDialogue(Path.GetDirectoryName(_gameFolder), true);
+        if (!_launch.Distribution) _kedUI.Flow.WatchDialogue(Path.GetDirectoryName(_gameFolder), true);
         ResetSession(_kedUI.Flow.InitialRapport);
         _playing = true;
         PresentDay();
@@ -220,6 +219,7 @@ public partial class CycleBootstrap : MonoBehaviour, IPlaybackHost
     public void ReturnHome() => Transition(async () =>
     {
         await StopPlayback();
+        if (_store == null) { Application.Quit(); return; }
         ResetSession();
         ShowTitle();
     });
@@ -300,13 +300,13 @@ public partial class CycleBootstrap : MonoBehaviour, IPlaybackHost
                     case ChapterStatus.Interrupted: Interrupted("진행을 마치지 못했습니다. 저장 공간과 대본을 확인해 주세요."); break;
                 }
             }
-            if (_launch?.Distribution != true) WatchAuthorAssets();
+            if (!_launch.Distribution) WatchAuthorAssets();
             PumpLivePreview();
         }
     }
 
     public Task RequestReplayAsync() => InPreview ? _preview.RequestReplayAsync() : _session.RequestReplayAsync();
-    public Task ExitAsync() => InPreview ? _preview.StopAsync() : _session.ExitAsync();
+    public Task ExitAsync() => InPreview ? _preview.StopAsync() : _session?.ExitAsync() ?? Task.CompletedTask;
 
     private void OnDestroy()
     {

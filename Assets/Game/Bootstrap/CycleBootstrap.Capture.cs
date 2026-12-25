@@ -89,6 +89,32 @@ public partial class CycleBootstrap
                         while (!load.IsCompleted) yield return null;
                         if (!load.GetAwaiter().GetResult() || !_session.Slots.CanLoad(id))
                             throw new InvalidDataException("Manual fork");
+                        while (IsTransitioning || _linePresentationFlow.DisplayedLine?.Line.Id != "line:cy_meet_004")
+                        {
+                            if (Time.realtimeSinceStartup >= limit) throw new InvalidDataException("Slot resume timeout");
+                            yield return null;
+                        }
+                        var day = _session.Flow.Day;
+                        var slot = _session.Flow.Slot;
+                        var rapport = _session.Flow.Rapport;
+                        var active = _session.ActiveEvent.Id;
+                        var run = _store.ActiveId;
+                        if (!GoToLine("line:cy_letter_001", "QA")) throw new InvalidDataException("Preview rejected");
+                        while (IsTransitioning || !InPreview || _linePresentationFlow.DisplayedLine?.Line.Id != "line:cy_letter_001")
+                        {
+                            if (Time.realtimeSinceStartup >= limit) throw new InvalidDataException("Preview timeout");
+                            yield return null;
+                        }
+                        FinishPreview();
+                        while (IsTransitioning || InPreview || _linePresentationFlow.DisplayedLine?.Line.Id != "line:cy_meet_004")
+                        {
+                            if (Time.realtimeSinceStartup >= limit) throw new InvalidDataException("Return timeout");
+                            yield return null;
+                        }
+                        if (_session.Flow.Day != day || _session.Flow.Slot != slot ||
+                            _session.Flow.Rapport != rapport || _session.ActiveEvent.Id != active || _store.ActiveId != run)
+                            throw new InvalidDataException("Preview changed playthrough");
+                        Debug.Log($"KED_QA_RESUME day={day} slot={slot} event={active} rapport={rapport} line=cy_meet_004");
                         restored = true;
                         continue;
                     }

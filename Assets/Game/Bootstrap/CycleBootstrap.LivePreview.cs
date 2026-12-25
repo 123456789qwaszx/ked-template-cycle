@@ -1,5 +1,4 @@
 using System;
-using System.IO;
 using UnityEngine;
 
 public partial class CycleBootstrap
@@ -14,7 +13,8 @@ public partial class CycleBootstrap
 
         try
         {
-            _liveServer = new LivePreviewServer(Path.GetDirectoryName(_gameFolder));
+            _liveServer = LivePreviewServer.Open(_launch);
+            if (_liveServer == null) return;
             _livePreview = new LivePreviewPump(_liveServer, SeekLivePreview, ExitLivePreview);
 
             _linePresentationFlow.TimePreviewApplied += _livePreview.Applied;
@@ -50,12 +50,13 @@ public partial class CycleBootstrap
 
         if (refresh)
         {
-            ReloadProjectContent(out _, out _);
+            RefreshPublishedFiles();
+            ReloadProjectContent(out _);
             _linePresentationFlow.InvalidateTimePreview();
         }
 
         _studio?.Display.Begin(null);
-        return GoToLine(request.Line, "Story Tools", previewLine: true, atUs: request.AtUs);
+        return GoToLine(request.Line, "Story Tools", atUs: request.AtUs);
     }
 
     private void ExitLivePreview()

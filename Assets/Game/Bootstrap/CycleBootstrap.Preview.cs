@@ -75,7 +75,8 @@ public partial class CycleBootstrap
         Transition(async () =>
         {
             await StopPlayback();
-            if (_returnToGame) ResumeGame();
+            if (_store == null) UnityEngine.Application.Quit();
+            else if (_returnToGame) ResumeGame();
             else
             {
                 ResetSession();

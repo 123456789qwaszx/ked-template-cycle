@@ -1,11 +1,11 @@
 # KED Cycle · 사흘의 책갈피
 
-Unity 6000.3.16f1 프로젝트입니다. 공통 패키지 네 저장소는 같은 부모 폴더에 둡니다. 로컬 작업판은 함께 제공한 스냅샷 또는 Git 번들의 커밋을 사용하세요. 기존 체크아웃은 자동 전환하지 않습니다.
+Unity 6000.3.16f1 프로젝트입니다. 공통 패키지 네 저장소는 같은 부모 폴더에 둡니다. 공통 실행 패키지는 로컬 `com.ked.presentation@0.1.0`의 L08 구현을 사용합니다.
 
-- 끝까지 진행하려면 `Assets/Cycle/Scenes/Cycle.unity`를 열고 처음부터를 선택합니다. 사흘 동안 도서관과 카페를 방문합니다. 도서관에서 두 번 긍정적으로 답하면 저녁 편지를 받고 동행 엔딩으로 갑니다. 첫 만남에서 거절하고 도서관만 방문하면 혼자 엔딩입니다.
+- 끝까지 진행하려면 Launcher에서 Cycle 견본으로 작품을 생성한 뒤 게임 홈에서 처음부터를 선택합니다. 사흘 동안 도서관과 카페를 방문합니다. 도서관에서 두 번 긍정적으로 답하면 저녁 편지를 받고 동행 엔딩으로 갑니다. 첫 만남에서 거절하고 도서관만 방문하면 혼자 엔딩입니다.
 - 타이틀과 항구 등은 아래의 개별 프리팹에서 수정합니다. 원화와 음향은 `sample-project/assets`, GUI 리소스는 `Assets/Cycle/UI/Art`에 있습니다.
-- `sample-project/stories/cycle/cycle.vnproject.json`을 Director에서 편집합니다. Tools로 같은 이야기의 `staging`을 합성합니다. 8개 진행 그래프, 11개 대화 입구와 6개 조건부 분기 대본을 사용합니다.
-- `bash scripts/setup-local-packages.sh`로 형제 패키지를 확인하고 `python scripts/build-windows.py --check`로 소스와 견본을 점검합니다. Windows 빌드는 `--check` 대신 `--unity "Unity.exe의 절대 경로"`를 줍니다. 전체 검수는 인계본 루트의 Build-Windows.cmd를 사용하세요.
+- `story/project.vnproject.json`을 Director에서 편집합니다. Tools로 `story/staging/`을 합성합니다. 8개 진행 그래프, 11개 대화 입구와 6개 조건부 분기 대본을 사용합니다.
+- `bash scripts/setup-local-packages.sh`로 형제 패키지를 확인하고 `python scripts/build-windows.py --check --output Builds/L08`로 소스와 견본을 점검합니다. Windows 빌드는 `--check` 대신 `--unity "Unity.exe의 절대 경로"`를 줍니다. 전체 검수는 인계본 루트의 Build-Windows.cmd를 사용하세요.
 
 ## 구조
 
@@ -29,9 +29,18 @@ Unity 6000.3.16f1 프로젝트입니다. 공통 패키지 네 저장소는 같�
 
 실제 ProgressionContentLoader, ProgressionDriver, SceneRunner, PlaybackUnit을 사용한다. 화면, 선택 입력과 Unity 로그는 대역이다. 일정 조합 시험은 저장 대역을 쓰며, 복원 시험은 임시 폴더에 실제 회차와 슬롯을 기록한다. 세 날의 장소와 답변 조합 64개를 실행해 중복을 제거하고 `expected.json`에 옮긴 원본 엑셀 경로 37개와 비교한다. 경로마다 장소, 이벤트 순서, 변화량, 최종 호감도와 엔딩을 확인한다. 추가로 저장 실패, 선택 도중 취소, 재시도, 중복 소비를 검사한다.
 
-## GE03 · Cycle 0.7.1
+## L08 · Cycle 0.7.2
 
-고정 작품의 Studio v2 대사에서 최종 무대·카메라·음원과 진행 상태를 보냅니다. 일정 진행 중에는 현재 이벤트, 보호 미리보기에서는 미리보기 상태를 사용합니다. 일정 홈과 기존 선택 파일은 유지됩니다. 대화창 편집은 세대 0이며 `design`을 보내지 않습니다. 공통 패키지의 `scripts/TEMPLATE-BUILD.md`에 따라 Classic과 같은 방식으로 Windows x64 설치 ZIP과 별도 지문을 생성합니다.
+패키징 도구가 Git에 등록된 `sample-project/`를 Starter와 견본에 함께 사용합니다. 두 재료 모두 작품 명세를 포함하지 않습니다. Launcher가 발급한 `ked-project/2` 작품의 절대 경로로 실행하세요.
+
+```powershell
+& $player --project $root --ked-launch studioHome
+& $player --project $root --ked-launch previewLine --preview-line line:cy_open_001
+```
+
+각 명령은 별도 최초 실행 예입니다. Player는 `game/script/index.json` 순서로 진행 파일을 읽고 `game/cycle/schedule.json`의 ChapterId로 진입합니다. 새 회차는 홈에서 시작합니다. 지원 기능은 studioHome, distributionHome, display, previewLine, seek, stand, replaceText, schedule입니다. 제작용 잠금, 요청, 로그는 `.ked/`에 둡니다. 직접 실행한 미리보기는 저장소를 열지 않고 종료합니다.
+
+공통 견본까지 검사하려면 `dotnet run --project tests/CycleSmoke -c Release -- ../ked-launcher/docs/L08/fixtures/cycle`을 실행하세요.
 
 화면별 Scripts, Prefabs, Presentation, Playback은 `Assets/Cycle/UI/Screens`에 있습니다. `Ked.Samples.UI`는 프리팹 참조를 보존한 프로젝트 내 어셈블리입니다. 화면 검사는 `Tools/KED/Validate UI`에서 실행합니다.
 
