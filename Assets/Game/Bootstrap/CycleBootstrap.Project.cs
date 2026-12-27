@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Ked.AssetKeys;
+using Ked.Samples.UI;
 using Ked.Template.Cycle;
 using Newtonsoft.Json;
 using Ked.Progression;
@@ -43,9 +45,11 @@ public partial class CycleBootstrap
             if (!TryHoldProjectLock(_launch.StudioFolder)) return false;
         }
 
-        ProjectPictures.UseFolder(Path.Combine(project, ProjectPictures.AssetsFolderName));
-
-        ProjectSounds.UseFolder(Path.Combine(project, ProjectPictures.AssetsFolderName));
+        string assets = Path.Combine(project, ProjectPictures.AssetsFolderName);
+        ProjectPictures.UseFolder(assets);
+        ProjectSounds.UseFolder(assets);
+        RequireLandscapePicture(AssetKind.Background, CycleLandscape.Harbor);
+        RequireLandscapePicture(AssetKind.Portrait, CycleLandscape.Seoha);
 
         if (_launch.Distribution) return true;
         _notices.RecordTo(Path.Combine(_launch.StudioFolder, PlayerNotices.RecordFileName));
@@ -54,6 +58,12 @@ public partial class CycleBootstrap
 
         Debug.Log($"{ProjectTag} 프로젝트 폴더를 읽는다 — {project}");
         return true;
+    }
+
+    private static void RequireLandscapePicture(AssetKind kind, string key)
+    {
+        if (ProjectPictures.FindPath(kind, key) == null)
+            throw new InvalidDataException($"CycleLandscape: {kind} {key} 자료 누락 또는 충돌");
     }
 
     private bool TryHoldProjectLock(string project)

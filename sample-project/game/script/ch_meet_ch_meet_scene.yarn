@@ -7,7 +7,7 @@ title: ch_meet_intro
 <<at in shot_reset_all 0fr>>
 <<at in bg_spawn bg_main library stage00>>
 <<at in bg_fade_in bg_main 0fr>>
-<<at in bgm audio/tide 1s>>
+<<at in bgm tide 1s>>
 <<at in screen_cover_clear 0.55s>>
 [beat=in/]창가의 반납대에 책을 내려놓자 맞은편에서 손 하나가 불쑥 나타났다. #line:cy_meet_001
 <<at in slot seoha>>

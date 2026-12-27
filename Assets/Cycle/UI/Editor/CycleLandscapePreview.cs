@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using Ked.AssetKeys;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -28,20 +29,32 @@ namespace Ked.Samples.UI.Editor
         {
             Clear();
             if (stage == null || stage.prefabContentsRoot == null || EditorApplication.isPlaying) return;
-            foreach (var landscape in stage.prefabContentsRoot.GetComponentsInChildren<CycleLandscape>(true))
+            var landscapes = stage.prefabContentsRoot.GetComponentsInChildren<CycleLandscape>(true);
+            if (landscapes.Length == 0) return;
+
+            // The prefab stage runs outside playback. Keep its temporary texture cache independent.
+            string root = Path.Combine(Application.dataPath, "..", "sample-project");
+            try
             {
-                using var data = new SerializedObject(landscape);
-                Show(data.FindProperty("background").objectReferenceValue as Image, "backgrounds/harbor.png");
-                Show(data.FindProperty("portrait").objectReferenceValue as Image, "portraits/seoha/a/01.png");
+                ProjectPictures.UseFolder(Path.Combine(root, "assets"));
+                string background = ProjectPictures.FindPath(AssetKind.Background, CycleLandscape.Harbor);
+                string portrait = ProjectPictures.FindPath(AssetKind.Portrait, CycleLandscape.Seoha);
+                foreach (var landscape in landscapes)
+                {
+                    using var data = new SerializedObject(landscape);
+                    Show(data.FindProperty("background").objectReferenceValue as Image, background);
+                    Show(data.FindProperty("portrait").objectReferenceValue as Image, portrait);
+                }
             }
+            finally { ProjectPictures.Close(); }
         }
 
         private static void Show(Image image, string file)
         {
-            if (image == null) return;
+            if (image == null || file == null) return;
             if (!Pictures.TryGetValue(file, out var sprite))
             {
-                string path = Path.Combine(Application.dataPath, "..", "sample-project", "assets", file);
+                string path = Path.Combine(Application.dataPath, "..", "sample-project", file);
                 if (!File.Exists(path)) return;
                 var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false) { hideFlags = HideFlags.HideAndDontSave };
                 try

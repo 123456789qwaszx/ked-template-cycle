@@ -7,7 +7,7 @@ title: ch_promise_intro
 <<at in shot_reset_all 0fr>>
 <<at in bg_spawn bg_main library stage00>>
 <<at in bg_fade_in bg_main 0fr>>
-<<at in bgm audio/tide 1s>>
+<<at in bgm tide 1s>>
 <<at in screen_cover_clear 0.55s>>
 [beat=in/]초록색 표지 두 권을 나란히 펼쳐 놓고 서하가 나를 기다리고 있었다. #line:cy_promise_001
 <<at in slot seoha>>

@@ -1,11 +1,19 @@
 # KED Cycle · 사흘의 책갈피
 
-Unity 6000.3.16f1 프로젝트입니다. 공통 패키지 네 저장소는 같은 부모 폴더에 둡니다. 공통 실행 패키지는 로컬 `com.ked.presentation@0.1.0`의 L08 구현을 사용합니다.
+Unity 6000.3.16f1 프로젝트입니다. 공통 패키지 네 저장소는 같은 부모 폴더에 둡니다. 공통 실행 패키지는 로컬 `com.ked.presentation@0.1.0`의 R03 구현(6b2d16fb)을 사용합니다.
 
 - 끝까지 진행하려면 Launcher에서 Cycle 견본으로 작품을 생성한 뒤 게임 홈에서 처음부터를 선택합니다. 사흘 동안 도서관과 카페를 방문합니다. 도서관에서 두 번 긍정적으로 답하면 저녁 편지를 받고 동행 엔딩으로 갑니다. 첫 만남에서 거절하고 도서관만 방문하면 혼자 엔딩입니다.
 - 타이틀과 항구 등은 아래의 개별 프리팹에서 수정합니다. 원화와 음향은 `sample-project/assets`, GUI 리소스는 `Assets/Cycle/UI/Art`에 있습니다.
 - `story/project.vnproject.json`을 Director에서 편집합니다. Tools로 `story/staging/`을 합성합니다. 8개 진행 그래프, 11개 대화 입구와 6개 조건부 분기 대본을 사용합니다.
-- `bash scripts/setup-local-packages.sh`로 형제 패키지를 확인하고 `python scripts/build-windows.py --check --output Builds/L08`로 소스와 견본을 점검합니다. Windows 빌드는 `--check` 대신 `--unity "Unity.exe의 절대 경로"`를 줍니다. 전체 검수는 인계본 루트의 Build-Windows.cmd를 사용하세요.
+- `bash scripts/setup-local-packages.sh`로 형제 패키지를 확인하고 `python scripts/build-windows.py --check --output Builds/R03`로 소스와 견본을 점검합니다. Windows 빌드는 `--check` 대신 `--unity "Unity.exe의 절대 경로"`를 줍니다. 같은 버전의 패키지를 다시 만들 때는 새 출력 경로를 지정하세요.
+
+## L09-R03-4 자료 검사
+
+- PowerShell 7.5 이상과 Tools의 `../ked-story-tools/artifacts/R03/cli/st.exe`가 필요합니다. 위치를 바꾼 경우 빌드에 `KED_ST_CLI` 환경 변수를 지정하고 검사에는 `-Cli`로 같은 경로를 전달합니다. 검사용 공통 자료는 `../ked-launcher/docs/R03`과 `../ked-launcher/docs/L08`입니다.
+- Unity는 Runtime의 `Core/Ked.AssetKeys.dll`을 사용합니다. CycleSmoke도 같은 파일을 직접 참조합니다. 템플릿에 DLL을 추가하지 않습니다.
+- `game/template-assets.json`에 고유 화면의 배경 `harbor`와 초상 `seoha/a/01`을 선언합니다. `library`와 `cafe`는 일정의 방문 장소이며 해당 장면의 배경은 Yarn에서 참조합니다. UI 스킨과 편집기 견본 이미지는 기존 UI 명세에 둡니다.
+- 소리는 `bgm tide`, `sfx page`처럼 종류 루트와 확장자를 제외한 키로 작성합니다. 이모지 정의는 리그 기본 그림과 sprite 트랙의 모든 프레임을 검사합니다.
+- 설치 패키지 생성 후 `pwsh -NoProfile -File scripts/Test-R03Cycle.ps1 -Template Builds/R03/templates/ked-template-cycle/0.7.2/template`으로 실제 CLI 재합성, 두 재료의 사용처, 손상·복구와 검사용 콘텐츠 ZIP을 검사합니다. 설치용 ZIP과 검사용 콘텐츠 ZIP의 용도는 [완료 보고서](docs/L09-R03-4-REPORT.ko.md)에 정리했습니다.
 
 ## 구조
 

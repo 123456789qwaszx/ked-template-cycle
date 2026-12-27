@@ -7,9 +7,9 @@ title: ch_together_intro
 <<at in shot_reset_all 0fr>>
 <<at in bg_spawn bg_main harbor stage00>>
 <<at in bg_fade_in bg_main 0fr>>
-<<at in bgm audio/tide 1s>>
+<<at in bgm tide 1s>>
 <<at in screen_cover_clear 0.55s>>
-<<at in sfx audio/page>>
+<<at in sfx page>>
 [beat=in/]밧줄 풀리는 소리가 들렸다. 서하가 내 무릎 위에 초록색 책 한 권을 올려 주었다. #line:cy_together_001
 <<at in slot seoha>>
 <<at in cast seoha seoha a 01>>

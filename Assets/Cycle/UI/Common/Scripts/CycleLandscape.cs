@@ -6,6 +6,9 @@ namespace Ked.Samples.UI
     // Keep location pins in the same coordinate system as the project background.
     public sealed class CycleLandscape : MonoBehaviour
     {
+        public const string Harbor = "harbor";
+        public const string Seoha = "seoha/a/01";
+
         [SerializeField] private RectTransform scenery;
         [SerializeField] private Image background, portrait;
         private int _revision;
@@ -14,8 +17,8 @@ namespace Ked.Samples.UI
         private void RefreshPictures()
         {
             _revision = ProjectPictures.Revision;
-            background.sprite = ProjectPictures.Resolve("backgrounds", "harbor");
-            if (portrait != null) portrait.sprite = ProjectPictures.ResolveFile("portraits/seoha/a/01.png");
+            background.sprite = ProjectPictures.Resolve(ProjectPictures.BackgroundsFolder, Harbor);
+            if (portrait != null) portrait.sprite = ProjectPictures.Resolve(ProjectPictures.PortraitsFolder, Seoha);
         }
 
         private void LateUpdate()

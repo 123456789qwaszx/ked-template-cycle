@@ -7,7 +7,7 @@ title: ch_tea_intro
 <<at in shot_reset_all 0fr>>
 <<at in bg_spawn bg_main cafe stage00>>
 <<at in bg_fade_in bg_main 0fr>>
-<<at in bgm audio/tide 1s>>
+<<at in bgm tide 1s>>
 <<at in screen_cover_clear 0.55s>>
 [beat=in/]테라스의 빈 의자에 앉자 바람에 날린 쪽지 한 장이 찻잔에 걸렸다. #line:cy_tea_001
 <<at in slot seoha>>

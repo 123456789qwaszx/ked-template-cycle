@@ -35,6 +35,28 @@ public partial class CycleBootstrap
         {
             if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) _failure = true;
         };
+        if (Environment.GetEnvironmentVariable("KED_CYCLE_R03") == "1")
+        {
+            var school = ProjectPictures.Resolve(ProjectPictures.BackgroundsFolder, "school/room");
+            var night = ProjectPictures.Resolve(ProjectPictures.BackgroundsFolder, "night/room");
+            var face = ProjectPictures.Resolve(ProjectPictures.PortraitsFolder, "mina/a/01");
+            var red = ProjectPictures.Resolve(ProjectPictures.EmojisFolder, "red/heart");
+            var frame = ProjectPictures.Resolve(ProjectPictures.EmojisFolder, "한글/heart");
+            if (school == null || night == null || school == night ||
+                school.name != "backgrounds/School/Room.PNG" || night.name != "backgrounds/night/Room.png" ||
+                face == null || face != ProjectPictures.Resolve(ProjectPictures.PortraitsFolder, "mina/a/1") ||
+                face.name != "portraits/Mina/a/1.png" || red == null || frame == null || red == frame ||
+                ProjectPictures.Resolve(ProjectPictures.CutInPanelsFolder, "전투/flash") == null ||
+                ProjectPictures.Resolve(ProjectPictures.PopupsFolder, "school/room") == null ||
+                ProjectSounds.FindPath("se/bell") != "assets/audio/se/Bell.wav" ||
+                ProjectSounds.Resolve("se/bell") == null || ProjectSounds.Resolve("summer") == null)
+            {
+                Debug.LogError("KED_R03_ASSET_FAILURE");
+                Application.Quit(4);
+                yield break;
+            }
+            Debug.Log($"KED_R03_ASSETS {school.name} {night.name} {face.name} {red.name} {frame.name} se/bell summer");
+        }
         yield return Shot("title");
         string[] visits = { "lll", "lll", "ccl", "lcl", "lll" };
         string[] endings = { "together", "alone", "alone", "together", "alone" };
@@ -52,6 +74,7 @@ public partial class CycleBootstrap
                 if (IsTransitioning || _session.Flow.Done) continue;
                 if (_session.Flow.Slot == "free" && !_session.HasPendingEvent && !IsRunning)
                 {
+                    Debug.Log($"KED_QA_DAY {route} day={_session.Flow.Day} slot={_session.Flow.Slot}");
                     yield return Shot("map");
                     Visit(visits[route][_session.Flow.Day - 1] == 'l' ? "library" : "cafe");
                     continue;
