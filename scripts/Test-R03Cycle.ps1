@@ -1,6 +1,6 @@
-#requires -Version 7.5
+#requires -Version 7.6
 param(
-    [string]$Cli = "$PSScriptRoot/../../ked-story-tools/artifacts/R03/cli/st.exe",
+    [string]$Library = "$PSScriptRoot/../../ked-launcher/lib/R03/St.Authoring.dll",
     [string]$Docs = "$PSScriptRoot/../../ked-launcher/docs/R03",
     [string]$Template,
     [string]$CheckMaterial,
@@ -9,7 +9,7 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 . "$PSScriptRoot/CycleAssets.ps1"
-Initialize-CycleKeys $Cli
+Initialize-CycleKeys $Library
 $repo = (Resolve-Path "$PSScriptRoot/..").Path
 # Source inspection runs on the package builder's private copy, never in the source tree.
 if ($CheckMaterial) {
@@ -20,7 +20,7 @@ if ($CheckMaterial) {
         $meta = Get-Content "$Docs/../L08/fixtures/cycle/ked-project.json" -Raw | ConvertFrom-Json
         $meta.projectId = [guid]::NewGuid().ToString('N')
         $meta | ConvertTo-Json | Set-Content "$root/ked-project.json" -Encoding utf8NoBOM
-        $paths = @(Get-CyclePaths $root (Get-CycleUsage $root $Cli))
+        $paths = @(Get-CyclePaths $root (Get-CycleUsage $root))
         "PASS Cycle package material $(Split-Path $CheckMaterial -Leaf) assets=$($paths.Count)"
     }
     finally { $temp.Delete($true) }
@@ -41,9 +41,10 @@ function Write-JsonFile($File,$Data) {
     $Data | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $File -Encoding utf8NoBOM
 }
 function Compose-Cycle($Root) {
-    $result = & $Cli compose "$Root/story/staging" --json --utf8
-    if ($LASTEXITCODE) { throw "compose failed $result" }
-    $data = $result | ConvertFrom-Json
+    $stage = "$Root/story/staging"
+    $settings = [St.Authoring.Composing.ComposeSettings]::Load($stage)
+    $data = [St.Authoring.Composing.ComposeFolder]::Run($stage, $settings, $false, [Ked.Presentation.Core.StageCommandSpecTable]::Default)
+    if (!$data.Result.Ok -or $data.Held) { throw "Composition blocked $($data.Result.Errors) $($data.Files)" }
     if ($data.scenes -ne 8 -or $data.lines -ne 36) { throw 'Cycle dialogue changed' }
 }
 if ($Template) {
@@ -52,7 +53,7 @@ if ($Template) {
     $fingerprint = (Get-FileHash $manifest).Hash.ToLowerInvariant()
     $dll = Get-ChildItem "$Template/Player" -Filter Ked.AssetKeys.dll -Recurse
     if (@($dll).Count -ne 1 -or (Get-FileHash $dll.FullName).Hash -ne
-        (Get-FileHash (Join-Path (Split-Path $Cli) 'Ked.AssetKeys.dll')).Hash) { throw 'Player DLL' }
+        (Get-FileHash (Join-Path (Split-Path $Library) 'Ked.AssetKeys.dll')).Hash) { throw 'Player DLL' }
     $sources = @("$Template/Starter","$Template/sample-project")
 } else {
     $sources = @("$repo/sample-project")
@@ -69,7 +70,7 @@ foreach ($source in $sources) {
     }
     $meta.projectId = [guid]::NewGuid().ToString('N')
     Write-JsonFile "$root/ked-project.json" $meta
-    $original = Get-CycleUsage $root $Cli
+    $original = Get-CycleUsage $root
     $paths = @(Get-CyclePaths $root $original)
     if ($paths.Count -ne 6) { throw "Unexpected Cycle file count $paths" }
     Write-JsonFile "$work/$name.json" $original
@@ -114,7 +115,7 @@ sfx se/bell>>
     [IO.File]::WriteAllText($file.FullName,$text)
 }
 Compose-Cycle $root
-$usage = Get-CycleUsage $root $Cli
+$usage = Get-CycleUsage $root
 Write-JsonFile "$work/extended.json" $usage
 $paths = @(Get-CyclePaths $root $usage)
 if ($usage.uses.name -ccontains 'harbor' -or $paths -cnotcontains 'assets/backgrounds/harbor.png' -or
@@ -122,14 +123,13 @@ if ($usage.uses.name -ccontains 'harbor' -or $paths -cnotcontains 'assets/backgr
 foreach ($row in $keys.valid) {
     if ($paths -cnotcontains $row[1]) { throw "Path spelling lost $row" }
 }
-$validFingerprint = $usage.fingerprint
-$usage.fingerprint = '0' * 64
-Assert-Rejected { Get-CyclePaths $root $usage } 'stale'
-$usage.fingerprint = $validFingerprint
-Assert-Rejected { Get-CyclePaths $root $original } 'stale'
-$usage.projectId = [guid]::NewGuid().ToString('N')
-Assert-Rejected { Get-CyclePaths $root $usage } 'stale'
-$usage.projectId = $meta.projectId
+$stale = $usage | Select-Object *
+$stale.Fingerprint = "0" * 64
+Assert-Rejected { Get-CyclePaths $root $stale } "stale"
+Assert-Rejected { Get-CyclePaths $root $original } "stale"
+$foreign = $usage | Select-Object *
+$foreign.ProjectId = [guid]::NewGuid().ToString("N")
+Assert-Rejected { Get-CyclePaths $root $foreign } "stale"
 $declaration = "$root/game/template-assets.json"
 $bytes = [IO.File]::ReadAllBytes($declaration)
 try {
@@ -161,9 +161,9 @@ $intro = (Get-Item "$root/game/script/ch_open*.yarn").FullName
 $bytes = [IO.File]::ReadAllBytes($intro)
 try {
     [IO.File]::WriteAllText($intro,[IO.File]::ReadAllText($intro).Replace('bgm summer','bgm audio/summer'))
-    Assert-Rejected { Get-CycleUsage $root $Cli } 'audio/summer'
+    Assert-Rejected { Get-CycleUsage $root } 'audio/summer'
 } finally { [IO.File]::WriteAllBytes($intro,$bytes) }
-$paths = @(Get-CyclePaths $root (Get-CycleUsage $root $Cli))
+$paths = @(Get-CyclePaths $root (Get-CycleUsage $root))
 "PASS keys, stale responses, missing declarations, duplicate keys, emoji frames, audio rejection and recovery"
 # A test content archive only. Keep optional assets reviewed for this fixture separate from UI.
 $dist = (New-Item -ItemType Directory "$work/Content").FullName

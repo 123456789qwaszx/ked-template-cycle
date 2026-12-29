@@ -1,12 +1,15 @@
-#requires -Version 7.5
+#requires -Version 7.6
 # Cycle package inputs only. The Launcher owns selection for arbitrary user projects.
-function Initialize-CycleKeys([string]$Cli) {
+function Initialize-CycleKeys([string]$Library) {
     $runtime = "$PSScriptRoot/../../ked-presentation-runtime/Assets/Ked.Presentation/Core/Ked.AssetKeys.dll"
     $expected = 'DDDF8B7461A3942EADA58F76D7F54BA0BA4B3AD30D648BF899905B12FFE33D38'
-    foreach ($dll in $runtime, (Join-Path (Split-Path $Cli) 'Ked.AssetKeys.dll')) {
+    foreach ($dll in $runtime, (Join-Path (Split-Path $Library) 'Ked.AssetKeys.dll')) {
         if ((Get-FileHash -LiteralPath $dll).Hash -cne $expected) { throw "Wrong Ked.AssetKeys.dll: $dll" }
     }
     Add-Type -Path $runtime
+    $dir = Split-Path -Parent (Resolve-Path -LiteralPath $Library).Path
+    foreach ($name in "Ked.Presentation.Core","St.Spec") { [void][Reflection.Assembly]::LoadFrom("$dir/$name.dll") }
+    [void][Reflection.Assembly]::LoadFrom((Resolve-Path -LiteralPath $Library).Path)
 }
 
 function Get-CycleFingerprint([string]$Root) {
@@ -24,24 +27,19 @@ function Get-CycleFingerprint([string]$Root) {
     [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant()
 }
 
-function Get-CycleUsage([string]$Root, [string]$Cli) {
+function Get-CycleUsage([string]$Root) {
     $before = Get-CycleFingerprint $Root
-    $output = & $Cli assets $Root --json --utf8
-    if ($LASTEXITCODE -ne 0) { throw "st assets failed: $output" }
-    $usage = $output | ConvertFrom-Json
+    $usage = [St.Authoring.Reading.ScriptAssets]::Read($Root, [Ked.Presentation.Core.StageCommandSpecTable]::Default)
     if ($before -cne $usage.fingerprint) { throw 'Script changed during asset inspection' }
     $usage
 }
 
 function Get-CyclePaths([string]$Root, $Usage) {
     $project = Get-Content -LiteralPath "$Root/ked-project.json" -Raw | ConvertFrom-Json
-    if ($Usage.uses -isnot [array] -or $Usage.problems -isnot [array] -or $Usage.ok -isnot [bool]) {
-        throw 'Malformed st-assets/3 response'
-    }
-    if ($Usage.format -cne 'st-assets/3' -or $Usage.ok -ne $true -or $Usage.problems.Count -or
+    if ($Usage.problems.Count -or
         $Usage.project -cne $Root -or $Usage.projectId -cne $project.projectId -or
         $Usage.scripts -ne @(Get-ChildItem -LiteralPath "$Root/game/script" -File -Filter '*.yarn').Count -or
-        $Usage.fingerprint -cne (Get-CycleFingerprint $Root)) { throw 'Wrong or stale st-assets/3 response' }
+        $Usage.fingerprint -cne (Get-CycleFingerprint $Root)) { throw 'Wrong or stale script references' }
 
     $entries = [Collections.Generic.List[ValueTuple[Ked.AssetKeys.AssetKind,string]]]::new()
     $kinds = @{ backgrounds='Background'; portraits='Portrait'; audio='Audio'; emojis='EmojiImage'
@@ -85,7 +83,7 @@ function Get-CyclePaths([string]$Root, $Usage) {
     }
     foreach ($use in $Usage.uses) {
         if ($null -ne $use.resolved) {
-            Add-CycleKey $use.resolved.kind $use.resolved.key "$($use.file) $($use.line) $($use.command)"
+            Add-CycleKey $use.resolved.kind $use.Resolved.Value "$($use.file) $($use.line) $($use.command)"
         }
     }
     if (Test-Path -LiteralPath "$Root/game/emojis.json") {

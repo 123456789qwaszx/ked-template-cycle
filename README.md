@@ -9,11 +9,11 @@ Unity 6000.3.16f1 프로젝트입니다. 공통 패키지 네 저장소는 같�
 
 ## L09-R03-4 자료 검사
 
-- PowerShell 7.5 이상과 Tools의 `../ked-story-tools/artifacts/R03/cli/st.exe`가 필요합니다. 위치를 바꾼 경우 빌드에 `KED_ST_CLI` 환경 변수를 지정하고 검사에는 `-Cli`로 같은 경로를 전달합니다. 검사용 공통 자료는 `../ked-launcher/docs/R03`과 `../ked-launcher/docs/L08`입니다.
+- PowerShell 7.6 이상과 ../ked-launcher/lib/R03/St.Authoring.dll이 필요합니다. 다른 위치에서는 빌드에 KED_AUTHORING 환경 변수를 지정하고 검사에는 -Library로 같은 DLL 경로를 전달합니다. 검사용 공통 자료는 `../ked-launcher/docs/R03`과 `../ked-launcher/docs/L08`입니다.
 - Unity는 Runtime의 `Core/Ked.AssetKeys.dll`을 사용합니다. CycleSmoke도 같은 파일을 직접 참조합니다. 템플릿에 DLL을 추가하지 않습니다.
 - `game/template-assets.json`에 고유 화면의 배경 `harbor`와 초상 `seoha/a/01`을 선언합니다. `library`와 `cafe`는 일정의 방문 장소이며 해당 장면의 배경은 Yarn에서 참조합니다. UI 스킨과 편집기 견본 이미지는 기존 UI 명세에 둡니다.
 - 소리는 `bgm tide`, `sfx page`처럼 종류 루트와 확장자를 제외한 키로 작성합니다. 이모지 정의는 리그 기본 그림과 sprite 트랙의 모든 프레임을 검사합니다.
-- 설치 패키지 생성 후 `pwsh -NoProfile -File scripts/Test-R03Cycle.ps1 -Template Builds/R03/templates/ked-template-cycle/0.7.2/template`으로 실제 CLI 재합성, 두 재료의 사용처, 손상·복구와 검사용 콘텐츠 ZIP을 검사합니다. 설치용 ZIP과 검사용 콘텐츠 ZIP의 용도는 [완료 보고서](docs/L09-R03-4-REPORT.ko.md)에 정리했습니다.
+- 설치 패키지 생성 후 `pwsh -NoProfile -File scripts/Test-R03Cycle.ps1 -Template Builds/R03/templates/ked-template-cycle/0.7.2/template`으로 내장 라이브러리 재합성, 두 재료의 사용처, 손상·복구와 검사용 콘텐츠 ZIP을 검사합니다. 설치용 ZIP과 검사용 콘텐츠 ZIP의 용도는 [완료 보고서](docs/L09-R03-4-REPORT.ko.md)에 정리했습니다.
 
 ## 구조
 

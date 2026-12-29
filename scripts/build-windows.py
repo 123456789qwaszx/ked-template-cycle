@@ -13,7 +13,7 @@ import template_bundle as bundle
 
 args = sys.argv[1:]
 if "--help" not in args and "-h" not in args:
-    cli = os.environ.get("KED_ST_CLI", project.parent / "ked-story-tools/artifacts/R03/cli/st.exe")
+    library = os.environ.get("KED_AUTHORING", project.parent / "ked-launcher/lib/R03/St.Authoring.dll")
     with tempfile.TemporaryDirectory(prefix="Cycle R03 ") as temp:
         for name in ("sample-project", "Starter"):
             source = project / name
@@ -22,7 +22,7 @@ if "--help" not in args and "-h" not in args:
             material = Path(temp) / name
             bundle.copy_sample(source, material, bundle.project_files(project, name))
             subprocess.run(["pwsh", "-NoProfile", "-File", project / "scripts/Test-R03Cycle.ps1",
-                            "-Cli", cli, "-CheckMaterial", material], check=True)
+                            "-Library", library, "-CheckMaterial", material], check=True)
     if not any(arg == "--output" or arg.startswith("--output=") for arg in args):
         args += ["--output", str(project / "Builds/R03")]
 
